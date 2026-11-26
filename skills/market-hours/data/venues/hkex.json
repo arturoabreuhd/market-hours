@@ -1,0 +1,565 @@
+{
+ "id": "hkex",
+ "mic": "XHKG",
+ "aliases": [
+  "hong kong",
+  "hong kong exchanges",
+  "sehk"
+ ],
+ "name": "Hong Kong Exchanges (securities market)",
+ "kind": "equities",
+ "tz": "Asia/Hong_Kong",
+ "status": "official",
+ "primary_sessions": [
+  "morning",
+  "afternoon"
+ ],
+ "calendar_coverage": {
+  "from": "2026-01-01",
+  "to": "2027-12-31"
+ },
+ "calendar_url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+ "schedule": [
+  {
+   "sessions": [
+    {
+     "name": "pre_opening",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "09:00",
+     "close": "09:30",
+     "source": {
+      "url": "https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en",
+      "retrieved": "2026-11-25",
+      "check": "script"
+     }
+    },
+    {
+     "name": "morning",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "09:30",
+     "close": "12:00",
+     "source": {
+      "url": "https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en",
+      "retrieved": "2026-11-25",
+      "check": "script",
+      "states_hours": true
+     }
+    },
+    {
+     "name": "afternoon",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "13:00",
+     "close": "16:00",
+     "source": {
+      "url": "https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en",
+      "retrieved": "2026-11-25",
+      "check": "script",
+      "states_hours": true
+     }
+    },
+    {
+     "name": "closing_auction",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "16:00",
+     "close": "16:10",
+     "source": {
+      "url": "https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en",
+      "retrieved": "2026-11-25",
+      "note": "Closing auction ends at a random time between 16:08 and 16:10; 16:10 is the latest end.",
+      "check": "script"
+     }
+    }
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "date": "2026-01-01",
+   "kind": "closed",
+   "name": "The first day of January",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-02-16",
+   "kind": "early_close",
+   "name": "Eve of Lunar New Year (half-day: morning only)",
+   "close": "12:00",
+   "sessions": [
+    "morning",
+    "afternoon"
+   ],
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-02-16",
+   "kind": "modified",
+   "name": "Eve of Lunar New Year (half-day: morning only) (closing auction)",
+   "sessions": [
+    "closing_auction"
+   ],
+   "open": "12:00",
+   "close": "12:10",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-02-17",
+   "kind": "closed",
+   "name": "Lunar New Year's Day",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-02-18",
+   "kind": "closed",
+   "name": "The second day of Lunar New Year",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-02-19",
+   "kind": "closed",
+   "name": "The third day of Lunar New Year",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-04-03",
+   "kind": "closed",
+   "name": "Good Friday",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-04-06",
+   "kind": "closed",
+   "name": "The day following Ching Ming Festival",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-04-07",
+   "kind": "closed",
+   "name": "The day following Easter Monday",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-05-01",
+   "kind": "closed",
+   "name": "Labour Day",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-05-25",
+   "kind": "closed",
+   "name": "The day following the Birthday of the Buddha",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-06-19",
+   "kind": "closed",
+   "name": "Tuen Ng Festival",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-07-01",
+   "kind": "closed",
+   "name": "Hong Kong Special Administrative Region Establishment Day",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-10-01",
+   "kind": "closed",
+   "name": "National Day",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-10-19",
+   "kind": "closed",
+   "name": "The day following Chung Yeung Festival",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "early_close",
+   "name": "Eve of Christmas Day (half-day: morning only)",
+   "close": "12:00",
+   "sessions": [
+    "morning",
+    "afternoon"
+   ],
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "modified",
+   "name": "Eve of Christmas Day (half-day: morning only) (closing auction)",
+   "sessions": [
+    "closing_auction"
+   ],
+   "open": "12:00",
+   "close": "12:10",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "closed",
+   "name": "Christmas Day",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "early_close",
+   "name": "Eve of New Year (half-day: morning only)",
+   "close": "12:00",
+   "sessions": [
+    "morning",
+    "afternoon"
+   ],
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "modified",
+   "name": "Eve of New Year (half-day: morning only) (closing auction)",
+   "sessions": [
+    "closing_auction"
+   ],
+   "open": "12:00",
+   "close": "12:10",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "closed",
+   "name": "The first day of January",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-02-05",
+   "kind": "early_close",
+   "name": "Eve of Lunar New Year (half-day: morning only)",
+   "close": "12:00",
+   "sessions": [
+    "morning",
+    "afternoon"
+   ],
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-02-05",
+   "kind": "modified",
+   "name": "Eve of Lunar New Year (half-day: morning only) (closing auction)",
+   "sessions": [
+    "closing_auction"
+   ],
+   "open": "12:00",
+   "close": "12:10",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-02-08",
+   "kind": "closed",
+   "name": "The third day of Lunar New Year",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-02-09",
+   "kind": "closed",
+   "name": "The fourth day of Lunar New Year",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-03-26",
+   "kind": "closed",
+   "name": "Good Friday",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-03-29",
+   "kind": "closed",
+   "name": "Easter Monday",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-04-05",
+   "kind": "closed",
+   "name": "Ching Ming Festival",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-05-13",
+   "kind": "closed",
+   "name": "The Birthday of the Buddha",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-06-09",
+   "kind": "closed",
+   "name": "Tuen Ng Festival",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-07-01",
+   "kind": "closed",
+   "name": "Hong Kong Special Administrative Region Establishment Day",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-09-16",
+   "kind": "closed",
+   "name": "The day following the Chinese Mid-Autumn Festival",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-10-01",
+   "kind": "closed",
+   "name": "National Day",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-10-08",
+   "kind": "closed",
+   "name": "Chung Yeung Festival",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-12-24",
+   "kind": "early_close",
+   "name": "Eve of Christmas Day (half-day: morning only)",
+   "close": "12:00",
+   "sessions": [
+    "morning",
+    "afternoon"
+   ],
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-12-24",
+   "kind": "modified",
+   "name": "Eve of Christmas Day (half-day: morning only) (closing auction)",
+   "sessions": [
+    "closing_auction"
+   ],
+   "open": "12:00",
+   "close": "12:10",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-12-27",
+   "kind": "closed",
+   "name": "The first weekday after Christmas Day",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-12-31",
+   "kind": "early_close",
+   "name": "Eve of New Year (half-day: morning only)",
+   "close": "12:00",
+   "sessions": [
+    "morning",
+    "afternoon"
+   ],
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-12-31",
+   "kind": "modified",
+   "name": "Eve of New Year (half-day: morning only) (closing auction)",
+   "sessions": [
+    "closing_auction"
+   ],
+   "open": "12:00",
+   "close": "12:10",
+   "source": {
+    "url": "https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  }
+ ],
+ "unconfirmed": [
+  "Half days 24 and 31 Dec 2027 and the 27 Dec 2027 closure come from HKEX's holiday table (derivatives section); the general HKEX calendar did not list December 2027 events yet.",
+  "Press reports (Sep 2026) of a possible end to the lunch break and an earlier open: no HKEX consultation paper or circular found."
+ ],
+ "notes": "Pre-opening 09:00-09:30, morning 09:30-12:00, afternoon 13:00-16:00, closing auction 16:00 to a random close between 16:08 and 16:10 (Hong Kong time, no DST). Half days (eves of Christmas, New Year and Lunar New Year): morning only, closing auction 12:00 to 12:08-12:10. Since 23 Sep 2024 trading continues during typhoon signal 8 and black rainstorm warnings (Severe Weather Trading), so the fixed calendar applies on those days. Press reports (Sep 2026) of a possible end to the lunch break are not in any HKEX circular as of 25 Nov 2026. The hours page also lists an 'Extended Morning Session 12:00 noon - 1:00 p.m.': under HKEX Rule 501A it applies only to designated Extended Trading Securities; ordinary shares break 12:00-13:00, which is what is modelled. The current list of Extended Trading Securities was not checked.",
+ "data_as_of": "2026-11-25",
+ "extra_sources": [
+  {
+   "url": "https://www.hkex.com.hk/eng/rulesreg/traderules/sehk/documents/chap-5_eng.pdf",
+   "retrieved": "2026-11-25",
+   "note": "Explains the 'Extended Morning Session 12:00 noon - 1:00 p.m.' row on the hours page: it applies only to designated Extended Trading Securities (Rule 501A).",
+   "check": "script"
+  }
+ ]
+}

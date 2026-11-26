@@ -1,0 +1,501 @@
+{
+ "id": "nasdaq",
+ "mic": "XNAS",
+ "aliases": [
+  "the nasdaq stock market",
+  "nasdaq stock market"
+ ],
+ "name": "The Nasdaq Stock Market",
+ "kind": "equities",
+ "tz": "America/New_York",
+ "status": "official",
+ "primary_sessions": [
+  "regular"
+ ],
+ "calendar_coverage": {
+  "from": "2026-01-01",
+  "to": "2027-12-31"
+ },
+ "calendar_url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+ "schedule": [
+  {
+   "effective_from": null,
+   "effective_to": "2026-12-05",
+   "sessions": [
+    {
+     "name": "pre_market",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "04:00",
+     "close": "09:30",
+     "source": {
+      "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+      "retrieved": "2026-11-25",
+      "manual_check": "site does not answer a checker that identifies itself (timeout)",
+      "check": "script"
+     }
+    },
+    {
+     "name": "regular",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "09:30",
+     "close": "16:00",
+     "source": {
+      "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+      "retrieved": "2026-11-25",
+      "manual_check": "site does not answer a checker that identifies itself (timeout)",
+      "check": "script",
+      "states_hours": true
+     }
+    },
+    {
+     "name": "after_hours",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "16:00",
+     "close": "20:00",
+     "source": {
+      "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+      "retrieved": "2026-11-25",
+      "manual_check": "site does not answer a checker that identifies itself (timeout)",
+      "check": "script"
+     }
+    }
+   ]
+  },
+  {
+   "effective_from": "2026-12-06",
+   "effective_to": null,
+   "sessions": [
+    {
+     "name": "overnight",
+     "days": [
+      6,
+      0,
+      1,
+      2,
+      3
+     ],
+     "open": "21:00",
+     "close": "03:55",
+     "source": {
+      "url": "https://www.nasdaq.com/23-5-trading",
+      "retrieved": "2026-11-25",
+      "manual_check": "site does not answer a checker that identifies itself (timeout)",
+      "check": "script"
+     }
+    },
+    {
+     "name": "pre_market",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "04:00",
+     "close": "09:30",
+     "source": {
+      "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+      "retrieved": "2026-11-25",
+      "manual_check": "site does not answer a checker that identifies itself (timeout)",
+      "check": "script"
+     }
+    },
+    {
+     "name": "regular",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "09:30",
+     "close": "16:00",
+     "source": {
+      "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+      "retrieved": "2026-11-25",
+      "manual_check": "site does not answer a checker that identifies itself (timeout)",
+      "check": "script",
+      "states_hours": true
+     }
+    },
+    {
+     "name": "after_hours",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "16:00",
+     "close": "20:00",
+     "source": {
+      "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+      "retrieved": "2026-11-25",
+      "manual_check": "site does not answer a checker that identifies itself (timeout)",
+      "check": "script"
+     }
+    }
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "date": "2026-01-01",
+   "kind": "closed",
+   "name": "New Year's Day",
+   "source": {
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "retrieved": "2026-11-25",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-01-19",
+   "kind": "closed",
+   "name": "MLK, Jr. Day",
+   "source": {
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "retrieved": "2026-11-25",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-02-16",
+   "kind": "closed",
+   "name": "Presidents Day",
+   "source": {
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "retrieved": "2026-11-25",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-04-03",
+   "kind": "closed",
+   "name": "Good Friday",
+   "source": {
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "retrieved": "2026-11-25",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-05-25",
+   "kind": "closed",
+   "name": "Memorial Day",
+   "source": {
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "retrieved": "2026-11-25",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-06-19",
+   "kind": "closed",
+   "name": "Juneteenth",
+   "source": {
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "retrieved": "2026-11-25",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-07-03",
+   "kind": "closed",
+   "name": "Independence Day (Observed)",
+   "source": {
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "retrieved": "2026-11-25",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-09-07",
+   "kind": "closed",
+   "name": "Labor Day",
+   "source": {
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "retrieved": "2026-11-25",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-11-26",
+   "kind": "closed",
+   "name": "Thanksgiving Day",
+   "source": {
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "retrieved": "2026-11-25",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "early_close",
+   "name": "Day after Thanksgiving",
+   "close": "13:00",
+   "sessions": [
+    "regular"
+   ],
+   "source": {
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "retrieved": "2026-11-25",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "script"
+   }
+  },
+  {
+   "kind": "unknown",
+   "name": "after-hours on early-close day",
+   "sessions": [
+    "after_hours"
+   ],
+   "open": "13:00",
+   "close": "20:00",
+   "source": {
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "retrieved": "2026-11-25",
+    "note": "The official holiday page gives the 1:00 p.m. close but not the after-hours schedule for that day.",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "manual"
+   },
+   "date": "2026-11-27"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "early_close",
+   "name": "Christmas Eve",
+   "close": "13:00",
+   "sessions": [
+    "regular"
+   ],
+   "source": {
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "retrieved": "2026-11-25",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "script"
+   }
+  },
+  {
+   "kind": "unknown",
+   "name": "after-hours on early-close day",
+   "sessions": [
+    "after_hours"
+   ],
+   "open": "13:00",
+   "close": "20:00",
+   "source": {
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "retrieved": "2026-11-25",
+    "note": "The official holiday page gives the 1:00 p.m. close but not the after-hours schedule for that day.",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "manual"
+   },
+   "date": "2026-12-24"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "closed",
+   "name": "Christmas Day",
+   "source": {
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "retrieved": "2026-11-25",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "closed",
+   "name": "New Year's Day",
+   "source": {
+    "url": "https://www.nasdaq.com/docs/2027-trading-calendar",
+    "retrieved": "2026-11-25",
+    "note": "value read from a calendar table on the cited page (no per-row sentence)",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "manual"
+   }
+  },
+  {
+   "date": "2027-01-18",
+   "kind": "closed",
+   "name": "Martin Luther King, Jr. Day",
+   "source": {
+    "url": "https://www.nasdaq.com/docs/2027-trading-calendar",
+    "retrieved": "2026-11-25",
+    "note": "value read from a calendar table on the cited page (no per-row sentence)",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "manual"
+   }
+  },
+  {
+   "date": "2027-02-15",
+   "kind": "closed",
+   "name": "Presidents Day",
+   "source": {
+    "url": "https://www.nasdaq.com/docs/2027-trading-calendar",
+    "retrieved": "2026-11-25",
+    "note": "value read from a calendar table on the cited page (no per-row sentence)",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "manual"
+   }
+  },
+  {
+   "date": "2027-03-26",
+   "kind": "closed",
+   "name": "Good Friday",
+   "source": {
+    "url": "https://www.nasdaq.com/docs/2027-trading-calendar",
+    "retrieved": "2026-11-25",
+    "note": "value read from a calendar table on the cited page (no per-row sentence)",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "manual"
+   }
+  },
+  {
+   "date": "2027-05-31",
+   "kind": "closed",
+   "name": "Memorial Day",
+   "source": {
+    "url": "https://www.nasdaq.com/docs/2027-trading-calendar",
+    "retrieved": "2026-11-25",
+    "note": "value read from a calendar table on the cited page (no per-row sentence)",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "manual"
+   }
+  },
+  {
+   "date": "2027-06-18",
+   "kind": "closed",
+   "name": "Juneteenth (observed)",
+   "source": {
+    "url": "https://www.nasdaq.com/docs/2027-trading-calendar",
+    "retrieved": "2026-11-25",
+    "note": "value read from a calendar table on the cited page (no per-row sentence)",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "manual"
+   }
+  },
+  {
+   "date": "2027-07-05",
+   "kind": "closed",
+   "name": "Independence Day (observed)",
+   "source": {
+    "url": "https://www.nasdaq.com/docs/2027-trading-calendar",
+    "retrieved": "2026-11-25",
+    "note": "value read from a calendar table on the cited page (no per-row sentence)",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "manual"
+   }
+  },
+  {
+   "date": "2027-09-06",
+   "kind": "closed",
+   "name": "Labor Day",
+   "source": {
+    "url": "https://www.nasdaq.com/docs/2027-trading-calendar",
+    "retrieved": "2026-11-25",
+    "note": "value read from a calendar table on the cited page (no per-row sentence)",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "manual"
+   }
+  },
+  {
+   "date": "2027-11-25",
+   "kind": "closed",
+   "name": "Thanksgiving Day",
+   "source": {
+    "url": "https://www.nasdaq.com/docs/2027-trading-calendar",
+    "retrieved": "2026-11-25",
+    "note": "value read from a calendar table on the cited page (no per-row sentence)",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "manual"
+   }
+  },
+  {
+   "date": "2027-11-26",
+   "kind": "early_close",
+   "name": "Day after Thanksgiving",
+   "close": "13:00",
+   "sessions": [
+    "regular"
+   ],
+   "source": {
+    "url": "https://www.nasdaq.com/docs/2027-trading-calendar",
+    "retrieved": "2026-11-25",
+    "note": "value read from a calendar table on the cited page (no per-row sentence)",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "manual"
+   }
+  },
+  {
+   "kind": "unknown",
+   "name": "after-hours on early-close day",
+   "sessions": [
+    "after_hours"
+   ],
+   "open": "13:00",
+   "close": "20:00",
+   "source": {
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "retrieved": "2026-11-25",
+    "note": "The official holiday page gives the 1:00 p.m. close but not the after-hours schedule for that day.",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "manual"
+   },
+   "date": "2027-11-26"
+  },
+  {
+   "date": "2027-12-24",
+   "kind": "closed",
+   "name": "Christmas Day (observed)",
+   "source": {
+    "url": "https://www.nasdaq.com/docs/2027-trading-calendar",
+    "retrieved": "2026-11-25",
+    "note": "value read from a calendar table on the cited page (no per-row sentence)",
+    "manual_check": "site does not answer a checker that identifies itself (timeout)",
+    "check": "manual"
+   }
+  }
+ ],
+ "unconfirmed": [
+  "2027 holidays come from Nasdaq's official 2027 trading-calendar PDF, which marks days by colour only (no quotable text); they match the NYSE 2027 list date by date.",
+  "Overnight session close: Nasdaq Trader Alert #2026-46 says 9 p.m. to 4 a.m. ET; the Nasdaq 23/5 page and FAQ say 9:00 p.m. to 3:55 a.m. with a 5-minute pause. The later page (3:55) is used.",
+  "No official Nasdaq notice after 19 Nov 2026 found that confirms or postpones the 6 Dec 2026 start."
+ ],
+ "notes": "Overnight session from Sunday 2026-12-06 (Nasdaq Trader Alert #2026-46): 21:00 to 03:55 ET next day, then a 5-minute pause before pre-market at 04:00 (Nasdaq 23/5 page and FAQ; the alert says 4 a.m.). Trades from 21:00 to midnight carry the next day's trade date. On a weekday holiday the overnight session starts 21:00 on the holiday itself. Nasdaq Texas and PSX keep their hours and are not modelled here.",
+ "data_as_of": "2026-11-25",
+ "session_flags": {
+  "overnight": "overnight session: planned start Sun 2026-12-06 21:00 ET. NYSE Arca's memo RM-26-08 states it as firm; Nasdaq's 23/5 page says it is expected, pending SIP readiness and SEC rule changes"
+ }
+}

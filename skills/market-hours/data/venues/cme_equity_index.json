@@ -1,0 +1,332 @@
+{
+ "id": "cme_equity_index",
+ "mic": "XCME",
+ "aliases": [
+  "cme",
+  "es",
+  "nq",
+  "e-mini",
+  "e-mini s&p",
+  "globex",
+  "cme equity"
+ ],
+ "name": "CME Globex equity index futures (E-mini S&P 500, E-mini Nasdaq-100)",
+ "kind": "futures",
+ "tz": "America/Chicago",
+ "status": "official",
+ "primary_sessions": [
+  "globex"
+ ],
+ "calendar_coverage": {
+  "from": "2026-01-01",
+  "to": "2027-12-31"
+ },
+ "calendar_url": "https://www.cmegroup.com/trading-hours.html",
+ "schedule": [
+  {
+   "sessions": [
+    {
+     "name": "globex",
+     "days": [
+      6,
+      0,
+      1,
+      2,
+      3
+     ],
+     "open": "17:00",
+     "close": "16:00",
+     "source": {
+      "url": "https://www.cmegroup.com/markets/equities/sp/e-mini-sandp500.contractSpecs.html",
+      "retrieved": "2026-11-25",
+      "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+      "check": "script",
+      "states_hours": true
+     }
+    }
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "date": "2026-01-01",
+   "kind": "closed",
+   "name": "New Year's Day",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2025-12-31&toEventDate=2026-01-02&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-01-19",
+   "kind": "early_close",
+   "name": "Martin Luther King Jr. Day",
+   "close": "12:00",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-01-18&toEventDate=2026-01-20&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-02-16",
+   "kind": "early_close",
+   "name": "Presidents' Day",
+   "close": "12:00",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-02-15&toEventDate=2026-02-17&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-04-03",
+   "kind": "early_close",
+   "name": "Good Friday",
+   "close": "08:15",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-04-02&toEventDate=2026-04-05&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-05-25",
+   "kind": "early_close",
+   "name": "Memorial Day",
+   "close": "12:00",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-05-24&toEventDate=2026-05-26&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-06-19",
+   "kind": "early_close",
+   "name": "Juneteenth",
+   "close": "12:00",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-06-18&toEventDate=2026-06-20&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-07-03",
+   "kind": "early_close",
+   "name": "Independence Day (observed)",
+   "close": "12:00",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-07-02&toEventDate=2026-07-05&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-09-07",
+   "kind": "early_close",
+   "name": "Labor Day",
+   "close": "12:00",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-09-06&toEventDate=2026-09-08&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-11-26",
+   "kind": "early_close",
+   "name": "Thanksgiving Day",
+   "close": "12:00",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-11-25&toEventDate=2026-11-27&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "early_close",
+   "name": "Day after Thanksgiving",
+   "close": "12:15",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-11-25&toEventDate=2026-11-27&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "early_close",
+   "name": "Christmas Eve",
+   "close": "12:15",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-12-24&toEventDate=2026-12-26&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "closed",
+   "name": "Christmas Day",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-12-24&toEventDate=2026-12-26&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "closed",
+   "name": "New Year's Day",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-12-31&toEventDate=2027-01-02&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-01-18",
+   "kind": "early_close",
+   "name": "Martin Luther King Jr. Day",
+   "close": "12:00",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-01-17&toEventDate=2027-01-19&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-02-15",
+   "kind": "early_close",
+   "name": "Presidents' Day",
+   "close": "12:00",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-02-14&toEventDate=2027-02-16&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-03-26",
+   "kind": "closed",
+   "name": "Good Friday",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-03-25&toEventDate=2027-03-27&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-05-31",
+   "kind": "early_close",
+   "name": "Memorial Day",
+   "close": "12:00",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-05-30&toEventDate=2027-06-01&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-06-18",
+   "kind": "early_close",
+   "name": "Juneteenth (observed)",
+   "close": "12:00",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-06-17&toEventDate=2027-06-19&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-07-05",
+   "kind": "early_close",
+   "name": "Independence Day (observed)",
+   "close": "12:00",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-07-04&toEventDate=2027-07-06&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-09-06",
+   "kind": "early_close",
+   "name": "Labor Day",
+   "close": "12:00",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-09-05&toEventDate=2027-09-07&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-11-25",
+   "kind": "early_close",
+   "name": "Thanksgiving Day",
+   "close": "12:00",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-11-24&toEventDate=2027-11-26&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-11-26",
+   "kind": "early_close",
+   "name": "Day after Thanksgiving",
+   "close": "12:15",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-11-24&toEventDate=2027-11-26&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-12-24",
+   "kind": "closed",
+   "name": "Christmas Day (observed)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-12-22&toEventDate=2027-12-25&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  }
+ ],
+ "unconfirmed": [
+  "cmegroup.com refuses automated readers; all CME pages were read in a browser.",
+  "CME says holiday trading hours are usually finalised about two weeks before each holiday; 2027 may change.",
+  "Holiday times quoted from the E-mini S&P 500 (ES) schedule; E-mini Nasdaq-100 (NQ) returned identical events but has no separate quote.",
+  "For Juneteenth and 4 July the holiday feed shows Saturday 'open 05:00 / closed 17:00' events dated the following Monday; Globex equity futures do not trade on Saturday and these events are not modelled."
+ ],
+ "notes": "Globex, Chicago time: Sunday 17:00 to Friday 16:00 with a daily 16:00-17:00 maintenance break. Each session runs from 17:00 the day before to 16:00 and belongs to the later date, which is how CME keys its holiday hours. On holidays CME halts matching (pre-open state) at the listed time and reopens at 17:00 for the next trade date. Holiday times are from the ES (E-mini S&P 500) holiday schedule; NQ returned identical events. CME says holiday hours are usually finalised about two weeks before each holiday, so 2027 times can change. Other CME products (FX, energy, rates, metals) have different holiday times and are not included.",
+ "data_as_of": "2026-11-25",
+ "venue_note": "CME says holiday hours are usually finalised about two weeks before each holiday; 2027 holiday rows may still change"
+}

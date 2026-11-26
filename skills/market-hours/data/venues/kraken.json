@@ -1,0 +1,84 @@
+{
+ "id": "kraken",
+ "aliases": [
+  "kraken spot"
+ ],
+ "name": "Kraken (spot crypto)",
+ "kind": "crypto",
+ "tz": "UTC",
+ "status": "provisional",
+ "primary_sessions": [
+  "continuous"
+ ],
+ "schedule": [
+  {
+   "sessions": [
+    {
+     "name": "continuous",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "open": "00:00",
+     "close": "24:00",
+     "source": {
+      "url": "https://www.kraken.com/learn/what-makes-crypto-24-7-365",
+      "retrieved": "2026-11-25",
+      "check": "script",
+      "states_hours": false
+     }
+    }
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "date": "2026-11-26",
+   "kind": "unknown",
+   "name": "scheduled maintenance announced by the operator (phased reopening; duration is an estimate)",
+   "sessions": [
+    "continuous"
+   ],
+   "open": "08:01",
+   "close": "08:16",
+   "source": {
+    "url": "https://status.kraken.com/",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-11-26",
+   "kind": "unknown",
+   "name": "scheduled maintenance announced by the operator (phased reopening; duration is an estimate)",
+   "sessions": [
+    "continuous"
+   ],
+   "open": "08:00",
+   "close": "08:15",
+   "source": {
+    "url": "https://status.kraken.com/",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  }
+ ],
+ "unconfirmed": [
+  "The 24/7 wording comes from Kraken's own learn pages, not from a rulebook or support article.",
+  "No recurring spot maintenance window is documented; each maintenance is announced on status.kraken.com.",
+  "Marked provisional for the same reason as Binance: no rulebook or support article states the hours.",
+  "Calendar range set to 2026-2027, the period this dataset was checked for; the tool does not answer for other years."
+ ],
+ "notes": "No fixed maintenance window: Kraken announces each maintenance on status.kraken.com (after it, markets go briefly cancel-only, then post-only). Kraken xStocks and US perpetuals have their own hours and are not covered.",
+ "data_as_of": "2026-11-25",
+ "venue_note": "maintenance is announced case by case and only windows already announced are in this dataset; check status.kraken.com",
+ "calendar_coverage": {
+  "from": "2026-01-01",
+  "to": "2027-12-31"
+ }
+}

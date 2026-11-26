@@ -1,0 +1,287 @@
+{
+ "id": "nyse",
+ "mic": "XNYS",
+ "aliases": [
+  "new york stock exchange",
+  "nyse tape a"
+ ],
+ "name": "New York Stock Exchange",
+ "kind": "equities",
+ "tz": "America/New_York",
+ "status": "official",
+ "primary_sessions": [
+  "regular"
+ ],
+ "calendar_coverage": {
+  "from": "2026-01-01",
+  "to": "2027-12-31"
+ },
+ "calendar_url": "https://www.nyse.com/markets/hours-calendars",
+ "schedule": [
+  {
+   "sessions": [
+    {
+     "name": "regular",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "09:30",
+     "close": "16:00",
+     "source": {
+      "url": "https://www.nyse.com/markets/hours-calendars",
+      "retrieved": "2026-11-25",
+      "check": "script",
+      "states_hours": true
+     }
+    }
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "date": "2026-01-01",
+   "kind": "closed",
+   "name": "New Year's Day",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-01-19",
+   "kind": "closed",
+   "name": "Martin Luther King, Jr. Day",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-02-16",
+   "kind": "closed",
+   "name": "Washington's Birthday",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-04-03",
+   "kind": "closed",
+   "name": "Good Friday",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-05-25",
+   "kind": "closed",
+   "name": "Memorial Day",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-06-19",
+   "kind": "closed",
+   "name": "Juneteenth National Independence Day",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-07-03",
+   "kind": "closed",
+   "name": "Independence Day (observed)",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-09-07",
+   "kind": "closed",
+   "name": "Labor Day",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-11-26",
+   "kind": "closed",
+   "name": "Thanksgiving Day",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "early_close",
+   "name": "Day after Thanksgiving",
+   "close": "13:00",
+   "sessions": null,
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "early_close",
+   "name": "Christmas Eve",
+   "close": "13:00",
+   "sessions": null,
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "closed",
+   "name": "Christmas Day",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "closed",
+   "name": "New Year's Day",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-01-18",
+   "kind": "closed",
+   "name": "Martin Luther King, Jr. Day",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-02-15",
+   "kind": "closed",
+   "name": "Washington's Birthday",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-03-26",
+   "kind": "closed",
+   "name": "Good Friday",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-05-31",
+   "kind": "closed",
+   "name": "Memorial Day",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-06-18",
+   "kind": "closed",
+   "name": "Juneteenth (observed)",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-07-05",
+   "kind": "closed",
+   "name": "Independence Day (observed)",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-09-06",
+   "kind": "closed",
+   "name": "Labor Day",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-11-25",
+   "kind": "closed",
+   "name": "Thanksgiving Day",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-11-26",
+   "kind": "early_close",
+   "name": "Day after Thanksgiving",
+   "close": "13:00",
+   "sessions": null,
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-12-24",
+   "kind": "closed",
+   "name": "Christmas Day (observed)",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  }
+ ],
+ "unconfirmed": [
+  "The NYSE page lists no early close on 2 Jul 2026, 2 Jul 2027 or 23 Dec 2027; none is modelled."
+ ],
+ "notes": "Core trading session of the NYSE itself (Tape A). Orders can be entered from 06:30 ET but nothing trades before the 09:30 opening auction. On early-close days eligible options close at 13:15. Extended hours on NYSE-group stocks trade on NYSE Arca (venue id nyse_arca). From 2026-12-06 the NYSE itself keeps these hours; the overnight session is on NYSE Arca.",
+ "data_as_of": "2026-11-25"
+}

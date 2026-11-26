@@ -1,0 +1,49 @@
+# Weekly check that the cited official pages this job may read (see NOTICE.md) have not changed.
+# NOT ACTIVE: GitHub only runs workflows inside .github/workflows/. To turn it on:
+#   mkdir -p .github/workflows && cp ci/check-sources.yml .github/workflows/
+# On a problem (failing tests, a changed page, a missing quote) it opens or updates one issue labelled
+# "source-changed". It never edits the data. It reads only sites whose terms allow automated access; it does not use
+# --strict, because 39 pages must be checked by a person anyway (listed as MANUAL in the report).
+name: check-sources
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - name: Offline data checks and tests
+        id: tests
+        continue-on-error: true
+        run: |
+          python3 tools/validate_data.py
+          python3 -m pip install --quiet pytest
+          python3 -m pytest -q tests
+      - name: Re-read official sources
+        id: sources
+        run: |
+          set +e
+          python3 tools/check_sources.py > report.txt 2>&1
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat report.txt
+      - name: Open or update an issue
+        if: always() && (steps.tests.outcome == 'failure' || steps.sources.outputs.code != '0')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Official source changed or unreachable"
+          body="$(printf 'Weekly source check found items to review.\n\n```\n%s\n```\n\nRead each page, update the venue JSON by hand, then run `python3 tools/check_sources.py --update-lock`.' "$(cat report.txt)")"
+          gh label create source-changed --color B60205 --force >/dev/null 2>&1 || true
+          n=$(gh issue list --label source-changed --state open --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --label source-changed --body "$body"; fi

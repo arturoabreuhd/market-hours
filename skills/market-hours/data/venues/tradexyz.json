@@ -1,0 +1,109 @@
+{
+ "id": "tradexyz",
+ "aliases": [
+  "trade.xyz",
+  "trade[xyz]",
+  "xyz",
+  "hyperliquid stocks",
+  "hip-3 stocks"
+ ],
+ "name": "trade[XYZ] tokenized US-stock perpetuals on Hyperliquid (HIP-3)",
+ "kind": "tokenized",
+ "tz": "America/New_York",
+ "status": "official",
+ "primary_sessions": [
+  "trading"
+ ],
+ "info_sessions": {
+  "external_price": "US-market reference price, weekly window for extended-coverage US stocks (holidays not applied)"
+ },
+ "schedule": [
+  {
+   "sessions": [
+    {
+     "name": "trading",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "open": "00:00",
+     "close": "24:00",
+     "source": {
+      "url": "https://docs.trade.xyz/perpetuals/mechanics/discovery-bounds",
+      "retrieved": "2026-11-25",
+      "fetch_url": "https://docs.trade.xyz/perpetuals/mechanics/discovery-bounds.md",
+      "check": "script",
+      "states_hours": true
+     }
+    },
+    {
+     "name": "external_price",
+     "days": [
+      6
+     ],
+     "open": "20:05",
+     "close": "24:00",
+     "source": {
+      "url": "https://docs.trade.xyz/perpetuals/markets/stocks/us",
+      "retrieved": "2026-11-25",
+      "fetch_url": "https://docs.trade.xyz/perpetuals/markets/stocks/us.md",
+      "check": "script",
+      "states_hours": true
+     }
+    },
+    {
+     "name": "external_price",
+     "days": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "open": "00:00",
+     "close": "24:00",
+     "source": {
+      "url": "https://docs.trade.xyz/perpetuals/markets/stocks/us",
+      "retrieved": "2026-11-25",
+      "fetch_url": "https://docs.trade.xyz/perpetuals/markets/stocks/us.md",
+      "check": "script",
+      "states_hours": true
+     }
+    },
+    {
+     "name": "external_price",
+     "days": [
+      4
+     ],
+     "open": "00:00",
+     "close": "20:00",
+     "source": {
+      "url": "https://docs.trade.xyz/perpetuals/markets/stocks/us",
+      "retrieved": "2026-11-25",
+      "fetch_url": "https://docs.trade.xyz/perpetuals/markets/stocks/us.md",
+      "check": "script",
+      "states_hours": true
+     }
+    }
+   ]
+  }
+ ],
+ "exceptions": [],
+ "unconfirmed": [
+  "US market holidays: the external-price window shown ignores holidays; on those days pricing may be internal (the platform's holiday page lists 2026 dates only, without a year).",
+  "Whether the daily 17:00-18:00 ET window for index and commodity markets pauses trading or only switches the price source is not stated.",
+  "Two China-listed stocks say 'Saturday and Sunday: Closed' under internal session hours; whether that stops trading is not stated.",
+  "Per-market bound sizes and reset counts are on the platform's market list and are not copied here.",
+  "Calendar coverage starts 2026-08-13, when the current price-source window began (previously Sunday 20:00 ET)."
+ ],
+ "notes": "Trading is continuous; what has hours is the price source. For the US stocks with extended coverage (listed in the platform's specification table) the oracle uses the external market from Sunday 20:05 to Friday 20:00 ET; outside it (and on US holidays) the oracle moves with an internal, order-book-based average, and the mark price is held within ±(1/max leverage) of a reference price (Discovery Bounds), with a fixed number of resets and then a hard cap until external pricing resumes. Eleven US stocks use external prices only Monday 09:30 to Friday 16:00 ET; index and commodity markets follow futures hours (Sunday 18:00 to Friday 17:00 ET, daily 17:00-18:00 gap). Those groups are not modelled per symbol. Window changed on 13 Aug 2026 (previously Sunday 20:00).",
+ "data_as_of": "2026-11-25",
+ "calendar_coverage": {
+  "from": "2026-08-13",
+  "to": "2027-12-31"
+ }
+}

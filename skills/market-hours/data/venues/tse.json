@@ -1,0 +1,490 @@
+{
+ "id": "tse",
+ "mic": "XJPX",
+ "aliases": [
+  "tokyo stock exchange",
+  "tokyo",
+  "jpx",
+  "xtks"
+ ],
+ "name": "Tokyo Stock Exchange",
+ "kind": "equities",
+ "tz": "Asia/Tokyo",
+ "status": "official",
+ "primary_sessions": [
+  "morning",
+  "afternoon"
+ ],
+ "calendar_coverage": {
+  "from": "2026-01-01",
+  "to": "2027-12-31"
+ },
+ "calendar_url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+ "schedule": [
+  {
+   "sessions": [
+    {
+     "name": "morning",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "09:00",
+     "close": "11:30",
+     "source": {
+      "url": "https://www.jpx.co.jp/english/equities/trading/domestic/01.html",
+      "retrieved": "2026-11-25",
+      "check": "script",
+      "states_hours": true
+     }
+    },
+    {
+     "name": "afternoon",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "12:30",
+     "close": "15:30",
+     "source": {
+      "url": "https://www.jpx.co.jp/english/equities/trading/domestic/01.html",
+      "retrieved": "2026-11-25",
+      "check": "script",
+      "states_hours": true
+     }
+    }
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "date": "2026-01-01",
+   "kind": "closed",
+   "name": "New Year's Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-01-02",
+   "kind": "closed",
+   "name": "Market Holiday",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-01-03",
+   "kind": "closed",
+   "name": "Market Holiday",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-01-12",
+   "kind": "closed",
+   "name": "Coming of Age Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-02-11",
+   "kind": "closed",
+   "name": "National Foundation Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-02-23",
+   "kind": "closed",
+   "name": "Emperor's Birthday",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-03-20",
+   "kind": "closed",
+   "name": "Vernal Equinox",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-04-29",
+   "kind": "closed",
+   "name": "Showa Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-05-03",
+   "kind": "closed",
+   "name": "Constitution Memorial Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-05-04",
+   "kind": "closed",
+   "name": "Greenery Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-05-05",
+   "kind": "closed",
+   "name": "Children's Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-05-06",
+   "kind": "closed",
+   "name": "Constitution Memorial Day (May 3) observed",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-07-20",
+   "kind": "closed",
+   "name": "Marine Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-08-11",
+   "kind": "closed",
+   "name": "Mountain Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-09-21",
+   "kind": "closed",
+   "name": "Respect for the Aged Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-09-22",
+   "kind": "closed",
+   "name": "Holiday (Rule 3, Paragraph 3 of Act on National Holidays)",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-09-23",
+   "kind": "closed",
+   "name": "Autumnal Equinox",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-10-12",
+   "kind": "closed",
+   "name": "Sports Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-11-03",
+   "kind": "closed",
+   "name": "Culture Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "closed",
+   "name": "Labor Thanksgiving Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "closed",
+   "name": "Market Holiday",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "closed",
+   "name": "New Year's Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "closed",
+   "name": "Market Holiday",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "kind": "closed",
+   "name": "Market Holiday",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-01-11",
+   "kind": "closed",
+   "name": "Coming of Age Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-02-11",
+   "kind": "closed",
+   "name": "National Foundation Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-02-23",
+   "kind": "closed",
+   "name": "Emperor's Birthday",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-03-21",
+   "kind": "closed",
+   "name": "Vernal Equinox",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-03-22",
+   "kind": "closed",
+   "name": "Vernal Equinox (Mar. 21) observed",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-04-29",
+   "kind": "closed",
+   "name": "Showa Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-05-03",
+   "kind": "closed",
+   "name": "Constitution Memorial Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-05-04",
+   "kind": "closed",
+   "name": "Greenery Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-05-05",
+   "kind": "closed",
+   "name": "Children's Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-07-19",
+   "kind": "closed",
+   "name": "Marine Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-08-11",
+   "kind": "closed",
+   "name": "Mountain Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-09-20",
+   "kind": "closed",
+   "name": "Respect for the Aged Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-09-23",
+   "kind": "closed",
+   "name": "Autumnal Equinox",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-10-11",
+   "kind": "closed",
+   "name": "Sports Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-11-03",
+   "kind": "closed",
+   "name": "Culture Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-11-23",
+   "kind": "closed",
+   "name": "Labor Thanksgiving Day",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-12-31",
+   "kind": "closed",
+   "name": "Market Holiday",
+   "source": {
+    "url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  }
+ ],
+ "unconfirmed": [
+  "No half days or early closes: neither the hours page nor the holiday page mentions any, but no page says so explicitly.",
+  "Holidays falling on weekends are listed because the source lists them; they do not affect sessions."
+ ],
+ "notes": "Morning session 09:00-11:30, afternoon 12:30-15:30 Tokyo time (15:30 close since 5 Nov 2024, with a closing auction; pre-closing 15:25-15:30). Japan has no daylight-saving time. Announced: a random closing between 15:29:30 and 15:30:00 from 12 Oct 2027 (nominal close stays 15:30). Holidays that fall on weekends are listed because the source lists them.",
+ "data_as_of": "2026-11-25",
+ "extra_sources": [
+  {
+   "url": "https://www.jpx.co.jp/english/equities/trading/strengthening/index.html",
+   "retrieved": "2026-11-25",
+   "check": "script"
+  }
+ ]
+}

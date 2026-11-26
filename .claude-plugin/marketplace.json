@@ -1,0 +1,14 @@
+{
+  "name": "market-hours",
+  "description": "Market open/close times from officially sourced data.",
+  "owner": {
+    "name": "Emergence"
+  },
+  "plugins": [
+    {
+      "name": "market-hours",
+      "source": "./",
+      "description": "Is the market open? Exchange, futures, crypto and tokenized-stock hours with an official source on every row."
+    }
+  ]
+}

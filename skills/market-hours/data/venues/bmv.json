@@ -1,0 +1,229 @@
+{
+ "id": "bmv",
+ "mic": "XMEX",
+ "aliases": [
+  "bolsa mexicana de valores",
+  "bolsa mexicana",
+  "mexico"
+ ],
+ "name": "Bolsa Mexicana de Valores",
+ "kind": "equities",
+ "tz": "America/Mexico_City",
+ "status": "official",
+ "primary_sessions": [
+  "regular"
+ ],
+ "calendar_coverage": {
+  "from": "2026-01-01",
+  "to": "2026-12-31"
+ },
+ "calendar_url": "https://www.bmv.com.mx/es/grupo-bmv/calendario-de-dias-festivos",
+ "schedule": [
+  {
+   "while_dst_in": {
+    "zone": "America/New_York",
+    "dst": false
+   },
+   "sessions": [
+    {
+     "name": "opening_auction",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "08:00",
+     "close": "08:30",
+     "source": {
+      "url": "https://bmv.com.mx/docs-pub/MARCO_NORMATIVO/CTEN_MERMO/20260723_V1.97_Clarif_Dto.Aranceles_Ambiente_Pruerbas.pdf",
+      "retrieved": "2026-11-25",
+      "check": "script"
+     }
+    },
+    {
+     "name": "regular",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "08:30",
+     "close": "15:00",
+     "source": {
+      "url": "https://bmv.com.mx/docs-pub/MARCO_NORMATIVO/CTEN_MERMO/20260723_V1.97_Clarif_Dto.Aranceles_Ambiente_Pruerbas.pdf",
+      "retrieved": "2026-11-25",
+      "check": "script",
+      "states_hours": true
+     }
+    }
+   ]
+  },
+  {
+   "while_dst_in": {
+    "zone": "America/New_York",
+    "dst": true
+   },
+   "sessions": [
+    {
+     "name": "opening_auction",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "07:00",
+     "close": "07:30",
+     "source": {
+      "url": "https://bmv.com.mx/docs-pub/MARCO_NORMATIVO/CTEN_MERMO/20260723_V1.97_Clarif_Dto.Aranceles_Ambiente_Pruerbas.pdf",
+      "retrieved": "2026-11-25",
+      "check": "script"
+     }
+    },
+    {
+     "name": "regular",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "07:30",
+     "close": "14:00",
+     "source": {
+      "url": "https://bmv.com.mx/docs-pub/MARCO_NORMATIVO/CTEN_MERMO/20260723_V1.97_Clarif_Dto.Aranceles_Ambiente_Pruerbas.pdf",
+      "retrieved": "2026-11-25",
+      "check": "script",
+      "states_hours": true
+     }
+    }
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "date": "2026-01-01",
+   "kind": "closed",
+   "name": "Año Nuevo",
+   "source": {
+    "url": "https://www.bmv.com.mx/es/grupo-bmv/calendario-de-dias-festivos",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-02-02",
+   "kind": "closed",
+   "name": "Conmemoración del 5 de febrero",
+   "source": {
+    "url": "https://www.bmv.com.mx/es/grupo-bmv/calendario-de-dias-festivos",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-03-16",
+   "kind": "closed",
+   "name": "Conmemoración del 21 de marzo",
+   "source": {
+    "url": "https://www.bmv.com.mx/es/grupo-bmv/calendario-de-dias-festivos",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-04-02",
+   "kind": "closed",
+   "name": "Jueves Santo",
+   "source": {
+    "url": "https://www.bmv.com.mx/es/grupo-bmv/calendario-de-dias-festivos",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-04-03",
+   "kind": "closed",
+   "name": "Viernes Santo",
+   "source": {
+    "url": "https://www.bmv.com.mx/es/grupo-bmv/calendario-de-dias-festivos",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-05-01",
+   "kind": "closed",
+   "name": "Día del trabajo",
+   "source": {
+    "url": "https://www.bmv.com.mx/es/grupo-bmv/calendario-de-dias-festivos",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-09-16",
+   "kind": "closed",
+   "name": "Día de la Independencia",
+   "source": {
+    "url": "https://www.bmv.com.mx/es/grupo-bmv/calendario-de-dias-festivos",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-11-02",
+   "kind": "closed",
+   "name": "Día de muertos",
+   "source": {
+    "url": "https://www.bmv.com.mx/es/grupo-bmv/calendario-de-dias-festivos",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-11-16",
+   "kind": "closed",
+   "name": "Conmemoración del 20 de noviembre",
+   "source": {
+    "url": "https://www.bmv.com.mx/es/grupo-bmv/calendario-de-dias-festivos",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "closed",
+   "name": "Día del empleado bancario",
+   "source": {
+    "url": "https://www.bmv.com.mx/es/grupo-bmv/calendario-de-dias-festivos",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "closed",
+   "name": "Navidad",
+   "source": {
+    "url": "https://www.bmv.com.mx/es/grupo-bmv/calendario-de-dias-festivos",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  }
+ ],
+ "unconfirmed": [
+  "2027 non-business days: not published by the BMV or by the CNBV in the Diario Oficial as of 2026-11-25 (the 2026 list was published on 10 Dec 2025).",
+  "The rulebook ties the earlier hours to US daylight-saving time but publishes no switch dates; the tool uses the dates on which New York is on DST (IANA database).",
+  "The BMV web hours tab showed 07:30-14:00 (the US-summer hours) on 2026-11-25 while the US was on standard time; the rulebook (Manual Operativo v1.97/2026) says 08:30-15:00 then, and 5-minute market data for WALMEX on 24-25 Nov 2026 starts at 08:30. The rulebook is used; the conflict is printed with every BMV answer."
+ ],
+ "notes": "Mexico City has had no daylight-saving time since 2022, but the BMV rulebook (Manual Operativo v1.97/2026, 1.1.2) moves the session one hour earlier while the United States is on daylight-saving time, to stay aligned with New York: 07:30-14:00 instead of 08:30-15:00. The tool switches on the local dates when New York is on DST at noon (IANA database); the BMV publishes no separate list of switch dates. Opening auction ends at a random time just before the continuous session; there is no closing auction (closing price is a weighted average of the last minutes). 2027 non-business days are not published yet: the calendar ends 2026-12-31.",
+ "data_as_of": "2026-11-25",
+ "venue_note": "hours follow the BMV rulebook; the BMV web hours tab shows 07:30-14:00 without a season (conflict, see `sources bmv`)"
+}

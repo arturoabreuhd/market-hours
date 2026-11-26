@@ -1,0 +1,362 @@
+{
+ "id": "lse",
+ "mic": "XLON",
+ "aliases": [
+  "london stock exchange",
+  "london",
+  "sets"
+ ],
+ "name": "London Stock Exchange (SETS order book)",
+ "kind": "equities",
+ "tz": "Europe/London",
+ "status": "official",
+ "primary_sessions": [
+  "regular"
+ ],
+ "calendar_coverage": {
+  "from": "2026-01-01",
+  "to": "2027-12-31"
+ },
+ "calendar_url": "https://www.londonstockexchange.com/resources/markets-products/business-days",
+ "schedule": [
+  {
+   "sessions": [
+    {
+     "name": "opening_auction",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "07:50",
+     "close": "08:00",
+     "source": {
+      "url": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/technical-library/millennium-exchange-and-tradecho-business-parameters.xlsx",
+      "retrieved": "2026-11-25",
+      "check": "script"
+     }
+    },
+    {
+     "name": "regular",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "08:00",
+     "close": "16:30",
+     "source": {
+      "url": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/technical-library/millennium-exchange-and-tradecho-business-parameters.xlsx",
+      "retrieved": "2026-11-25",
+      "check": "script",
+      "states_hours": true
+     }
+    },
+    {
+     "name": "closing_auction",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "16:30",
+     "close": "16:35",
+     "source": {
+      "url": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/technical-library/millennium-exchange-and-tradecho-business-parameters.xlsx",
+      "retrieved": "2026-11-25",
+      "check": "script"
+     }
+    }
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "date": "2026-01-01",
+   "kind": "closed",
+   "name": "New Year's Day",
+   "source": {
+    "url": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/guides/settlement-calendar.xlsx",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-04-03",
+   "kind": "closed",
+   "name": "Good Friday",
+   "source": {
+    "url": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/guides/settlement-calendar.xlsx",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-04-06",
+   "kind": "closed",
+   "name": "Easter Monday",
+   "source": {
+    "url": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/guides/settlement-calendar.xlsx",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-05-04",
+   "kind": "closed",
+   "name": "Early May Bank Holiday",
+   "source": {
+    "url": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/guides/settlement-calendar.xlsx",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-05-25",
+   "kind": "closed",
+   "name": "Spring Bank Holiday",
+   "source": {
+    "url": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/guides/settlement-calendar.xlsx",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-08-31",
+   "kind": "closed",
+   "name": "Summer Bank Holiday",
+   "source": {
+    "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "early_close",
+   "name": "Christmas Holiday half day",
+   "close": "12:30",
+   "sessions": [
+    "regular"
+   ],
+   "source": {
+    "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "modified",
+   "name": "Christmas Holiday half day (closing auction)",
+   "sessions": [
+    "closing_auction"
+   ],
+   "open": "12:30",
+   "close": "12:35",
+   "source": {
+    "url": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/technical-library/millennium-exchange-and-tradecho-business-parameters.xlsx",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "closed",
+   "name": "Christmas Day",
+   "source": {
+    "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "closed",
+   "name": "Boxing Day (substitute)",
+   "source": {
+    "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "early_close",
+   "name": "New Year's Holiday half day",
+   "close": "12:30",
+   "sessions": [
+    "regular"
+   ],
+   "source": {
+    "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "modified",
+   "name": "New Year's Holiday half day (closing auction)",
+   "sessions": [
+    "closing_auction"
+   ],
+   "open": "12:30",
+   "close": "12:35",
+   "source": {
+    "url": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/technical-library/millennium-exchange-and-tradecho-business-parameters.xlsx",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "closed",
+   "name": "New Year's Day",
+   "source": {
+    "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-03-26",
+   "kind": "closed",
+   "name": "Good Friday",
+   "source": {
+    "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-03-29",
+   "kind": "closed",
+   "name": "Easter Monday",
+   "source": {
+    "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-05-03",
+   "kind": "closed",
+   "name": "Early May Bank Holiday",
+   "source": {
+    "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-05-31",
+   "kind": "closed",
+   "name": "Spring Bank Holiday",
+   "source": {
+    "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-08-30",
+   "kind": "closed",
+   "name": "Summer Bank Holiday",
+   "source": {
+    "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-12-24",
+   "kind": "early_close",
+   "name": "Christmas Holiday half day",
+   "close": "12:30",
+   "sessions": [
+    "regular"
+   ],
+   "source": {
+    "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-12-24",
+   "kind": "modified",
+   "name": "Christmas Holiday half day (closing auction)",
+   "sessions": [
+    "closing_auction"
+   ],
+   "open": "12:30",
+   "close": "12:35",
+   "source": {
+    "url": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/technical-library/millennium-exchange-and-tradecho-business-parameters.xlsx",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-12-27",
+   "kind": "closed",
+   "name": "Christmas Day (substitute)",
+   "source": {
+    "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-12-28",
+   "kind": "closed",
+   "name": "Boxing Day (substitute)",
+   "source": {
+    "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-12-31",
+   "kind": "early_close",
+   "name": "New Year's Holiday half day",
+   "close": "12:30",
+   "sessions": [
+    "regular"
+   ],
+   "source": {
+    "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-12-31",
+   "kind": "modified",
+   "name": "New Year's Holiday half day (closing auction)",
+   "sessions": [
+    "closing_auction"
+   ],
+   "open": "12:30",
+   "close": "12:35",
+   "source": {
+    "url": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/technical-library/millennium-exchange-and-tradecho-business-parameters.xlsx",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  }
+ ],
+ "unconfirmed": [
+  "January-May 2026 closures come from the LSE's official settlement calendar (non-settlement days), because the Business days page now starts at 31 Aug 2026. They match the England and Wales bank holidays the page says the LSE observes."
+ ],
+ "notes": "SETS continuous trading 08:00-16:30 London time; opening auction 07:50-08:00 and closing auction 16:30-16:35 (auction ends are subject to a random 30-second end and extensions). Half days: continuous trading until 12:30, closing auction 12:30-12:35. On index-expiry Fridays continuous trading pauses 10:10-10:15 for the EDSP auction (not modelled). SETSqx securities trade in periodic auctions (not modelled).",
+ "data_as_of": "2026-11-25"
+}

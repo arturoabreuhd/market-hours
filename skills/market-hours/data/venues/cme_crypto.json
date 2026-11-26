@@ -1,0 +1,325 @@
+{
+ "id": "cme_crypto",
+ "mic": "XCME",
+ "aliases": [
+  "cme",
+  "globex",
+  "cme bitcoin",
+  "cme btc",
+  "cme ether",
+  "btc futures",
+  "cme crypto futures"
+ ],
+ "name": "CME Globex cryptocurrency futures (Bitcoin, Ether)",
+ "kind": "futures",
+ "tz": "America/Chicago",
+ "status": "official",
+ "primary_sessions": [
+  "globex"
+ ],
+ "calendar_coverage": {
+  "from": "2026-05-30",
+  "to": "2027-12-31"
+ },
+ "calendar_url": "https://www.cmegroup.com/trading-hours.html",
+ "schedule": [
+  {
+   "effective_from": "2026-05-29",
+   "sessions": [
+    {
+     "name": "globex",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "00:00",
+     "close": "16:00",
+     "source": {
+      "url": "https://www.cmegroup.com/markets/cryptocurrencies/bitcoin/bitcoin.contractSpecs.html",
+      "retrieved": "2026-11-25",
+      "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+      "check": "script",
+      "states_hours": true
+     }
+    },
+    {
+     "name": "globex",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "16:02",
+     "close": "24:00",
+     "source": {
+      "url": "https://www.cmegroup.com/markets/cryptocurrencies/bitcoin/bitcoin.contractSpecs.html",
+      "retrieved": "2026-11-25",
+      "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+      "check": "script",
+      "states_hours": true
+     }
+    },
+    {
+     "name": "globex",
+     "days": [
+      5
+     ],
+     "open": "00:00",
+     "close": "02:00",
+     "source": {
+      "url": "https://www.cmegroup.com/markets/cryptocurrencies/bitcoin/bitcoin.contractSpecs.html",
+      "retrieved": "2026-11-25",
+      "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+      "check": "script",
+      "states_hours": true
+     }
+    },
+    {
+     "name": "globex",
+     "days": [
+      5
+     ],
+     "open": "04:00",
+     "close": "24:00",
+     "source": {
+      "url": "https://www.cmegroup.com/markets/cryptocurrencies/bitcoin/bitcoin.contractSpecs.html",
+      "retrieved": "2026-11-25",
+      "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+      "check": "script",
+      "states_hours": true
+     }
+    },
+    {
+     "name": "globex",
+     "days": [
+      6
+     ],
+     "open": "00:00",
+     "close": "24:00",
+     "source": {
+      "url": "https://www.cmegroup.com/markets/cryptocurrencies/bitcoin/bitcoin.contractSpecs.html",
+      "retrieved": "2026-11-25",
+      "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+      "check": "script",
+      "states_hours": true
+     }
+    }
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "date": "2026-06-19",
+   "kind": "regular",
+   "name": "Juneteenth (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-06-18&toEventDate=2026-06-20&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-07-03",
+   "kind": "regular",
+   "name": "Independence Day (observed) (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-07-02&toEventDate=2026-07-05&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-09-07",
+   "kind": "regular",
+   "name": "Labor Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-09-06&toEventDate=2026-09-08&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-11-26",
+   "kind": "regular",
+   "name": "Thanksgiving Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-11-25&toEventDate=2026-11-27&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "regular",
+   "name": "Day after Thanksgiving (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-11-25&toEventDate=2026-11-27&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "regular",
+   "name": "Christmas Eve (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-12-24&toEventDate=2026-12-26&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "regular",
+   "name": "Christmas Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-12-24&toEventDate=2026-12-26&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "regular",
+   "name": "New Year's Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-12-31&toEventDate=2027-01-02&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-01-18",
+   "kind": "regular",
+   "name": "Martin Luther King Jr. Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-01-17&toEventDate=2027-01-19&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-02-15",
+   "kind": "regular",
+   "name": "Presidents' Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-02-14&toEventDate=2027-02-16&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-03-26",
+   "kind": "regular",
+   "name": "Good Friday (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-03-25&toEventDate=2027-03-27&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-05-31",
+   "kind": "regular",
+   "name": "Memorial Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-05-30&toEventDate=2027-06-01&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-06-18",
+   "kind": "regular",
+   "name": "Juneteenth (observed) (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-06-17&toEventDate=2027-06-19&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-07-05",
+   "kind": "regular",
+   "name": "Independence Day (observed) (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-07-04&toEventDate=2027-07-06&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-09-06",
+   "kind": "regular",
+   "name": "Labor Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-09-05&toEventDate=2027-09-07&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-11-25",
+   "kind": "regular",
+   "name": "Thanksgiving Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-11-24&toEventDate=2027-11-26&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-11-26",
+   "kind": "regular",
+   "name": "Day after Thanksgiving (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-11-24&toEventDate=2027-11-26&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2027-12-24",
+   "kind": "regular",
+   "name": "Christmas Day (observed) (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "source": {
+    "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-12-22&toEventDate=2027-12-25&isProtected",
+    "retrieved": "2026-11-25",
+    "manual_check": "cmegroup.com refuses automated readers (403/timeout); read in a browser",
+    "check": "script"
+   }
+  }
+ ],
+ "unconfirmed": [
+  "cmegroup.com refuses automated readers; all CME pages were read in a browser.",
+  "CME says holiday trading hours are usually finalised about two weeks before each holiday; 2027 may change.",
+  "Only Bitcoin and Ether contract specs were checked; the notice covers cryptocurrency futures and options in general. Micro Bitcoin, Solana, XRP and others were not checked one by one.",
+  "Sundays: the specs list only the Saturday 02:00-04:00 and Monday-Friday 16:00-16:02 CT windows, so Sunday is treated as open all day.",
+  "CME sometimes extends the Saturday maintenance on specific dates; those dates are not in this dataset (CME's feed refuses automated readers and was not re-read for them)."
+ ],
+ "notes": "24/7 since Friday 29 May 2026, 16:00 CT (CME Globex notice 20260525), except maintenance Saturday 02:00-04:00 CT and Monday-Friday 16:00-16:02 CT (Bitcoin and Ether contract specs). Trades on holidays and from Friday afternoon to Sunday afternoon carry the next business day's trade date. No holiday closures are listed for 2026-2027 after the switch. Checked for BTC and ETH; other crypto products (Micro Bitcoin, SOL, XRP...) were not checked one by one.",
+ "data_as_of": "2026-11-25",
+ "venue_note": "Saturday maintenance shown as 02:00-04:00 CT; CME can extend it on specific Saturdays and those dates are not in this dataset. Check cmegroup.com/trading-hours.html for a given Saturday"
+}

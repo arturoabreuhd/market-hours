@@ -1,0 +1,70 @@
+{
+ "id": "coinbase_exchange",
+ "aliases": [
+  "coinbase"
+ ],
+ "name": "Coinbase Exchange (spot crypto)",
+ "kind": "crypto",
+ "tz": "UTC",
+ "status": "provisional",
+ "primary_sessions": [
+  "continuous"
+ ],
+ "schedule": [
+  {
+   "sessions": [
+    {
+     "name": "continuous",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "open": "00:00",
+     "close": "24:00",
+     "source": {
+      "url": "https://www.coinbase.com/legal/trading_rules",
+      "retrieved": "2026-11-25",
+      "note": "The quote does not say 24/7; it says trading may be suspended for maintenance or upgrades.",
+      "manual_check": "site returns 403 to automated readers",
+      "check": "script",
+      "states_hours": false
+     }
+    }
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "date": "2026-12-05",
+   "kind": "unknown",
+   "name": "scheduled maintenance announced by the operator (phased reopening; duration is an estimate)",
+   "sessions": [
+    "continuous"
+   ],
+   "open": "15:00",
+   "close": "19:00",
+   "source": {
+    "url": "https://status.exchange.coinbase.com/",
+    "retrieved": "2026-11-25",
+    "check": "script"
+   }
+  }
+ ],
+ "unconfirmed": [
+  "No official page found that states Coinbase Exchange trades 24/7: the exchange API docs do not discuss hours, and the help page on trading hours refused every automated and browser request.",
+  "No recurring maintenance window is documented; maintenance is announced one by one on status.exchange.coinbase.com.",
+  "Calendar range set to 2026-2027, the period this dataset was checked for; the tool does not answer for other years."
+ ],
+ "notes": "Marked provisional: the cited trading rules say trading may be suspended for maintenance or upgrades, but no official page found states '24/7' in so many words. Maintenance is announced one by one on status.exchange.coinbase.com (e.g. Saturday 5 Dec 2026, about 15:00-19:00 UTC, with a phased reopening).",
+ "data_as_of": "2026-11-25",
+ "venue_note": "maintenance is announced case by case and only windows already announced are in this dataset; check status.exchange.coinbase.com",
+ "calendar_coverage": {
+  "from": "2026-01-01",
+  "to": "2027-12-31"
+ }
+}

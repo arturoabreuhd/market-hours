@@ -1,0 +1,54 @@
+{
+ "id": "hyperliquid",
+ "aliases": [
+  "hl",
+  "hyperliquid perps"
+ ],
+ "name": "Hyperliquid (perpetuals, core markets)",
+ "kind": "crypto",
+ "tz": "UTC",
+ "status": "provisional",
+ "primary_sessions": [
+  "continuous"
+ ],
+ "schedule": [
+  {
+   "sessions": [
+    {
+     "name": "continuous",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "open": "00:00",
+     "close": "24:00",
+     "source": {
+      "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/contract-specifications",
+      "retrieved": "2026-11-25",
+      "note": "Hyperliquid's documentation publishes no trading hours or closures; continuous trading is inferred, not quoted.",
+      "check": "manual",
+      "states_hours": false
+     }
+    }
+   ]
+  }
+ ],
+ "exceptions": [],
+ "unconfirmed": [
+  "Hyperliquid's documentation states no trading hours and no closures; continuous trading is inferred, not quoted.",
+  "Scheduled network upgrades or maintenance are not documented.",
+  "Calendar range set to 2026-2027, the period this dataset was checked for; the tool does not answer for other years."
+ ],
+ "notes": "Core perpetual markets. Third-party HIP-3 markets (tokenized stocks, indices, commodities) set their own rules: see venue tradexyz. Network upgrades are not documented as scheduled closures.",
+ "data_as_of": "2026-11-25",
+ "venue_note": "network upgrades or maintenance are not in this dataset",
+ "calendar_coverage": {
+  "from": "2026-01-01",
+  "to": "2027-12-31"
+ }
+}

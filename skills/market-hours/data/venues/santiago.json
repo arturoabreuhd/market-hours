@@ -1,0 +1,141 @@
+{
+ "id": "santiago",
+ "mic": "XSGO",
+ "aliases": [
+  "bolsa de santiago",
+  "santiago stock exchange",
+  "chile",
+  "bcs"
+ ],
+ "name": "Bolsa de Santiago (nuam)",
+ "kind": "equities",
+ "tz": "America/Santiago",
+ "status": "official",
+ "primary_sessions": [
+  "regular"
+ ],
+ "calendar_coverage": {
+  "from": "2026-11-25",
+  "to": "2026-12-31"
+ },
+ "calendar_url": "https://www.bolsadesantiago.com/mercado_horarios_feriados",
+ "schedule": [
+  {
+   "sessions": [
+    {
+     "name": "pre_open",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "08:45",
+     "close": "09:05",
+     "source": {
+      "url": "https://www.bolsadesantiago.com/mercado_horarios_feriados",
+      "retrieved": "2026-11-25",
+      "manual_check": "site serves a bot challenge to automated readers",
+      "check": "script"
+     }
+    },
+    {
+     "name": "regular",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "open": "09:05",
+     "close": "16:05",
+     "source": {
+      "url": "https://www.bolsadesantiago.com/mercado_horarios_feriados",
+      "retrieved": "2026-11-25",
+      "manual_check": "site serves a bot challenge to automated readers",
+      "check": "script",
+      "states_hours": true
+     }
+    }
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "date": "2026-12-08",
+   "kind": "closed",
+   "name": "Inmaculada Concepción",
+   "source": {
+    "url": "https://www.bolsadesantiago.com/mercado_horarios_feriados",
+    "retrieved": "2026-11-25",
+    "manual_check": "site serves a bot challenge to automated readers",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "closed",
+   "name": "Navidad",
+   "source": {
+    "url": "https://www.bolsadesantiago.com/mercado_horarios_feriados",
+    "retrieved": "2026-11-25",
+    "manual_check": "site serves a bot challenge to automated readers",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "closed",
+   "name": "Feriado Bancario",
+   "source": {
+    "url": "https://www.bolsadesantiago.com/mercado_horarios_feriados",
+    "retrieved": "2026-11-25",
+    "manual_check": "site serves a bot challenge to automated readers",
+    "check": "script"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "unknown",
+   "name": "possible reduced session (not on the official page as of 2026-11-25)",
+   "sessions": [
+    "pre_open",
+    "regular"
+   ],
+   "source": {
+    "url": "https://www.bolsadesantiago.com/mercado_horarios_feriados",
+    "retrieved": "2026-11-25",
+    "note": "The official hours page lists no reduced sessions. Press reports say the exchange closed at 13:00 on 24 and 30 Dec 2025 by separate announcement; the 2026 hours for these days are not in this dataset's sources.",
+    "manual_check": "site serves a bot challenge to automated readers",
+    "check": "manual"
+   }
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "unknown",
+   "name": "possible reduced session (not on the official page as of 2026-11-25)",
+   "sessions": [
+    "pre_open",
+    "regular"
+   ],
+   "source": {
+    "url": "https://www.bolsadesantiago.com/mercado_horarios_feriados",
+    "retrieved": "2026-11-25",
+    "note": "The official hours page lists no reduced sessions. Press reports say the exchange closed at 13:00 on 24 and 30 Dec 2025 by separate announcement; the 2026 hours for these days are not in this dataset's sources.",
+    "manual_check": "site serves a bot challenge to automated readers",
+    "check": "manual"
+   }
+  }
+ ],
+ "unconfirmed": [
+  "2027 holidays: not published.",
+  "The holiday page does not print the year; the dates match 2026 (the page's US-holiday list confirms it).",
+  "Phases inside 09:05-16:05 (closing auction, post-close period) are not on the official page.",
+  "No official date for the 2026 move to the new trading platform and hours; calendar coverage therefore starts 2026-11-25, the day the hours were read.",
+  "Reduced sessions on 24, 30 or 31 December: none listed on the official page as of 2026-11-25; not checked elsewhere."
+ ],
+ "notes": "Equities trade 09:05-16:05 Santiago local time all year: the official page gives the same hours for 'Invierno (Marzo a Octubre)' and 'Verano (Noviembre a Febrero)'. Chile changes clocks (America/Santiago), the exchange keeps local hours. Pre-opening 08:45-09:05. The page also lists US holidays for foreign securities; they are not closures of the Chilean market and are not included. The site blocks automated downloads.",
+ "data_as_of": "2026-11-25"
+}

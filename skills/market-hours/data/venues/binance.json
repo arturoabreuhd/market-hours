@@ -1,0 +1,71 @@
+{
+ "id": "binance",
+ "aliases": [
+  "binance spot"
+ ],
+ "name": "Binance (spot crypto)",
+ "kind": "crypto",
+ "tz": "UTC",
+ "status": "provisional",
+ "primary_sessions": [
+  "continuous"
+ ],
+ "schedule": [
+  {
+   "sessions": [
+    {
+     "name": "continuous",
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "open": "00:00",
+     "close": "24:00",
+     "source": {
+      "url": "https://www.binance.com/en/academy/articles/what-is-a-spot-market-and-how-to-do-spot-trading",
+      "retrieved": "2026-11-25",
+      "note": "Weak: Binance Academy is educational content about crypto markets in general, not a Binance schedule.",
+      "manual_check": "site serves a bot challenge to automated readers",
+      "check": "script",
+      "states_hours": false
+     }
+    }
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "date": "2026-11-25",
+   "kind": "unknown",
+   "name": "scheduled maintenance announced by the operator (phased reopening; duration is an estimate)",
+   "sessions": [
+    "continuous"
+   ],
+   "open": "06:00",
+   "close": "07:00",
+   "source": {
+    "url": "https://www.binance.com/en/support/announcement/detail/0a9406ec25f44a97b82747ca199ed942",
+    "retrieved": "2026-11-25",
+    "manual_check": "site serves a bot challenge to automated readers",
+    "check": "script"
+   }
+  }
+ ],
+ "unconfirmed": [
+  "No official Binance page (terms, support centre, trading rules) found that states spot trading hours; the only wording is from Binance Academy (educational, about crypto markets in general).",
+  "No scheduled spot-engine maintenance announced as of 2026-11-25; wallet maintenance suspends deposits/withdrawals of one network, not trading. No recurring maintenance window is documented.",
+  "Calendar range set to 2026-2027, the period this dataset was checked for; the tool does not answer for other years."
+ ],
+ "notes": "Marked provisional: the only official wording found is from Binance Academy (educational) about crypto markets in general. Wallet maintenance suspends deposits/withdrawals of one network, not trading.",
+ "data_as_of": "2026-11-25",
+ "venue_note": "maintenance is announced case by case and only windows already announced are in this dataset; check binance.com (Maintenance Updates)",
+ "calendar_coverage": {
+  "from": "2026-01-01",
+  "to": "2027-12-31"
+ }
+}
