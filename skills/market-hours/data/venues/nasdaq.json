@@ -96,9 +96,10 @@
      "close": "03:55",
      "source": {
       "url": "https://www.nasdaq.com/23-5-trading",
-      "retrieved": "2026-11-25",
+      "retrieved": "2026-11-26",
       "manual_check": "site does not answer a checker that identifies itself (timeout)",
-      "check": "script"
+      "check": "manual",
+      "note": "Read by a person in a browser on 2026-11-26: the page gives the new overnight hours as 9:00 pm-3:55 am ET from 6 Dec 2026, next to extended hours 4:00-9:30 am and 4:00-8:00 pm ET. (Nasdaq Trader Alert #2026-46 said 4 a.m.)"
      }
     },
     {
@@ -490,7 +491,6 @@
  ],
  "unconfirmed": [
   "2027 holidays come from Nasdaq's official 2027 trading-calendar PDF, which marks days by colour only (no quotable text); they match the NYSE 2027 list date by date.",
-  "Overnight session close: Nasdaq Trader Alert #2026-46 says 9 p.m. to 4 a.m. ET; the Nasdaq 23/5 page and FAQ say 9:00 p.m. to 3:55 a.m. with a 5-minute pause. The later page (3:55) is used.",
   "No official Nasdaq notice after 19 Nov 2026 found that confirms or postpones the 6 Dec 2026 start."
  ],
  "notes": "Overnight session from Sunday 2026-12-06 (Nasdaq Trader Alert #2026-46): 21:00 to 03:55 ET next day, then a 5-minute pause before pre-market at 04:00 (Nasdaq 23/5 page and FAQ; the alert says 4 a.m.). Trades from 21:00 to midnight carry the next day's trade date. On a weekday holiday the overnight session starts 21:00 on the holiday itself. Nasdaq Texas and PSX keep their hours and are not modelled here.",
