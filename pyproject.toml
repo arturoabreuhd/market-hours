@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "market-hours"
-version = "0.4.0"
+version = "0.5.0"
 description = "Which markets are open now, and when the next open/close is, from officially sourced data."
 readme = "README.md"
 license = "MIT AND CC-BY-4.0"

@@ -193,11 +193,12 @@ class Venue:
         return out
 
     def _apply(self, iv: Interval) -> List[Interval]:
-        for ex in self.exceptions.get(iv.trading_date, []):
-            if ex.sessions is not None and iv.session not in ex.sessions:
-                continue
+        exs = [ex for ex in self.exceptions.get(iv.trading_date, [])
+               if ex.sessions is None or iv.session in ex.sessions]
+        for ex in exs:
             if ex.kind in ("closed", "special"):
                 return []
+        for ex in exs:
             if ex.kind == "early_close":
                 cut = local_dt(self.tz, iv.trading_date, ex.close).astimezone(UTC)
                 if cut <= iv.start:
@@ -210,25 +211,38 @@ class Venue:
                 if b <= a:
                     return []
                 iv = Interval(a, b, iv.session, iv.trading_date, f"modified hours: {ex.name}")
-            elif ex.kind == "unknown":
-                a = local_dt(self.tz, iv.trading_date, ex.open).astimezone(UTC) if ex.open else iv.start
-                b = local_dt(self.tz, iv.trading_date, ex.close).astimezone(UTC) if ex.close else iv.end
-                # The span of doubt may sit inside the session (a maintenance window on a 24/7 venue):
-                # keep the known parts before and after it.
-                parts = []
-                if iv.start < a < iv.end:
-                    parts.append(Interval(iv.start, a, iv.session, iv.trading_date, iv.note))
-                parts.append(Interval(a, b, iv.session, iv.trading_date, f"hours not published: {ex.name}", True))
-                if iv.start < b < iv.end:
-                    parts.append(Interval(b, iv.end, iv.session, iv.trading_date, iv.note))
-                return parts
             elif ex.kind == "late_open":
                 st = local_dt(self.tz, iv.trading_date, ex.open).astimezone(UTC)
                 if st >= iv.end:
                     return []
                 if st > iv.start:
                     iv = Interval(st, iv.end, iv.session, iv.trading_date, f"late open: {ex.name}")
-        return [iv]
+        # Every span of doubt applies (their union), not only the first one: the known parts around them remain.
+        spans = []
+        for ex in exs:
+            if ex.kind == "unknown":
+                a = local_dt(self.tz, iv.trading_date, ex.open).astimezone(UTC) if ex.open else iv.start
+                b = local_dt(self.tz, iv.trading_date, ex.close).astimezone(UTC) if ex.close else iv.end
+                spans.append((a, b, ex.name))
+        if not spans:
+            return [iv]
+        spans.sort()
+        merged_spans = []
+        for a, b, name in spans:
+            if merged_spans and a <= merged_spans[-1][1]:
+                pa, pb, pn = merged_spans[-1]
+                merged_spans[-1] = (pa, max(pb, b), pn)
+            else:
+                merged_spans.append((a, b, name))
+        parts, cursor = [], iv.start
+        for a, b, name in merged_spans:
+            if a > cursor and cursor < iv.end:
+                parts.append(Interval(cursor, min(a, iv.end), iv.session, iv.trading_date, iv.note))
+            parts.append(Interval(a, b, iv.session, iv.trading_date, f"hours not published: {name}", True))
+            cursor = max(cursor, b)
+        if cursor < iv.end:
+            parts.append(Interval(cursor, iv.end, iv.session, iv.trading_date, iv.note))
+        return parts
 
 
 def merged(ivs: List[Interval]) -> List[Interval]:

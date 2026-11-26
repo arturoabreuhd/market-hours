@@ -40,27 +40,12 @@
   {
    "date": "2026-11-26",
    "kind": "unknown",
-   "name": "scheduled maintenance announced by the operator (phased reopening; duration is an estimate)",
+   "name": "scheduled maintenance announced by the operator (about 15 minutes, per the operator)",
    "sessions": [
     "continuous"
    ],
    "open": "08:01",
    "close": "08:16",
-   "source": {
-    "url": "https://status.kraken.com/",
-    "retrieved": "2026-11-25",
-    "check": "script"
-   }
-  },
-  {
-   "date": "2026-11-26",
-   "kind": "unknown",
-   "name": "scheduled maintenance announced by the operator (phased reopening; duration is an estimate)",
-   "sessions": [
-    "continuous"
-   ],
-   "open": "08:00",
-   "close": "08:15",
    "source": {
     "url": "https://status.kraken.com/",
     "retrieved": "2026-11-25",

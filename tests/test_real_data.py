@@ -504,7 +504,7 @@ def test_announced_crypto_maintenance_is_unknown_and_note_on_every_crypto_answer
 
 def test_hkex_half_day_says_no_afternoon_while_open():
     s = st("hkex", HK, 2026, 12, 24, 11)
-    assert s.state == "open" and any("no later session today" in n for n in s.notes)
+    assert s.state == "open" and any("next session opens Mon 28 Dec 09:30" in n for n in s.notes)
 
 
 def test_cme_reason_the_evening_before_good_friday():
@@ -592,3 +592,70 @@ def test_week_prints_data_date_even_if_first_venue_errors():
 
 def test_hour_without_leading_zero():
     assert run("status", "nyse", "--at", "2026-12-01 9:45", "--tz", NY)[0] == 0
+
+
+
+# ---------------- holiday halts, overlapping windows, JSON ----------------
+CME_MONDAY_HALTS = ["2026-01-19", "2026-02-16", "2026-05-25", "2026-09-07", "2027-01-18", "2027-02-15",
+                    "2027-05-31", "2027-07-05", "2027-09-06"]
+
+
+@pytest.mark.parametrize("day", CME_MONDAY_HALTS)
+def test_cme_monday_holiday_evening_session_has_no_false_half_day_note(day):
+    y, m, d = map(int, day.split("-"))
+    morning = st("cme_equity_index", CT, y, m, d, 10)
+    assert any(f"next session opens" in n and "17:00" in n for n in morning.notes), day
+    evening = st("cme_equity_index", CT, y, m, d, 18)
+    assert evening.state == "open"
+    assert not any("early close" in n for n in evening.notes), (day, evening.notes)
+
+
+def test_every_unknown_span_applies_not_only_the_first():
+    from markethours.engine import load_venue
+    v = load_venue({"id": "z", "name": "z", "tz": "UTC", "primary_sessions": ["c"],
+                    "calendar_coverage": {"from": "2026-01-01", "to": "2026-12-31"},
+                    "schedule": [{"sessions": [{"name": "c", "days": [0, 1, 2, 3, 4, 5, 6], "open": "00:00", "close": "24:00",
+                                                "source": {}}]}],
+                    "exceptions": [{"date": "2026-06-01", "kind": "unknown", "name": "a", "sessions": ["c"], "open": "08:00", "close": "09:00"},
+                                   {"date": "2026-06-01", "kind": "unknown", "name": "b", "sessions": ["c"], "open": "12:00", "close": "13:00"}]})
+    assert status(v, utc(2026, 6, 1, 8, 30)).state == "unknown"
+    assert status(v, utc(2026, 6, 1, 10)).state == "open"
+    assert status(v, utc(2026, 6, 1, 12, 30)).state == "unknown"
+
+
+def test_validator_rejects_overlapping_unknown_rows(tmp_path):
+    import shutil
+    src = os.path.join(ROOT, "skills", "market-hours", "data", "venues", "kraken.json")
+    d = json.load(open(src))
+    d["exceptions"].append(dict(d["exceptions"][0], open="08:00", close="08:15"))
+    errs = validate_data.validate(_write(tmp_path, d))
+    assert any("overlaps" in e for e in errs)
+
+
+def _write(tmp_path, d):
+    p = tmp_path / (d["id"] + ".json")
+    p.write_text(json.dumps(d))
+    return p
+
+
+def test_only_trading_maintenance_is_in_the_data():
+    assert not V["binance"].exceptions   # wallet-only maintenance does not stop trading
+    k = [ex for exs in V["kraken"].exceptions.values() for ex in exs]
+    assert len(k) == 1 and (k[0].open, k[0].close) == ("08:01", "08:16")
+    assert status(V["kraken"], utc(2026, 11, 26, 8, 5)).state == "unknown"
+
+
+def test_holidays_json_is_one_document():
+    code, out, _ = run("holidays", "nyse", "lse", "--year", "2026", "--json")
+    d = json.loads(out)
+    assert [v["venue"] for v in d["venues"]] == ["nyse", "lse"]
+    json.loads(run("holidays", "--year", "2026", "--json")[1])
+
+
+def test_sunday_before_monday_holiday_is_weekend_for_regular_session():
+    assert st("nasdaq", NY, 2027, 1, 17, 12).reason == "weekend"
+
+
+def test_checker_does_not_read_kraken_status_page():
+    import check_sources as cs
+    assert "status.kraken.com" in cs.TERMS_NO_AUTOMATION

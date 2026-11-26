@@ -1,6 +1,6 @@
 {
   "name": "market-hours",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Which markets are open now or at a given time, and when the next open or close is: major stock exchanges with 2026-2027 holidays and early closes, CME futures, the US overnight session, crypto and tokenized-stock perps. Every session and holiday cites the exchange's own page.",
   "author": {
     "name": "Emergence"

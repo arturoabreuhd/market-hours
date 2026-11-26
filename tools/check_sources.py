@@ -125,6 +125,7 @@ TERMS_NO_AUTOMATION = {
     "www.londonstockexchange.com": "https://www.lseg.com/en/policies/website-disclaimer",
     "www.hkex.com.hk": "https://www.hkex.com.hk/Global/Exchange/Terms-of-Use?sc_lang=en",
     "www.kraken.com": "https://www.kraken.com/legal/global-terms",
+    "status.kraken.com": "https://www.kraken.com/legal/global-terms",
     "docs.trade.xyz": "https://trade.xyz/terms",
     "www.bmv.com.mx": "https://www.bmv.com.mx/en/terms-of-use",
     "bmv.com.mx": "https://www.bmv.com.mx/en/terms-of-use",

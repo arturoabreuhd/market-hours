@@ -38,24 +38,7 @@
    ]
   }
  ],
- "exceptions": [
-  {
-   "date": "2026-11-25",
-   "kind": "unknown",
-   "name": "scheduled maintenance announced by the operator (phased reopening; duration is an estimate)",
-   "sessions": [
-    "continuous"
-   ],
-   "open": "06:00",
-   "close": "07:00",
-   "source": {
-    "url": "https://www.binance.com/en/support/announcement/detail/0a9406ec25f44a97b82747ca199ed942",
-    "retrieved": "2026-11-25",
-    "manual_check": "site serves a bot challenge to automated readers",
-    "check": "script"
-   }
-  }
- ],
+ "exceptions": [],
  "unconfirmed": [
   "No official Binance page (terms, support centre, trading rules) found that states spot trading hours; the only wording is from Binance Academy (educational, about crypto markets in general).",
   "No scheduled spot-engine maintenance announced as of 2026-11-25; wallet maintenance suspends deposits/withdrawals of one network, not trading. No recurring maintenance window is documented.",

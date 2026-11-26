@@ -35,10 +35,11 @@ Daylight-saving changes come from the IANA time-zone database, not from hand-typ
   after-hours on early-close days; Lima on 24 and 31 Dec 2026 and Santiago on 24 and 30 Dec 2026 (both exchanges have
   shortened those days by separate notice in past years; no notice yet); Xetra's late retail session on 30 Dec 2026
   (the year-end circular gives the closing auction from 14:00 but lists no late session), its whole last session of
-  2027 and the late session on 6, 17 and 27 May 2027 (calendar: "trading hours may differ"); a maintenance window
-  Coinbase announced for 5 Dec 2026.
+  2027 and the late session on 6, 17 and 27 May 2027 (calendar: "trading hours may differ"); the maintenance windows
+  Coinbase and Kraken had announced when the data was read (Coinbase 5 Dec 2026 15:00-19:00 UTC, Kraken spot 26 Nov
+  2026 08:01-08:16 UTC).
 - **"Official" and "provisional", one rule.** A venue is `official` when the operator's own page states the hours of
-  every session the tool counts as open; otherwise `provisional`, flagged on every answer (Kraken, Binance, Coinbase
+  every primary session (the ones counted as open without `--extended`); otherwise `provisional`, flagged on every answer (Kraken, Binance, Coinbase
   Exchange, Hyperliquid: their pages describe crypto as 24/7 in general, or say nothing about hours). The validator
   enforces the rule.
 - **The US overnight session is planned, not yet running.** It starts Sunday 6 Dec 2026, 21:00 New York time,
@@ -58,13 +59,14 @@ Daylight-saving changes come from the IANA time-zone database, not from hand-typ
   60 s in Lima), the latest for HKEX (16:10). BMV's opening auction ends at a random time just before 08:30. Intraday
   auctions, expiry-day auctions and segment-specific timings are not modelled.
 - **Crypto maintenance is mostly not in the data.** Venues announce it case by case on their status pages; only
-  windows already announced when the data was read are in it (one, Coinbase on 5 Dec 2026). Every crypto answer says
-  so.
+  windows already announced for trading on the modelled market when the data was read are in it (two, listed by
+  `tools/source_stats.py`; wallet-only maintenance and other platforms' maintenance are left out). Every crypto answer
+  says so.
 - **trade[XYZ] price-source window ignores US holidays.** The tool says when the US-market reference price applies
   by weekly schedule; on US holidays the platform may price internally (its own holiday page lists 2026 only).
 - **Hong Kong's "Extended Morning Session".** HKEX's hours page lists a 12:00-13:00 row; under HKEX Rule 501A it
   applies only to designated Extended Trading Securities. The data models the lunch break that applies to ordinary
-  shares. On half days the answer says there is no afternoon session.
+  shares. On half days the answer says the session ends early and when the next one opens.
 - **Tested on macOS only.** The tool needs to know your time zone: it reads `TZ` or `/etc/localtime`, and if it
   cannot (as on Windows), it refuses and asks for `--tz` rather than falling back to UTC. Windows is not tested.
 - **The data has a date.** `status`, `day`, `week`, `holidays` and `list` print when the sources were read
@@ -95,7 +97,7 @@ Christmas Eve 2026, seen from Mexico City. NYSE, London and CME equity futures c
 ```console
 $ python3 skills/market-hours/scripts/market_hours.py status nyse lse cme bmv tradexyz --at "2026-12-24 12:30" --tz America/Mexico_City
 At Thu 24 Dec 12:30 CST (2026-12-24 18:30 UTC). Times in America/Mexico_City.
-Data read from official sources on 2026-11-25 (market-hours 0.4.0).
+Data read from official sources on 2026-11-25 (market-hours 0.5.0).
 
 VENUE             STATUS   NEXT CHANGE                                             VENUE LOCAL TIME      NOTE
 nyse              CLOSED   opens Mon 28 Dec 08:30 CST                              Thu 24 Dec 13:30 EST  closed early today at 13:00 New York time: Christmas Eve
@@ -111,7 +113,7 @@ tradexyz          OPEN     no close within 21 days                              
 ```console
 $ python3 skills/market-hours/scripts/market_hours.py day tse hkex --date 2026-12-30 --tz America/New_York
 Trading date 2026-12-30 as each venue counts it (its own time zone). Times in America/New_York; venue time in brackets.
-Data read from official sources on 2026-11-25 (market-hours 0.4.0).
+Data read from official sources on 2026-11-25 (market-hours 0.5.0).
 
 tse (Tokyo Stock Exchange), 2026-12-30: trading day
   morning              Tue 29 Dec 19:00 EST -> Tue 29 Dec 21:30 EST   [Wed 30 Dec 09:00 -> Wed 30 Dec 11:30 JST]
@@ -127,7 +129,7 @@ When the sources this dataset read do not give the hours, the answer is UNKNOWN,
 ```console
 $ python3 skills/market-hours/scripts/market_hours.py status bvl santiago --at "2026-12-24 10:00" --tz America/Lima
 At Thu 24 Dec 10:00 -05 (2026-12-24 15:00 UTC). Times in America/Lima.
-Data read from official sources on 2026-11-25 (market-hours 0.4.0).
+Data read from official sources on 2026-11-25 (market-hours 0.5.0).
 
 VENUE     STATUS   NEXT CHANGE                                             VENUE LOCAL TIME      NOTE
 bvl       UNKNOWN  hours not in dataset sources                            Thu 24 Dec 10:00 -05  regular on 2026-12-24, 09:30-15:50 -05: hours not in the sources this dataset read (possible reduced hours (not yet announced)); check the operator
@@ -138,7 +140,7 @@ The US overnight session is planned from Sunday 6 December 2026 (Nasdaq shown; `
 
 ```console
 $ python3 skills/market-hours/scripts/market_hours.py week nasdaq --at "2026-12-04 18:00" --days 3 --extended --tz America/New_York
-Data read from official sources on 2026-11-25 (market-hours 0.4.0).
+Data read from official sources on 2026-11-25 (market-hours 0.5.0).
 
 The Nasdaq Stock Market (nasdaq), 3 days from Fri 04 Dec 18:00 EST. Times in America/New_York; venue time in brackets.
   after_hours          Fri 04 Dec 18:00 EST -> Fri 04 Dec 20:00 EST   [Fri 18:00 -> Fri 20:00 EST] (opened earlier)
@@ -153,7 +155,7 @@ Outside the published calendar the tool refuses instead of guessing (exit code 1
 ```console
 $ python3 skills/market-hours/scripts/market_hours.py status bmv --at "2027-01-04 09:00" --tz America/Mexico_City
 error: bmv: the calendar in this dataset ends 2026-12-31; cannot answer for 2027-01-04. Check the operator's own calendar (https://www.bmv.com.mx/es/grupo-bmv/calendario-de-dias-festivos).
-Data read from official sources on 2026-11-25 (market-hours 0.4.0).
+Data read from official sources on 2026-11-25 (market-hours 0.5.0).
 ```
 
 A local time that happens twice on a daylight-saving change is refused until you give an offset (exit code 2):
@@ -197,7 +199,7 @@ sessions (start dates conditional).
 |---|---|
 | `status [VENUES...] [--at T] [--tz Z] [--extended] [--json]` | Open / closed / unknown at T (default now), and what comes next. Default command. |
 | `day VENUES... --date D [--extended] [--json]` | One trading date as each venue counts it (in its own time zone): its sessions, or why there are none. |
-| `week VENUES... [--at T] [--days N] [--extended] [--json]` | Every session of each venue for the next N days (1-60), cut at the calendar end. A date alone starts at 00:00 in `--tz`. |
+| `week VENUES... [--at T] [--days N] [--extended] [--json]` | Every session of each venue in the next N×24 hours (N = 1-60), cut at the calendar end. A date alone starts at 00:00 in `--tz`. |
 | `holidays [VENUES...] --year Y [--json]` | Closures, early closes and changed hours in a year. |
 | `sources [VENUES...]` | The official page behind each session (date read, how checked), and what is unconfirmed. |
 | `list [--json]` | Venues, time zones, calendar ranges, data status. |
@@ -226,18 +228,18 @@ versions with start dates (e.g. the overnight session from 2026-12-06), and date
 changed hours, not published) keyed by the local date on which the session closes. Two venues tie their hours to
 New York's daylight-saving time, by rule (BMV) or by announced dates (Lima); both are modelled from their own notices.
 
-**How the rows were checked.** `python3 tools/source_stats.py` counts them: 335 source rows on 55 distinct pages.
-When the data was compiled (25 Nov 2026), 314 rows were checked by script (the relevant text was found in the page as
-saved that day) and 21 by hand (tables, charts or colour-coded calendars with no quotable text, and rows that record
+**How the rows were checked.** `python3 tools/source_stats.py` counts them: 333 source rows on 54 distinct pages.
+When the data was compiled (25-26 Nov 2026), 311 rows were checked by script (the relevant text was found in the page
+as saved that day) and 22 by hand (tables, charts or colour-coded calendars with no quotable text, and rows that record
 what a page does not say). The quoted text is kept by the maintainers as evidence and is not shipped. The tests show
 that the engine reads the data correctly; they do not prove the data is right, which is what the per-row sources are
 for.
 
 The shipped checker, `tools/check_sources.py`, re-reads only sites whose terms allow automated access and that answer
-it: in this release 13 pages (6 of them PDFs, for which it only notices that the file changed). It compares a
+it: in this release 12 pages (6 of them PDFs, for which it only notices that the file changed). It compares a
 fingerprint of each page with `tools/sources.lock.json`, and with `--evidence FILE` also checks that the quotes kept
 by the maintainers are still on the page. The other 42 pages, on sites whose terms forbid robots (NYSE, Nasdaq, CME,
-LSEG, HKEX, BMV, Kraken, trade[XYZ]) or that refuse automated readers (Santiago, Coinbase's legal pages, Binance), are
+LSEG, HKEX, BMV, Kraken including its status page, trade[XYZ]) or that refuse automated readers (Santiago, Coinbase's legal pages, Binance), are
 listed for a person to open in a browser. It prints these counts on every run; `--strict` makes skipped or PDF-only
 sources fail the run. How the sources were read in the first version is in
 [`NOTICE.md`](skills/market-hours/data/NOTICE.md).
@@ -251,10 +253,10 @@ python3 tools/check_sources.py     # re-read the cited pages whose sites allow i
 python3 tools/source_stats.py      # count source rows and how they were checked
 ```
 
-`check.sh` runs 157 tests on Python 3.9. They include: the March and October 2026 and 2027 daylight-saving
+`check.sh` runs 172 tests on Python 3.9. They include: the March and October 2026 and 2027 daylight-saving
 switches in London and Frankfurt and the 2026-2027 switches in New York; all 20 US full-day holidays and the three
 1 p.m. closes of 2026-2027 on NYSE, Nasdaq and NYSE Arca; the start of the overnight session and its holiday rule;
-CME holiday halts; half days in London and Hong Kong; the BMV hour change that follows New York; unknown-hours days;
+CME holiday halts; half days in London and Hong Kong; the CME halt-and-reopen on each Monday holiday; the BMV hour change that follows New York; unknown-hours days;
 the calendar edge; and bad inputs. Most expected values were typed from the same official pages the data comes from. Santiago is tested on summer time only: no Chilean clock change falls inside its
 calendar range.
 

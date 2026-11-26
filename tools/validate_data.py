@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Offline checks on the venue files: every row sourced, dates inside coverage, no duplicate or
-contradictory exceptions, times well formed. Exit 0 = clean. Run by the test suite."""
+"""Offline checks on the venue files: every row sourced, dates inside coverage, no closed/other clash and no
+overlapping unknown/modified rows for the same date and session, times well formed, official/provisional by one rule.
+Exit 0 = clean. Run by the test suite."""
 from __future__ import annotations
 
 import datetime as dt
@@ -77,6 +78,15 @@ def validate(path: Path) -> list:
                     errs.append(f"{where}: special session cannot cross midnight")
         if e["kind"] in ("modified", "unknown") and not e.get("sessions"):
             errs.append(f"{where}: {e['kind']} needs a sessions list")
+        for o in d.get("exceptions", []):
+            if o is e or o["date"] != e["date"] or o["kind"] not in ("unknown", "modified") or e["kind"] not in ("unknown", "modified"):
+                continue
+            shared = set(o.get("sessions") or names) & set(e.get("sessions") or names)
+            if shared and id(o) < id(e):
+                a1, b1 = e.get("open") or "00:00", e.get("close") or "24:00"
+                a2, b2 = o.get("open") or "00:00", o.get("close") or "24:00"
+                if a1 < b2 and a2 < b1:
+                    errs.append(f"{where}: overlaps another {o['kind']} row on the same date and session ({', '.join(sorted(shared))})")
         key = (e["date"], tuple(e.get("sessions") or ()))
         if key in seen and "closed" in (seen[key], e["kind"]):
             errs.append(f"{where}: contradicts another exception on the same date")

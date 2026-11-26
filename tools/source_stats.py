@@ -33,6 +33,14 @@ def main() -> int:
     print(f"  checked by script when compiled: {c['script']}")
     print(f"  checked by hand: {c['manual']}")
     print(f"  on sites that refuse automated readers (manual_check): {sum(1 for r in rows if r.get('manual_check'))}")
+    print("announced maintenance windows in the data (crypto venues):")
+    for f in sorted(DATA.glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if d.get("kind") != "crypto":
+            continue
+        for e in d.get("exceptions", []):
+            if e["kind"] == "unknown":
+                print(f"  {d['id']}: {e['date']} {e.get('open')}-{e.get('close')} {d['tz']}")
     return 0
 
 

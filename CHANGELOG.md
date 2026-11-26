@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0 (unreleased)
+
+Fixes from blind review round 3:
+- Early-close note is keyed by the session's own trading date and says when the next session opens. It no longer says
+  "no later session today" on CME Monday-holiday evenings, when the market has already reopened.
+- Crypto maintenance: only windows that stop trading on the modelled market are in the data. A Binance row (wallet-only
+  maintenance, trading unaffected) and a Kraken derivatives row were removed; the data keeps Coinbase 5 Dec 2026 and
+  Kraken spot 26 Nov 2026. (The 0.3.0 entry below said only Coinbase; that was wrong about the shipped data.)
+- Every unknown span of a day applies (their union), not only the first; the validator rejects overlapping
+  unknown/modified rows for the same date and session.
+- `holidays --json` prints one JSON document for any number of venues.
+- The checker does not read status.kraken.com (Kraken's terms). Weekend reason restored for regular sessions on the
+  Sunday before a Monday holiday. `sources` says when a page was saved in a browser. No traceback on a closed pipe.
+- Tests: 157 -> 172.
+
 ## 0.4.0 (unreleased)
 
 Fixes from blind review round 2 (second reviewer) and a maintainer decision:

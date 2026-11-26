@@ -37,13 +37,15 @@ each session and each holiday with the URL of its official page, the date it was
    helps.
 4. **Pass on every flag the tool prints**: `PROVISIONAL data`, `planned start`, conflicts, `after calendar end`,
    and errors about dates outside the calendar. Do not fill those gaps from memory.
-5. **Half days:** when the note says "early close today ... no later session today", say the market does not reopen
-   that day (in Hong Kong a 12:00 close is not the lunch break on those days).
+5. **Early closes:** when the note says "early close at ... ; next session opens ...", give both times as printed.
+   Do not say the market does not reopen "today" unless the next session the tool gives is on a later date.
 6. **`UNKNOWN` means "I don't know".** When the status is `UNKNOWN` (JSON `"open": null`) or the next change says
    `hours not published`, tell the user the official source has not published the hours for that day, say what the
    tool's note says, and send them to the operator's page (`sources VENUE`). Never turn it into "open" or "closed", and do not lean either way ("probably open"): say what the regular hours
    would be and that the day's hours are not confirmed, with the window the note gives.
-7. `status`, `day`, `week`, `holidays` and `list` print the date the data was read. If the tool prints a WARNING that the data is old, say so.
+7. **Only what the tool says.** Do not add market colour the tool did not print (volumes, settlement prices, how
+   likely a closure is, "as planned").
+8. `status`, `day`, `week`, `holidays` and `list` print the date the data was read. If the tool prints a WARNING that the data is old, say so.
 
 ## When not to use it, and what to say instead
 
@@ -67,8 +69,9 @@ each session and each holiday with the URL of its official page, the date it was
   time all year.
 - trade[XYZ] tokenized-stock perpetuals on Hyperliquid trade 24/7; what changes is whether the price follows the
   US market (Sunday 20:05 to Friday 20:00 New York) or an internal price with movement limits.
-- Crypto spot venues have no holidays; maintenance is announced case by case. Only windows already announced when
-  the data was read are in it (they show as UNKNOWN); every crypto answer carries a note to check the status page. Binance,
+- Crypto spot venues have no holidays; maintenance is announced case by case. Only trading-maintenance windows
+  already announced when the data was read are in it (they show as UNKNOWN); every crypto answer carries a note to
+  check the status page. Binance,
   Coinbase Exchange, Hyperliquid and Kraken are marked PROVISIONAL because no rulebook or support page states their
   hours outright.
 - CME crypto futures: the data has the regular Saturday maintenance (02:00-04:00 CT); CME extends it on some

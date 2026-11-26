@@ -373,6 +373,7 @@ def cmd_holidays(args, venues) -> int:
         raise InputError("--year must be between 1900 and 2200")
     sel = resolve(venues, args.venues)
     code = 0
+    out_json = []
     if not args.json:
         print(data_line(sel))
     for v in sel:
@@ -382,10 +383,10 @@ def cmd_holidays(args, venues) -> int:
         if not covered:
             code = 1
         if args.json:
-            print(json.dumps({"venue": v.id, "year": args.year, "covered": covered,
-                              "data_as_of": str(v.data_as_of) if v.data_as_of else None,
-                              "calendar_covers": [str(v.coverage_from), str(v.coverage_to)] if v.coverage_to else None,
-                              "days": hs}, indent=2))
+            out_json.append({"venue": v.id, "year": args.year, "covered": covered,
+                             "data_as_of": str(v.data_as_of) if v.data_as_of else None,
+                             "calendar_covers": [str(v.coverage_from), str(v.coverage_to)] if v.coverage_to else None,
+                             "days": hs})
             continue
         cov = f"calendar in dataset: {v.coverage_from} to {v.coverage_to}" if v.coverage_to else "no holiday calendar"
         print(f"{v.name} ({v.id}) {args.year} — {cov}")
@@ -400,6 +401,8 @@ def cmd_holidays(args, venues) -> int:
             print(f"  {h['date']}  {h['kind']}{extra}{only}  {h['name']}")
         if not hs:
             print("  (none in the covered dates)")
+    if args.json:
+        print(json.dumps({"year": args.year, "data": data_line(sel), "venues": out_json}, indent=2))
     return code
 
 
@@ -413,7 +416,10 @@ def cmd_sources(args, venues) -> int:
             for s in rawver["sessions"]:
                 src = s.get("source") or rawver.get("source") or {}
                 print(f"    {s['name']} {s['open']}-{s['close']} days {s['days']}: {src.get('url')}")
-                print(f"      read {src.get('retrieved')}, checked by {src.get('check')}"
+                how = {"script": "text found by script in the saved page", "manual": "read by a person"}.get(src.get("check"), "?")
+                if src.get("manual_check") and src.get("check") == "script":
+                    how = "page saved in a browser, text found by script"
+                print(f"      read {src.get('retrieved')}, {how}"
                       f"{'; page states these hours' if src.get('states_hours') else ''}"
                       f"{'; ' + src['note'] if src.get('note') else ''}")
         for d in sorted(v.exceptions):
@@ -455,7 +461,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("status", help="open/closed/unknown now or at --at, with next change (default command)")
     s.add_argument("venues", nargs="*", help="venue ids, MIC codes, aliases, a kind (equities, futures, crypto, tokenized), or nothing for all")
-    s.add_argument("--at", help="'now' (default), YYYY-MM-DD (= 12:00 that day), 'YYYY-MM-DD HH:MM' or ISO 8601 with offset")
+    s.add_argument("--at", help="'now' (default), 'YYYY-MM-DD HH:MM' or ISO 8601 with offset (a date alone is refused: use `day`)")
     s.add_argument("--extended", action="store_true", help="count pre-market, after-hours, overnight sessions and auctions as open")
     common(s)
 
@@ -505,4 +511,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except BrokenPipeError:  # output piped to `head` and closed early
+        sys.exit(0)

@@ -93,9 +93,9 @@ def status(v: Venue, t: dt.datetime, extended: bool = False) -> Status:
                              f"({nxt_unknown.note.split(': ', 1)[-1]})")
         if cur.note:
             notes.append(cur.note)
-        half = _early_close_today_while_open(v, t)
-        if half and not any(n.startswith("early close") for n in notes):
-            notes.append(half)
+        half = _early_close_of_this_session(v, cur, nxt)
+        if half:
+            notes = [n for n in notes if not n.startswith("early close")] + [half]
         for a, b in pauses:
             if t < a < (closes_at or end_eff):
                 notes.append(f"brief pause {a.astimezone(v.tz):%a %H:%M}-{b.astimezone(v.tz):%H:%M %Z}")
@@ -199,19 +199,23 @@ def _reason(v: Venue, t: dt.datetime, extended: bool = False) -> str:
     for ex in ([] if extended else _primary_early_closes(v, d)):
         if t >= local_dt(v.tz, d, ex.close).astimezone(UTC):
             return f"closed early today at {ex.close} {_city(v)} time: {ex.name}"
-    if any(s.overnight for ver in v.versions for s in ver.sessions):
+    if any(s.overnight and (extended or s.name in v.primary) for ver in v.versions for s in ver.sessions):
         for ex in v.exceptions.get(d + DAY, []):
             if ex.kind == "closed":
                 return f"no session tonight: {d + DAY} is a holiday ({ex.name})"
-    if local.weekday() >= 5 and not v.sessions_on(d):
+    if local.weekday() >= 5 and not [x for x in v.sessions_on(d) if extended or x.name in v.primary]:
         return "weekend"
     return "outside trading hours"
 
 
-def _early_close_today_while_open(v: Venue, t: dt.datetime) -> Optional[str]:
-    d = t.astimezone(v.tz).date()
-    for ex in _primary_early_closes(v, d):
-        return f"early close today at {ex.close} {_city(v)} time: {ex.name}; no later session today"
+def _early_close_of_this_session(v: Venue, cur: Interval, nxt: Optional[Interval]) -> Optional[str]:
+    """When the session now open ends at an early close of its own trading date, say so and when the next session
+    starts (keyed by the session's trading date, so CME's evening session after a holiday halt is not affected)."""
+    for ex in _primary_early_closes(v, cur.trading_date):
+        cut = local_dt(v.tz, cur.trading_date, ex.close).astimezone(UTC)
+        if cur.end <= cut + dt.timedelta(minutes=1):
+            after = f"; next session opens {nxt.start.astimezone(v.tz):%a %d %b %H:%M %Z}" if nxt else ""
+            return f"early close at {ex.close} {_city(v)} time: {ex.name}{after}"
     return None
 
 
