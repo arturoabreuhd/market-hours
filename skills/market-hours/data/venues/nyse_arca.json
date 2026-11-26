@@ -264,12 +264,11 @@
    "sessions": [
     "late"
    ],
-   "open": "13:00",
    "close": "17:00",
    "source": {
     "url": "https://www.nyse.com/markets/hours-calendars",
     "retrieved": "2026-11-25",
-    "note": "Close 17:00 is stated. The 13:00 start is not stated: see the unknown row for this date.",
+    "note": "Close 17:00 is stated. The start is not stated: see the unknown row for this date.",
     "check": "script"
    },
    "date": "2026-11-27"
@@ -311,12 +310,11 @@
    "sessions": [
     "late"
    ],
-   "open": "13:00",
    "close": "17:00",
    "source": {
     "url": "https://www.nyse.com/markets/hours-calendars",
     "retrieved": "2026-11-25",
-    "note": "Close 17:00 is stated. The 13:00 start is not stated: see the unknown row for this date.",
+    "note": "Close 17:00 is stated. The start is not stated: see the unknown row for this date.",
     "check": "script"
    },
    "date": "2026-12-24"
@@ -458,12 +456,11 @@
    "sessions": [
     "late"
    ],
-   "open": "13:00",
    "close": "17:00",
    "source": {
     "url": "https://www.nyse.com/markets/hours-calendars",
     "retrieved": "2026-11-25",
-    "note": "Close 17:00 is stated. The 13:00 start is not stated: see the unknown row for this date.",
+    "note": "Close 17:00 is stated. The start is not stated: see the unknown row for this date.",
     "check": "script"
    },
    "date": "2027-11-26"

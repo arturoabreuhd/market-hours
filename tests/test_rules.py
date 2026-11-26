@@ -123,6 +123,11 @@ def test_no_stale_wording_for_unknown():
         if name in ("CHANGELOG.md", "ATTACKS.md"):
             continue  # they quote the old wording when describing what changed
         assert "hours not published" not in text and "hours_published" not in text, name
+    code, out, _ = run("sources")
+    assert code == 0 and "not published'" not in out and "hours not published" not in out
+    for v in V.values():   # every string the data can print about an unknown or unconfirmed case
+        blob = json.dumps(v.raw.get("unconfirmed", [])) + json.dumps([e for e in v.raw["exceptions"] if e["kind"] == "unknown"])
+        assert "not published'" not in blob and "hours not published" not in blob and "are not published yet" not in blob, v.id
     code, out, _ = run("week", "coinbase_exchange", "--at", "2026-12-04", "--days", "3", "--tz", "UTC")
     assert "not published" not in out and "(UNKNOWN)" in out and "hours not in dataset sources" in out
 
@@ -257,6 +262,10 @@ def test_tradexyz_price_source_is_unknown_on_us_holidays():
     assert "UNKNOWN until" in note and "yes" not in note
     s = status(v, dt.datetime(2026, 11, 24, 12, tzinfo=ZoneInfo(NY)))
     assert any(": yes, until" in n for n in s.notes)
+    s = status(v, dt.datetime(2026, 11, 27, 1, tzinfo=ZoneInfo(NY)))    # night after the holiday: no source gives the switch
+    assert any("UNKNOWN until Fri 27 Nov 04:00" in n for n in s.notes)
+    s = status(v, dt.datetime(2026, 11, 27, 10, tzinfo=ZoneInfo(NY)))
+    assert any(": yes, until Fri 27 Nov 13:00" in n for n in s.notes)
     s = status(v, dt.datetime(2026, 11, 27, 14, tzinfo=ZoneInfo(NY)))   # early-close day, after 13:00
     assert any("UNKNOWN until" in n for n in s.notes)
     nyse_closed = {d for d, exs in V["nyse"].exceptions.items() if any(e.kind == "closed" for e in exs) and d >= v.coverage_from}
@@ -350,8 +359,15 @@ def test_declared_caveats_are_printed_by_status_day_week_and_holidays(vid, phras
     d = max(v.coverage_from, dt.date(2026, 12, 1))
     for cmd in (("status", vid, "--at", f"{d} 12:00"), ("day", vid, "--date", str(d)),
                 ("week", vid, "--at", f"{d} 12:00", "--days", "2"), ("holidays", vid, "--year", "2026")):
-        code, out, _ = run(*cmd, *([] if cmd[0] == "holidays" else ["--tz", "UTC"]))
+        tzargs = [] if cmd[0] == "holidays" else ["--tz", "UTC"]
+        code, out, _ = run(*cmd, *tzargs)
         assert phrase in out, (cmd, out[-300:])
+        code, out, _ = run(*cmd, *tzargs, "--json")
+        j = json.loads(out)["venues"][0]
+        assert phrase in " ".join(j["notes"]) and j["data_status"] == v.status, (cmd, j.get("notes"))
+    j = json.loads(run("list", "--json")[1])
+    assert "Data read from official sources" in j["data"]
+    assert phrase in " ".join(next(x for x in j["venues"] if x["id"] == vid)["notes"])
 
 
 def test_checker_never_fetches_sites_that_forbid_or_refuse_it():
@@ -362,3 +378,36 @@ def test_checker_never_fetches_sites_that_forbid_or_refuse_it():
     assert all(any(h in u for h in forbidden) for u in manual)
     import check_sources
     assert "Mozilla" not in check_sources.UA and "market-hours-source-check" in check_sources.UA
+
+
+# ---------------- round 4 ----------------
+def test_gmt_is_refused_like_other_abbreviations(monkeypatch):
+    for z in ("GMT", "gmt", "Etc/GMT", "Etc/GMT+5", "CET", "EST", "Japan"):
+        code, out, err = run("status", "lse", "--at", "2026-07-15 16:15", "--tz", z)
+        assert code == 2 and out == "" and "not a region time zone" in err, z
+    r = subprocess.run([sys.executable, SCRIPT, "status", "lse", "--at", "2026-07-15 16:15"], capture_output=True, text=True,
+                       env=dict(os.environ, TZ="GMT"))
+    assert r.returncode == 2
+    for z in ("UTC", "Etc/UTC", "Europe/London"):
+        assert run("status", "lse", "--at", "2026-07-15 16:15", "--tz", z)[0] == 0
+
+
+def test_open_answer_mentions_an_unknown_span_already_running():
+    s = status(V["xetra"], dt.datetime(2026, 12, 30, 14, 2, tzinfo=ZoneInfo("Europe/Berlin")), extended=True)
+    assert s.state == "open" and any("meanwhile and after extended_retail_late" in n and "hours not in this dataset's sources" in n
+                                     for n in s.notes)
+    assert status(V["xetra"], dt.datetime(2026, 12, 30, 14, 6, tzinfo=ZoneInfo("Europe/Berlin")), extended=True).state == "unknown"
+
+
+def test_day_marks_a_half_day_whose_cut_equals_a_session_end():
+    code, out, _ = run("day", "hkex", "--date", "2026-12-24", "--tz", "Asia/Hong_Kong")
+    assert "early close at 12:00 Hong Kong time" in out and "afternoon" not in out.split("note:")[0]
+    code, out, _ = run("day", "hkex", "--date", "2026-12-23", "--tz", "Asia/Hong_Kong")
+    assert "early close" not in out
+
+
+def test_sources_prints_calendar_url_and_command_must_come_first():
+    code, out, _ = run("sources", "bmv")
+    assert "calendar_url" in out and "https://www.bmv.com.mx" in out
+    code, out, err = run("--tz", "UTC", "status", "nyse")
+    assert code == 2 and "put the command first" in err

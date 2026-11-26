@@ -90,6 +90,8 @@ announced. When it is the regular hours themselves that the operator's page does
 - `data_as_of` (required): the date the sources were read; printed with every answer.
 - `session_flags` (optional): `{session name: caveat}` printed whenever that session is involved (e.g. a planned start).
 - `venue_note` (optional): a caveat printed with every answer for the venue (e.g. a conflict between official pages).
+- `extra_sources` (optional): sources for facts in `notes` that are not a session or a dated row; counted by
+  `tools/source_stats.py`.
 - `manual_check` / `fetch_url` in a source: the site refuses automated readers / where the checker reads the text.
 - Daylight-saving time comes from the IANA database (`zoneinfo`), never from the data.
 - `check`: `script` = when the data was compiled, a script found the relevant text in the page as saved on the

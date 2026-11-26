@@ -5,7 +5,8 @@ The reviewers were AI models (Claude) with no knowledge of the author, told to o
 statement in the repo that the code or data does not honour. No human expert has audited the project.
 
 How to read it: **Fixed** = the false answer no longer comes out and the named test fails if it returns.
-**Declared** = not fixed; it is a stated limit in the README and the tool prints the caveat where the test says.
+**Declared** = not fixed; it is a stated limit, in the README or only here, and where a test is named the tool prints
+the caveat that test checks. A declared row with no test says so.
 Tests are in `tests/`; run them with `./check.sh`. A test here shows that the engine and the documents behave as
 written. It does not show that a row was typed correctly from its official page: for most venues nobody outside can
 re-check that with a program (README, "Who can check the data").
@@ -27,7 +28,7 @@ re-check that with a program (README, "Who can check the data").
 |---|---|---|---|
 | R1-1 | `week` listed sessions after the calendar end (BMV open on 1 Jan 2027), with no warning in JSON | Fixed: nothing is generated after the end; text and JSON say the list was cut | `test_week_stops_at_calendar_end_and_says_so`, `test_status_does_not_print_a_time_after_calendar_end` |
 | R1-2 | Days with hours not given were answered CLOSED with a concrete next open | Fixed: third state UNKNOWN, no next open across it | `test_unknown_hours_are_a_third_state`, `test_unknown_rule_holds_in_status_day_week_and_json` |
-| R1-3 | CME crypto Saturday maintenance is longer on specific dates than the data says | Declared: not in the data; caveat printed with every CME crypto answer | `test_declared_caveats_are_printed_by_status_day_week_and_holidays` |
+| R1-3 | CME crypto Saturday maintenance is longer on specific dates than the data says | Declared: not in the data; caveat on every CME crypto answer, text and JSON | `test_declared_caveats_are_printed_by_status_day_week_and_holidays` |
 | R1-4 | BMV web hours tab disagrees with the rulebook by one hour | Declared: the tool follows the rulebook and prints the conflict | `test_declared_caveats_are_printed_by_status_day_week_and_holidays`, `test_bmv_follows_new_york_dst` |
 | R1-5 | README overstated what the tests cover | Fixed: the sentence lists what is tested and says expected values come from the same pages; the holiday count is generated | `test_generated_parts_of_the_docs_are_up_to_date`, `test_us_full_holidays` |
 | R1-6 | "N quotes, each checked by script" was not what the shipped script did | Fixed: counts are generated from the data; quotes are not shipped | `test_numbers_in_generated_blocks_come_from_the_data`, `test_no_quotes_are_shipped` |
@@ -64,7 +65,7 @@ re-check that with a program (README, "Who can check the data").
 | R2-12 | An announced maintenance window was answered plain OPEN | Fixed: UNKNOWN inside the window | `test_announced_crypto_maintenance_is_unknown_and_note_on_every_crypto_answer` |
 | R2-13 | Hong Kong half day: the open answer did not say the afternoon was cancelled | Fixed | `test_hkex_half_day_says_no_afternoon_while_open` |
 | R2-14 | `Etc/GMT+5`, POSIX zones accepted; fractional seconds refused; `XCME` gave only one CME venue; wrong reason the evening before Good Friday | Fixed | `test_zone_and_year_rules`, `test_holidays_prints_data_date_and_fractional_seconds_accepted`, `test_xcme_and_globex_cover_both_cme_venues`, `test_cme_reason_the_evening_before_good_friday` |
-| R2-15 | Xetra 6, 17, 27 May 2027 carry the same "may differ" mark as 30 Dec 2027 but were answered as normal days | Fixed in round 4: every session of those days is UNKNOWN | `test_xetra_year_end_and_coverage`, `test_unknown_rule_holds_in_status_day_week_and_json` |
+| R2-15 | Xetra 6, 17, 27 May 2027 carry the same "may differ" mark as 30 Dec 2027 but were answered as normal days | Fixed in 0.6.0: every session of those days is UNKNOWN | `test_xetra_year_end_and_coverage`, `test_unknown_rule_holds_in_status_day_week_and_json` |
 | R2-16 | CC BY 4.0 on the compilation against several sources' site terms | Declared (licensing): not assessed; stated in README and NOTICE | not fixed; declared in README "License" |
 
 ## Round 3
@@ -87,3 +88,18 @@ re-check that with a program (README, "Who can check the data").
 | R3-14 | `--tz Japan`, `CET` refused although valid IANA names; `week` from a midnight that does not exist fails; `--days N` is N times 24 hours | Declared in README "Commands": only `Area/City` names and `UTC` are accepted; the rest is stated there | not fixed; declared |
 | R3-15 | With `--extended`, the `sessions:` label lists the whole merged block, also sessions already over | Declared here; harmless to open / closed / unknown | not fixed; declared |
 | R3-16 | Lima's after-market only runs if the closing auction trades a minimum amount; `--extended` counts it unconditionally | Declared here and in the venue notes | not fixed; declared |
+
+## Round 4
+
+| # | Attack | Today | Test |
+|---|---|---|---|
+| R4-1 | `week --json` and `holidays --json` dropped the caveats the README says go with every answer (BMV conflict, CME notes, crypto note, PROVISIONAL); `list --json` had no data date | Fixed: `notes` and `data_status` in every JSON form | `test_declared_caveats_are_printed_by_status_day_week_and_holidays` |
+| R4-2 | `--tz GMT` was accepted although abbreviations are refused: in summer it is one hour off UK time | Fixed: refused, like `Etc/GMT` and `TZ=GMT` | `test_gmt_is_refused_like_other_abbreviations` |
+| R4-3 | Xetra 30 Dec 2026 with `--extended`, during the closing auction: "closes 14:05" with no word that an UNKNOWN span is already running | Fixed: the note says so | `test_open_answer_mentions_an_unknown_span_already_running` |
+| R4-4 | `sources` still printed "shown as 'not published'" from the data's own notes | Fixed in the data; the test now reads what `sources` prints for every venue | `test_no_stale_wording_for_unknown` |
+| R4-5 | The README's install commands point at a repository that is not public yet | Declared here: true until the repository is published | not fixed; declared, no test |
+| R4-6 | trade[XYZ]: after a US holiday the price source flipped from UNKNOWN to "yes" at midnight, a time no source gives | Fixed: UNKNOWN until 04:00 the morning after | `test_tradexyz_price_source_is_unknown_on_us_holidays` |
+| R4-7 | Hong Kong half days had no note in `day` | Fixed: `day` prints the early close | `test_day_marks_a_half_day_whose_cut_equals_a_session_end` |
+| R4-8 | SKILL told the agent to give a `calendar_url` that `sources` did not print; an option before the command was read as a venue | Fixed | `test_sources_prints_calendar_url_and_command_must_come_first` |
+| R4-9 | Reason wording: "Berlin time" for Xetra; "no session tonight" during Nasdaq's five-minute gap before 04:00 on a holiday eve; plain "outside trading hours" with `--extended` after a Hong Kong half day | Declared here: the times and states are right, the wording is loose | not fixed; declared, no test |
+| R4-10 | The validator does not catch a mistyped weekend date, an early close later than the normal close, or a non-official URL | Declared here: sources are judged by a person | not fixed; declared, no test |

@@ -116,7 +116,7 @@
   {
    "date": "2026-06-19",
    "kind": "regular",
-   "name": "Juneteenth (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Juneteenth (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-06-18&toEventDate=2026-06-20&isProtected",
     "retrieved": "2026-11-25",
@@ -127,7 +127,7 @@
   {
    "date": "2026-07-03",
    "kind": "regular",
-   "name": "Independence Day (observed) (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Independence Day (observed) (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-07-02&toEventDate=2026-07-05&isProtected",
     "retrieved": "2026-11-25",
@@ -138,7 +138,7 @@
   {
    "date": "2026-09-07",
    "kind": "regular",
-   "name": "Labor Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Labor Day (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-09-06&toEventDate=2026-09-08&isProtected",
     "retrieved": "2026-11-25",
@@ -149,7 +149,7 @@
   {
    "date": "2026-11-26",
    "kind": "regular",
-   "name": "Thanksgiving Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Thanksgiving Day (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-11-25&toEventDate=2026-11-27&isProtected",
     "retrieved": "2026-11-25",
@@ -160,7 +160,7 @@
   {
    "date": "2026-11-27",
    "kind": "regular",
-   "name": "Day after Thanksgiving (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Day after Thanksgiving (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-11-25&toEventDate=2026-11-27&isProtected",
     "retrieved": "2026-11-25",
@@ -171,7 +171,7 @@
   {
    "date": "2026-12-24",
    "kind": "regular",
-   "name": "Christmas Eve (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Christmas Eve (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-12-24&toEventDate=2026-12-26&isProtected",
     "retrieved": "2026-11-25",
@@ -182,7 +182,7 @@
   {
    "date": "2026-12-25",
    "kind": "regular",
-   "name": "Christmas Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Christmas Day (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-12-24&toEventDate=2026-12-26&isProtected",
     "retrieved": "2026-11-25",
@@ -193,7 +193,7 @@
   {
    "date": "2027-01-01",
    "kind": "regular",
-   "name": "New Year's Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "New Year's Day (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-12-31&toEventDate=2027-01-02&isProtected",
     "retrieved": "2026-11-25",
@@ -204,7 +204,7 @@
   {
    "date": "2027-01-18",
    "kind": "regular",
-   "name": "Martin Luther King Jr. Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Martin Luther King Jr. Day (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-01-17&toEventDate=2027-01-19&isProtected",
     "retrieved": "2026-11-25",
@@ -215,7 +215,7 @@
   {
    "date": "2027-02-15",
    "kind": "regular",
-   "name": "Presidents' Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Presidents' Day (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-02-14&toEventDate=2027-02-16&isProtected",
     "retrieved": "2026-11-25",
@@ -226,7 +226,7 @@
   {
    "date": "2027-03-26",
    "kind": "regular",
-   "name": "Good Friday (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Good Friday (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-03-25&toEventDate=2027-03-27&isProtected",
     "retrieved": "2026-11-25",
@@ -237,7 +237,7 @@
   {
    "date": "2027-05-31",
    "kind": "regular",
-   "name": "Memorial Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Memorial Day (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-05-30&toEventDate=2027-06-01&isProtected",
     "retrieved": "2026-11-25",
@@ -248,7 +248,7 @@
   {
    "date": "2027-06-18",
    "kind": "regular",
-   "name": "Juneteenth (observed) (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Juneteenth (observed) (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-06-17&toEventDate=2027-06-19&isProtected",
     "retrieved": "2026-11-25",
@@ -259,7 +259,7 @@
   {
    "date": "2027-07-05",
    "kind": "regular",
-   "name": "Independence Day (observed) (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Independence Day (observed) (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-07-04&toEventDate=2027-07-06&isProtected",
     "retrieved": "2026-11-25",
@@ -270,7 +270,7 @@
   {
    "date": "2027-09-06",
    "kind": "regular",
-   "name": "Labor Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Labor Day (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-09-05&toEventDate=2027-09-07&isProtected",
     "retrieved": "2026-11-25",
@@ -281,7 +281,7 @@
   {
    "date": "2027-11-25",
    "kind": "regular",
-   "name": "Thanksgiving Day (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Thanksgiving Day (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-11-24&toEventDate=2027-11-26&isProtected",
     "retrieved": "2026-11-25",
@@ -292,7 +292,7 @@
   {
    "date": "2027-11-26",
    "kind": "regular",
-   "name": "Day after Thanksgiving (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Day after Thanksgiving (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-11-24&toEventDate=2027-11-26&isProtected",
     "retrieved": "2026-11-25",
@@ -303,7 +303,7 @@
   {
    "date": "2027-12-24",
    "kind": "regular",
-   "name": "Christmas Day (observed) (US holiday; Bitcoin futures on normal 24/7 hours)",
+   "name": "Christmas Day (observed) (US holiday or early-close day; Bitcoin futures on normal 24/7 hours)",
    "source": {
     "url": "https://www.cmegroup.com/services/trading-hours-by-product?id=133,8478&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2027-12-22&toEventDate=2027-12-25&isProtected",
     "retrieved": "2026-11-25",

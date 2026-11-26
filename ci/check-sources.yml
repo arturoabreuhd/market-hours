@@ -1,7 +1,7 @@
 # Weekly check that the cited official pages this job may read (see NOTICE.md) have not changed.
 # NOT ACTIVE: GitHub only runs workflows inside .github/workflows/. To turn it on:
 #   mkdir -p .github/workflows && cp ci/check-sources.yml .github/workflows/
-# On a problem (failing tests, a changed page, a missing quote) it opens or updates one issue labelled
+# On a problem (failing tests, a changed or unreachable page) it opens or updates one issue labelled
 # "source-changed". It never edits the data. It reads only sites whose terms allow automated access; it does not use
 # --strict, because most cited pages must be checked by a person anyway (listed as MANUAL in the report).
 name: check-sources

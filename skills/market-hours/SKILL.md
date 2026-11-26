@@ -60,8 +60,8 @@ each session and each holiday with the URL of its official page, the date it was
 - **Venues or instruments not in `list`** (Bogotá's BVC, Shanghai, Toronto, options, bonds, a specific broker's
   extended hours): say it is not covered; do not improvise hours from memory.
 - **Dates outside a venue's calendar range** (`list` shows it, e.g. BMV ends 2026-12-31 because 2027 is not
-  published): the tool refuses on purpose. Tell the user the official calendar is not out yet and give the
-  `calendar_url` from `sources`.
+  published): the tool refuses on purpose. Tell the user the calendar in this dataset ends there and give the
+  `calendar_url` line that `sources VENUE` prints.
 - **Whether a particular broker lets them trade** in an extended or overnight session: depends on the broker.
 - **Trading advice** of any kind (best time to trade, what happens at the open): out of scope.
 
@@ -78,8 +78,8 @@ each session and each holiday with the URL of its official page, the date it was
   holidays, the evening before them and after 13:00 on US early-close days the tool answers UNKNOWN for the price
   source; pass that on.
 - Crypto spot venues have no holidays; maintenance is announced case by case. Only trading-maintenance windows
-  already announced when the data was read are in it (they show as UNKNOWN); every crypto answer carries a note to
-  check the status page. Binance,
+  already announced when the data was read are in it (they show as UNKNOWN); every crypto answer carries a note
+  saying so (for Kraken, Coinbase and Binance, with the page to check). Binance,
   Coinbase Exchange, Hyperliquid and Kraken are marked PROVISIONAL because no rulebook or support page states their
   hours outright.
 - CME crypto futures: the data has the regular Saturday maintenance (02:00-04:00 CT); CME extends it on some

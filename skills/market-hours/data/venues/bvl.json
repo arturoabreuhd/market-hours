@@ -357,7 +357,7 @@
  ],
  "unconfirmed": [
   "2027 holidays: the daily bulletin of 24 Nov 2026 lists 2026 only.",
-  "Reduced hours on 24 and 31 Dec 2026: not announced as of 24 Nov 2026 (in past years the BVL issued a separate notice). Shown as 'not published'.",
+  "Reduced hours on 24 and 31 Dec 2026: not announced as of 24 Nov 2026 (in past years the BVL issued a separate notice). Answered UNKNOWN.",
   "Whether and when the BVL moves to earlier hours in 2027: no notice yet, so 2027 is outside the calendar range."
  ],
  "notes": "Continuous segment, Lima time (Peru has no DST). The BVL moved its hours one hour earlier from 27 Apr to 1 Nov 2026 (notice of 24 Apr 2026) and back from 2 Nov 2026 (notice in the 24 Nov 2026 daily bulletin), in step with US daylight-saving time; the dates come from those notices, not from a rule, so 2027 is not modelled. Opening and closing auctions end at a random time; the last 4 minutes of regular trading use automatic matching within a 7% band; the after-market phase runs only if the closing auction trades at least USD 20,000. Auction segment and Global/Dual Listing segment are not modelled. Holidays: 2026 table of the daily bulletin; 2027 not published yet.",

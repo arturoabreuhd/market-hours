@@ -87,8 +87,9 @@ def status(v: Venue, t: dt.datetime, extended: bool = False) -> Status:
             notes.append("no scheduled close in the next 21 days")
         else:
             closes_at = end_eff
-            if nxt_unknown and nxt_unknown.start <= end_eff:
-                notes.append(f"then {nxt_unknown.session} {nxt_unknown.start.astimezone(v.tz):%H:%M}-"
+            nxt_unknown = next((iv for iv in unknown if iv.end > t and iv.start <= end_eff), None)
+            if nxt_unknown:
+                notes.append(f"{'meanwhile and after' if nxt_unknown.start <= t else 'then'} {nxt_unknown.session} {nxt_unknown.start.astimezone(v.tz):%H:%M}-"
                              f"{nxt_unknown.end.astimezone(v.tz):%H:%M %Z}: hours not in this dataset's sources "
                              f"({nxt_unknown.note.split(': ', 1)[-1]})")
         if cur.note:
@@ -311,6 +312,9 @@ def day_view(v: Venue, d: dt.date, extended: bool = False) -> DayView:
             if ex.kind == "closed" and (ex.sessions is None or {s.name for s in opens_tonight} & set(ex.sessions)):
                 notes.append(f"no evening session on this date: {d + DAY} is a holiday ({ex.name})")
                 break
+    for ex in _primary_early_closes(v, d):
+        if not any(ex.name in r["iv"].note for r in rows):
+            notes.append(f"early close at {ex.close} {_city(v)} time: {ex.name} (no later primary session on this date)")
     if not extended:
         more = sorted({iv.session for iv in ivs if iv.session not in v.info and iv.session not in v.primary
                        and iv.end > a and iv.start < b})

@@ -70,10 +70,12 @@ def validate(path: Path) -> list:
         date = dt.date.fromisoformat(e["date"])
         if v.coverage_from and not (v.coverage_from <= date <= v.coverage_to):
             errs.append(f"{where}: outside calendar_coverage")
-        if e["kind"] == "early_close":
-            parse_hhmm(e["close"])
-        if e["kind"] == "late_open":
-            parse_hhmm(e["open"])
+        if e["kind"] == "early_close" and not e.get("close"):
+            errs.append(f"{where}: early_close needs close")
+            continue
+        if e["kind"] == "late_open" and not e.get("open"):
+            errs.append(f"{where}: late_open needs open")
+            continue
         if e.get("sessions"):
             for s in e["sessions"]:
                 if s not in names:

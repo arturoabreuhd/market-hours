@@ -59,10 +59,11 @@ def get_tz(name: str, what: str = "--tz") -> ZoneInfo:
     if not n:
         raise InputError(f"{what}: empty time zone; use an IANA name such as America/New_York")
     canon = _available().get(n.lower(), n)
-    fixed = canon.lower().startswith("etc/") and canon.lower() not in ("etc/utc", "etc/gmt")
-    if fixed or ("/" not in canon and canon.upper() not in ("UTC", "GMT")):
+    fixed = canon.lower().startswith("etc/") and canon.lower() != "etc/utc"
+    if fixed or ("/" not in canon and canon.upper() != "UTC"):
         raise InputError(f"{what}: {name!r} is not a region time zone (abbreviations, fixed offsets and POSIX rules "
-                         "ignore or misstate summer time); use an IANA name such as America/New_York, Europe/London or UTC")
+                         "ignore or misstate summer time; GMT is not UK time in summer); use an IANA name such as "
+                         "America/New_York, Europe/London or UTC")
     try:
         return ZoneInfo(canon)
     except (ZoneInfoNotFoundError, ValueError):
@@ -240,11 +241,17 @@ def _status_json(s) -> dict:
         "next_session_hours_unknown": ({"session": s.next_unknown.session,
                                               "trading_date": str(s.next_unknown.trading_date)}
                                              if s.next_unknown else None),
-        "reason_closed": s.reason or None, "notes": s.notes,
+        "reason_closed": s.reason or None,
+        "notes": s.notes + (["PROVISIONAL data"] if v.status != "official" else []),
         "beyond_calendar_in_dataset": s.beyond_coverage,
         "calendar_covers": [str(v.coverage_from) if v.coverage_from else None,
                             str(v.coverage_to) if v.coverage_to else None],
     }
+
+
+def _venue_notes(v) -> list:
+    """Caveats that go with every answer for a venue, in text and in JSON."""
+    return (["PROVISIONAL data"] if v.status != "official" else []) + ([v.venue_note] if v.venue_note else [])
 
 
 # ---------- week ----------
@@ -276,7 +283,7 @@ def cmd_week(args, venues) -> int:
         if args.json:
             out_json.append({
                 "venue": v.id, "data_status": v.status, "data_as_of": str(v.data_as_of) if v.data_as_of else None,
-                "calendar_ends": str(v.coverage_to) if v.coverage_to else None, "truncated_at_calendar_end": truncated,
+                "notes": _venue_notes(v), "calendar_ends": str(v.coverage_to) if v.coverage_to else None, "truncated_at_calendar_end": truncated,
                 "sessions": [{"session": iv.session, "hours_known": not iv.unknown,
                               "opened_before_window": iv.start < start, "continues_after_window": iv.end > end,
                               "start_utc": iv.start.isoformat(), "end_utc": iv.end.isoformat(),
@@ -390,7 +397,8 @@ def cmd_holidays(args, venues) -> int:
         if not covered:
             code = 1
         if args.json:
-            out_json.append({"venue": v.id, "year": args.year, "covered": covered,
+            out_json.append({"venue": v.id, "year": args.year, "covered": covered, "data_status": v.status,
+                             "notes": _venue_notes(v),
                              "data_as_of": str(v.data_as_of) if v.data_as_of else None,
                              "calendar_covers": [str(v.coverage_from), str(v.coverage_to)] if v.coverage_to else None,
                              "days": hs})
@@ -447,6 +455,8 @@ def cmd_sources(args, venues) -> int:
         for u, x in per_url.items():
             print(f"  dated rows (holidays, early closes, changed or unknown hours), {x['n']}: {u}")
             print(f"      read {', '.join(sorted(x['read']))}; {'; '.join(sorted(x['how']))}")
+        if v.raw.get("calendar_url"):
+            print(f"  calendar_url (where to look outside the calendar in this dataset): {v.raw['calendar_url']}")
         for n in v.raw.get("unconfirmed", []):
             print(f"  unconfirmed: {n}")
     return 0
@@ -454,10 +464,10 @@ def cmd_sources(args, venues) -> int:
 
 def cmd_list(args, venues) -> int:
     if args.json:
-        print(json.dumps([{"id": v.id, "name": v.name, "kind": v.kind, "tz": v.tz_name, "mic": v.raw.get("mic"),
-                           "data_status": v.status, "data_as_of": str(v.data_as_of),
-                           "calendar": [str(v.coverage_from), str(v.coverage_to)]}
-                          for v in venues.values()], indent=2))
+        print(json.dumps({"data": data_line(venues.values()), "venues": [
+            {"id": v.id, "name": v.name, "kind": v.kind, "tz": v.tz_name, "mic": v.raw.get("mic"),
+             "data_status": v.status, "data_as_of": str(v.data_as_of), "notes": _venue_notes(v),
+             "calendar": [str(v.coverage_from), str(v.coverage_to)]} for v in venues.values()]}, indent=2))
         return 0
     print(data_line(venues.values()))
     w = max(len(v.id) for v in venues.values())
@@ -511,7 +521,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Optional[List[str]] = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
-    if not argv or (argv[0] not in ("status", "week", "day", "holidays", "sources", "list", "-h", "--help", "--version")):
+    commands = ("status", "week", "day", "holidays", "sources", "list")
+    if not argv or (argv[0] not in commands + ("-h", "--help", "--version")):
+        if any(a in commands for a in argv):
+            print(f"error: put the command first: market-hours {next(a for a in argv if a in commands)} ... "
+                  f"(got {argv[0]!r} before it)", file=sys.stderr)
+            return 2
         argv = ["status"] + argv
     args = build_parser().parse_args(argv)
     try:

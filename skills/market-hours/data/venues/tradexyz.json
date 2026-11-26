@@ -128,6 +128,24 @@
    }
   },
   {
+   "date": "2026-09-08",
+   "kind": "unknown",
+   "name": "night after a US market holiday (Labor Day): price source not known before 04:00",
+   "sessions": [
+    "external_price"
+   ],
+   "why": "not_modelled",
+   "source": {
+    "url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures",
+    "fetch_url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures.md",
+    "retrieved": "2026-11-25",
+    "check": "manual",
+    "note": "The platform's holiday page lists external-market closures for US equities (dates without a year, matching 2026); the exact times at which pricing switches are not modelled here."
+   },
+   "open": "00:00",
+   "close": "04:00"
+  },
+  {
    "date": "2026-11-25",
    "kind": "unknown",
    "name": "evening before a US market holiday (Thanksgiving Day): price source not known",
@@ -160,6 +178,24 @@
     "check": "manual",
     "note": "The platform's holiday page lists external-market closures for US equities (dates without a year, matching 2026); the exact times at which pricing switches are not modelled here."
    }
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "unknown",
+   "name": "night after a US market holiday (Thanksgiving Day): price source not known before 04:00",
+   "sessions": [
+    "external_price"
+   ],
+   "why": "not_modelled",
+   "source": {
+    "url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures",
+    "fetch_url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures.md",
+    "retrieved": "2026-11-25",
+    "check": "manual",
+    "note": "The platform's holiday page lists external-market closures for US equities (dates without a year, matching 2026); the exact times at which pricing switches are not modelled here."
+   },
+   "open": "00:00",
+   "close": "04:00"
   },
   {
    "date": "2026-11-27",
@@ -282,6 +318,24 @@
    }
   },
   {
+   "date": "2027-01-19",
+   "kind": "unknown",
+   "name": "night after a US market holiday (Martin Luther King, Jr. Day): price source not known before 04:00",
+   "sessions": [
+    "external_price"
+   ],
+   "why": "not_modelled",
+   "source": {
+    "url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures",
+    "fetch_url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures.md",
+    "retrieved": "2026-11-25",
+    "check": "manual",
+    "note": "The platform's holiday page lists external-market closures for US equities (dates without a year, matching 2026); the exact times at which pricing switches are not modelled here. This date is a US market holiday in the NYSE 2027 calendar; the platform's page does not list 2027."
+   },
+   "open": "00:00",
+   "close": "04:00"
+  },
+  {
    "date": "2027-02-14",
    "kind": "unknown",
    "name": "evening before a US market holiday (Washington's Birthday): price source not known",
@@ -314,6 +368,24 @@
     "check": "manual",
     "note": "The platform's holiday page lists external-market closures for US equities (dates without a year, matching 2026); the exact times at which pricing switches are not modelled here. This date is a US market holiday in the NYSE 2027 calendar; the platform's page does not list 2027."
    }
+  },
+  {
+   "date": "2027-02-16",
+   "kind": "unknown",
+   "name": "night after a US market holiday (Washington's Birthday): price source not known before 04:00",
+   "sessions": [
+    "external_price"
+   ],
+   "why": "not_modelled",
+   "source": {
+    "url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures",
+    "fetch_url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures.md",
+    "retrieved": "2026-11-25",
+    "check": "manual",
+    "note": "The platform's holiday page lists external-market closures for US equities (dates without a year, matching 2026); the exact times at which pricing switches are not modelled here. This date is a US market holiday in the NYSE 2027 calendar; the platform's page does not list 2027."
+   },
+   "open": "00:00",
+   "close": "04:00"
   },
   {
    "date": "2027-03-25",
@@ -384,6 +456,24 @@
    }
   },
   {
+   "date": "2027-06-01",
+   "kind": "unknown",
+   "name": "night after a US market holiday (Memorial Day): price source not known before 04:00",
+   "sessions": [
+    "external_price"
+   ],
+   "why": "not_modelled",
+   "source": {
+    "url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures",
+    "fetch_url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures.md",
+    "retrieved": "2026-11-25",
+    "check": "manual",
+    "note": "The platform's holiday page lists external-market closures for US equities (dates without a year, matching 2026); the exact times at which pricing switches are not modelled here. This date is a US market holiday in the NYSE 2027 calendar; the platform's page does not list 2027."
+   },
+   "open": "00:00",
+   "close": "04:00"
+  },
+  {
    "date": "2027-06-17",
    "kind": "unknown",
    "name": "evening before a US market holiday (Juneteenth (observed)): price source not known",
@@ -452,6 +542,24 @@
    }
   },
   {
+   "date": "2027-07-06",
+   "kind": "unknown",
+   "name": "night after a US market holiday (Independence Day (observed)): price source not known before 04:00",
+   "sessions": [
+    "external_price"
+   ],
+   "why": "not_modelled",
+   "source": {
+    "url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures",
+    "fetch_url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures.md",
+    "retrieved": "2026-11-25",
+    "check": "manual",
+    "note": "The platform's holiday page lists external-market closures for US equities (dates without a year, matching 2026); the exact times at which pricing switches are not modelled here. This date is a US market holiday in the NYSE 2027 calendar; the platform's page does not list 2027."
+   },
+   "open": "00:00",
+   "close": "04:00"
+  },
+  {
    "date": "2027-09-05",
    "kind": "unknown",
    "name": "evening before a US market holiday (Labor Day): price source not known",
@@ -486,6 +594,24 @@
    }
   },
   {
+   "date": "2027-09-07",
+   "kind": "unknown",
+   "name": "night after a US market holiday (Labor Day): price source not known before 04:00",
+   "sessions": [
+    "external_price"
+   ],
+   "why": "not_modelled",
+   "source": {
+    "url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures",
+    "fetch_url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures.md",
+    "retrieved": "2026-11-25",
+    "check": "manual",
+    "note": "The platform's holiday page lists external-market closures for US equities (dates without a year, matching 2026); the exact times at which pricing switches are not modelled here. This date is a US market holiday in the NYSE 2027 calendar; the platform's page does not list 2027."
+   },
+   "open": "00:00",
+   "close": "04:00"
+  },
+  {
    "date": "2027-11-24",
    "kind": "unknown",
    "name": "evening before a US market holiday (Thanksgiving Day): price source not known",
@@ -518,6 +644,24 @@
     "check": "manual",
     "note": "The platform's holiday page lists external-market closures for US equities (dates without a year, matching 2026); the exact times at which pricing switches are not modelled here. This date is a US market holiday in the NYSE 2027 calendar; the platform's page does not list 2027."
    }
+  },
+  {
+   "date": "2027-11-26",
+   "kind": "unknown",
+   "name": "night after a US market holiday (Thanksgiving Day): price source not known before 04:00",
+   "sessions": [
+    "external_price"
+   ],
+   "why": "not_modelled",
+   "source": {
+    "url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures",
+    "fetch_url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures.md",
+    "retrieved": "2026-11-25",
+    "check": "manual",
+    "note": "The platform's holiday page lists external-market closures for US equities (dates without a year, matching 2026); the exact times at which pricing switches are not modelled here. This date is a US market holiday in the NYSE 2027 calendar; the platform's page does not list 2027."
+   },
+   "open": "00:00",
+   "close": "04:00"
   },
   {
    "date": "2027-11-26",
@@ -577,7 +721,7 @@
   "Two China-listed stocks say 'Saturday and Sunday: Closed' under internal session hours; whether that stops trading is not stated.",
   "Per-market bound sizes and reset counts are on the platform's market list and are not copied here.",
   "Calendar coverage starts 2026-08-13, when the current price-source window began (previously Sunday 20:00 ET).",
-  "US market holidays and early closes: the platform's holiday page lists external-market closures (2026 dates, no year). The price source on those days, and from 20:00 the evening before, is answered UNKNOWN rather than modelled."
+  "US market holidays and early closes: the platform's holiday page lists external-market closures (2026 dates, no year). The price source on those days, from 20:00 the evening before and until 04:00 the morning after, is answered UNKNOWN rather than modelled."
  ],
  "notes": "Trading is continuous; what has hours is the price source. For the US stocks with extended coverage (listed in the platform's specification table) the oracle uses the external market from Sunday 20:05 to Friday 20:00 ET; outside it (and on US holidays) the oracle moves with an internal, order-book-based average, and the mark price is held within ±(1/max leverage) of a reference price (Discovery Bounds), with a fixed number of resets and then a hard cap until external pricing resumes. Eleven US stocks use external prices only Monday 09:30 to Friday 16:00 ET; index and commodity markets follow futures hours (Sunday 18:00 to Friday 17:00 ET, daily 17:00-18:00 gap). Those groups are not modelled per symbol. Window changed on 13 Aug 2026 (previously Sunday 20:00).",
  "data_as_of": "2026-11-25",
