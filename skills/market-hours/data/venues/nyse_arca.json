@@ -285,8 +285,8 @@
    "why": "inferred",
    "source": {
     "url": "https://www.nyse.com/markets/hours-calendars",
-    "retrieved": "2026-11-25",
-    "note": "The page gives the 17:00 end of the late session on early-close days; it does not state when the late session starts that day.",
+    "retrieved": "2026-11-26",
+    "note": "Read by a person in a browser on 2026-11-26: the page says the NYSE Arca late trading session will close at 5:00 p.m. on the early-close days and gives the normal late session as 4:00 p.m. to 8:00 p.m.; it does not say when the late session starts on those days.",
     "check": "manual"
    }
   },
@@ -331,8 +331,8 @@
    "why": "inferred",
    "source": {
     "url": "https://www.nyse.com/markets/hours-calendars",
-    "retrieved": "2026-11-25",
-    "note": "The page gives the 17:00 end of the late session on early-close days; it does not state when the late session starts that day.",
+    "retrieved": "2026-11-26",
+    "note": "Read by a person in a browser on 2026-11-26: the page says the NYSE Arca late trading session will close at 5:00 p.m. on the early-close days and gives the normal late session as 4:00 p.m. to 8:00 p.m.; it does not say when the late session starts on those days.",
     "check": "manual"
    }
   },
@@ -477,8 +477,8 @@
    "why": "inferred",
    "source": {
     "url": "https://www.nyse.com/markets/hours-calendars",
-    "retrieved": "2026-11-25",
-    "note": "The page gives the 17:00 end of the late session on early-close days; it does not state when the late session starts that day.",
+    "retrieved": "2026-11-26",
+    "note": "Read by a person in a browser on 2026-11-26: the page says the NYSE Arca late trading session will close at 5:00 p.m. on the early-close days and gives the normal late session as 4:00 p.m. to 8:00 p.m.; it does not say when the late session starts on those days.",
     "check": "manual"
    }
   },

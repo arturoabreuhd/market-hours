@@ -285,8 +285,8 @@
    "close": "20:00",
    "source": {
     "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
-    "retrieved": "2026-11-25",
-    "note": "The official holiday page gives the 1:00 p.m. close but not the after-hours schedule for that day.",
+    "retrieved": "2026-11-26",
+    "note": "Read by a person in a browser on 2026-11-26: the holiday table gives only the 1:00 p.m. early close for these days and no after-hours schedule for them.",
     "manual_check": "site does not answer a checker that identifies itself (timeout)",
     "check": "manual"
    },
@@ -318,8 +318,8 @@
    "close": "20:00",
    "source": {
     "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
-    "retrieved": "2026-11-25",
-    "note": "The official holiday page gives the 1:00 p.m. close but not the after-hours schedule for that day.",
+    "retrieved": "2026-11-26",
+    "note": "Read by a person in a browser on 2026-11-26: the holiday table gives only the 1:00 p.m. early close for these days and no after-hours schedule for them.",
     "manual_check": "site does not answer a checker that identifies itself (timeout)",
     "check": "manual"
    },
@@ -471,8 +471,8 @@
    "close": "20:00",
    "source": {
     "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
-    "retrieved": "2026-11-25",
-    "note": "The official holiday page gives the 1:00 p.m. close but not the after-hours schedule for that day.",
+    "retrieved": "2026-11-26",
+    "note": "Read by a person in a browser on 2026-11-26: the holiday table gives only the 1:00 p.m. early close for these days and no after-hours schedule for them.",
     "manual_check": "site does not answer a checker that identifies itself (timeout)",
     "check": "manual"
    },

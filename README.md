@@ -174,6 +174,9 @@ claude plugin marketplace add arturoabreuhd/market-hours
 claude plugin install market-hours@market-hours
 ```
 
+The repository is not public yet: until it is, both commands above and below fail for anyone but the maintainers,
+and so does "open a GitHub issue". From a copy of the files, the `python3` line works as is.
+
 Or just clone and run with any Python 3.9+ (on Windows also `pip install tzdata`):
 
 ```bash

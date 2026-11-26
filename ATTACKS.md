@@ -97,7 +97,7 @@ re-check that with a program (README, "Who can check the data").
 | R4-2 | `--tz GMT` was accepted although abbreviations are refused: in summer it is one hour off UK time | Fixed: refused, like `Etc/GMT` and `TZ=GMT` | `test_gmt_is_refused_like_other_abbreviations` |
 | R4-3 | Xetra 30 Dec 2026 with `--extended`, during the closing auction: "closes 14:05" with no word that an UNKNOWN span is already running | Fixed: the note says so | `test_open_answer_mentions_an_unknown_span_already_running` |
 | R4-4 | `sources` still printed "shown as 'not published'" from the data's own notes | Fixed in the data; the test now reads what `sources` prints for every venue | `test_no_stale_wording_for_unknown` |
-| R4-5 | The README's install commands point at a repository that is not public yet | Declared here: true until the repository is published | not fixed; declared, no test |
+| R4-5 | The README's install commands point at a repository that is not public yet | Declared in README "Install": every install command and the issue link fail until the repository is public | not fixed; declared, no test |
 | R4-6 | trade[XYZ]: after a US holiday the price source flipped from UNKNOWN to "yes" at midnight, a time no source gives | Fixed: UNKNOWN until 04:00 the morning after | `test_tradexyz_price_source_is_unknown_on_us_holidays` |
 | R4-7 | Hong Kong half days had no note in `day` | Fixed: `day` prints the early close | `test_day_marks_a_half_day_whose_cut_equals_a_session_end` |
 | R4-8 | SKILL told the agent to give a `calendar_url` that `sources` did not print; an option before the command was read as a venue | Fixed | `test_sources_prints_calendar_url_and_command_must_come_first` |
