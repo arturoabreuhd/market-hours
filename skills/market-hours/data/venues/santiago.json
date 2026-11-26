@@ -35,9 +35,10 @@
      "close": "09:05",
      "source": {
       "url": "https://www.bolsadesantiago.com/mercado_horarios_feriados",
-      "retrieved": "2026-11-25",
+      "retrieved": "2026-11-26",
       "manual_check": "site serves a bot challenge to automated readers",
-      "check": "script"
+      "check": "manual",
+      "note": "Read by a person in a browser on 2026-11-26, section 'Mercado Renta Variable': winter and summer both 9:05-16:05; Telepregón pre-opening 8:45-9:05, Alta and Baja Presencia 9:05-16:05; Remate N°1 9:05-16:05. The page gives no date from which these hours apply."
      }
     },
     {
@@ -53,10 +54,11 @@
      "close": "16:05",
      "source": {
       "url": "https://www.bolsadesantiago.com/mercado_horarios_feriados",
-      "retrieved": "2026-11-25",
+      "retrieved": "2026-11-26",
       "manual_check": "site serves a bot challenge to automated readers",
-      "check": "script",
-      "states_hours": true
+      "check": "manual",
+      "states_hours": true,
+      "note": "Read by a person in a browser on 2026-11-26, section 'Mercado Renta Variable': winter and summer both 9:05-16:05; Telepregón pre-opening 8:45-9:05, Alta and Baja Presencia 9:05-16:05; Remate N°1 9:05-16:05. The page gives no date from which these hours apply."
      }
     }
    ]
@@ -133,8 +135,8 @@
   "2027 holidays: not published.",
   "The holiday page does not print the year; the dates match 2026 (the page's US-holiday list confirms it).",
   "Phases inside 09:05-16:05 (closing auction, post-close period) are not on the official page.",
-  "No official date for the 2026 move to the new trading platform and hours; calendar coverage therefore starts 2026-11-25, the day the hours were read.",
-  "Reduced sessions on 24, 30 or 31 December: none listed on the official page as of 2026-11-25; not checked elsewhere."
+  "Reduced sessions on 24, 30 or 31 December: none listed on the official page as of 2026-11-25; not checked elsewhere.",
+  "The official page publishes 09:05-16:05 (pre-opening 08:45-09:05) as the current hours for both seasons (checked by hand 2026-11-26) but gives no date from which they apply; calendar coverage therefore starts 2026-11-25, the day the hours were first read."
  ],
  "notes": "Equities trade 09:05-16:05 Santiago local time all year: the official page gives the same hours for 'Invierno (Marzo a Octubre)' and 'Verano (Noviembre a Febrero)'. Chile changes clocks (America/Santiago), the exchange keeps local hours. Pre-opening 08:45-09:05. The page also lists US holidays for foreign securities; they are not closures of the Chilean market and are not included. The site blocks automated downloads.",
  "data_as_of": "2026-11-25"
