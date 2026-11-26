@@ -22,7 +22,7 @@ classifiers = [
 dev = ["pytest>=7"]
 
 [project.scripts]
-market-hours = "markethours.cli:main"
+market-hours = "markethours.cli:run"
 
 [tool.hatch.build.targets.wheel]
 packages = ["skills/market-hours/scripts/markethours"]

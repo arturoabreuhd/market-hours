@@ -563,11 +563,19 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 2 if "unknown venue" in str(e) else 1
 
 
-if __name__ == "__main__":
+def run(argv: Optional[List[str]] = None) -> int:
+    """main() for the entry points: a pipe closed early by the reader (`| head`) ends quietly, with no traceback."""
     try:
-        code = main()
+        code = main(argv)
         sys.stdout.flush()
-        sys.exit(code)
-    except BrokenPipeError:  # output piped to `head` and closed early
-        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
-        sys.exit(0)
+        return code
+    except BrokenPipeError:
+        try:
+            os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        except (OSError, ValueError):
+            pass
+        return 0
+
+
+if __name__ == "__main__":
+    sys.exit(run())

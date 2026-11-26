@@ -397,3 +397,11 @@ def test_stale_data_warning_appears_after_the_limit_in_every_command(monkeypatch
 def test_open_on_the_last_covered_day_says_the_calendar_ends():
     j = json.loads(call("status", "hkex", "--at", "2027-12-31T11:00+08:00", "--tz", "UTC", "--json")[1])["venues"][0]
     assert j["state"] == "open" and j["next_open_utc"] is None and j["beyond_calendar_in_dataset"] is True
+
+
+def test_a_pipe_closed_early_gives_no_traceback():
+    import subprocess
+    script = os.path.join(ROOT, "skills", "market-hours", "scripts", "market_hours.py")
+    for _ in range(5):
+        r = subprocess.run(f'"{sys.executable}" "{script}" sources | head -1', shell=True, capture_output=True, text=True)
+        assert r.stderr == "" and r.stdout.count("\n") == 1
