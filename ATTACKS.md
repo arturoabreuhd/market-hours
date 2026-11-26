@@ -103,3 +103,13 @@ re-check that with a program (README, "Who can check the data").
 | R4-8 | SKILL told the agent to give a `calendar_url` that `sources` did not print; an option before the command was read as a venue | Fixed | `test_sources_prints_calendar_url_and_command_must_come_first` |
 | R4-9 | Reason wording: "Berlin time" for Xetra; "no session tonight" during Nasdaq's five-minute gap before 04:00 on a holiday eve; plain "outside trading hours" with `--extended` after a Hong Kong half day | Declared here: the times and states are right, the wording is loose | not fixed; declared, no test |
 | R4-10 | The validator does not catch a mistyped weekend date, an early close later than the normal close, or a non-official URL | Declared here: sources are judged by a person | not fixed; declared, no test |
+
+## Round 5
+
+| # | Attack | Today | Test |
+|---|---|---|---|
+| R5-1 | While a venue was OPEN, the next open (JSON `next_open_*`, and the "next session opens" part of the early-close note) jumped over an UNKNOWN day or span: Xetra the day before Ascension 2027, Lima and Santiago on 23 Dec 2026, Arca and Nasdaq with `--extended` on early-close days | Fixed: in every state the next open is withheld when a span of doubt comes first, and `next_session_hours_unknown` names it | `test_next_open_never_jumps_over_doubt_in_any_state`, `test_unknown_rule_holds_in_status_day_week_and_json` |
+| R5-2 | `week` never showed the trade[XYZ] price-source rows, UNKNOWN ones included | Fixed: `week` lists the price-source windows, text and JSON (`info`) | `test_unknown_rule_holds_in_status_day_week_and_json` |
+| R5-3 | Tokyo's closing auction counts as OPEN without `--extended`; the random close planned from Oct 2027 is not modelled. Size: five minutes a day; up to 30 s | Declared in README "Auctions are simplified" | not fixed; declared, no test |
+| R5-4 | `week --json` gave start and end times for 24/7 venues that were artefacts of the look-back window | Fixed: JSON times are cut to the window, as in the text form | `test_week_json_times_are_cut_to_the_window` |
+| R5-5 | `--tz` also accepts older IANA links with a slash (`US/Eastern`); `TZ=/etc/localtime` is refused; hour-only offsets (`+05`) are refused; at the very end of its calendar trade[XYZ] prints no price-source line | Declared: README "Commands" for the zone names; the rest here. All refusals exit 2 | not fixed; declared, no test |

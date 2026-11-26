@@ -71,6 +71,10 @@ def test_unknown_rule_holds_in_status_day_week_and_json(vid, date, sessions):
             note = next(n for n in s.notes if n.startswith(v.info[iv.session]))
             assert ": UNKNOWN until" in note and ": yes" not in note and ": no" not in note
             assert any(r["iv"].unknown and r["iv"].start <= mid < r["iv"].end for r in dv.info_rows)
+            wk = (iv.start - MIN).strftime("%Y-%m-%dT%H:%M:%S+00:00")
+            code, out, _ = run("week", vid, "--at", wk, "--days", "2", "--tz", "UTC", "--json")
+            assert any(not r["hours_known"] for r in json.loads(out)["venues"][0]["info"])
+            assert "UNKNOWN" in run("week", vid, "--at", wk, "--days", "2", "--tz", "UTC")[1]
             continue
         known_now = [x for x in v.intervals(mid - DAY, mid + DAY) if not x.unknown and x.session not in v.info
                      and (ext or x.session in v.primary) and x.start <= mid < x.end]
@@ -80,10 +84,9 @@ def test_unknown_rule_holds_in_status_day_week_and_json(vid, date, sessions):
         assert dv.state == "unknown" and any(r["iv"].unknown and r["iv"].start <= mid < r["iv"].end for r in dv.rows)
         # one minute before the doubt starts: never a next open that jumps over it
         before = status(v, iv.start - MIN, extended=ext)
-        if before.state == "closed":
-            assert before.next_open is None or before.next_open.start < iv.start
-            if before.next_open is None:
-                assert before.next_unknown is not None
+        assert before.next_open is None or before.next_open.start < iv.start
+        if before.next_open is None and before.state != "unknown":
+            assert before.next_unknown is not None
         # command line: status text and JSON, day and week
         at = mid.strftime("%Y-%m-%dT%H:%M:%S+00:00")
         flags = ["--extended"] if ext else []
@@ -167,6 +170,11 @@ def test_day_and_week_imply_the_state_status_gives(vid, extended):
         want = status(v, t, extended=extended).state
         dv = day_view(v, t.astimezone(v.tz).date(), extended=extended)
         assert state_from_rows(dv.rows, t) == want, (vid, t, extended)
+        s = status(v, t, extended=extended)
+        if s.next_open is not None:   # round 5: in every state, no span of doubt before the next open it gives
+            doubt = [x for x in v.intervals(t - DAY, s.next_open.start + DAY) if x.unknown and x.session not in v.info
+                     and (extended or x.session in v.primary) and x.end > t and x.start < s.next_open.start]
+            assert not doubt, (vid, t, extended, s.state)
         # week's list (same construction as the command)
         ivs = [iv for iv in v.intervals(t - 8 * DAY, t + 9 * DAY) if iv.session not in v.info
                and (extended or iv.session in v.primary)]
@@ -411,3 +419,26 @@ def test_sources_prints_calendar_url_and_command_must_come_first():
     assert "calendar_url" in out and "https://www.bmv.com.mx" in out
     code, out, err = run("--tz", "UTC", "status", "nyse")
     assert code == 2 and "put the command first" in err
+
+
+# ---------------- round 5 ----------------
+@pytest.mark.parametrize("vid,at,ext,zone", [
+    ("xetra", (2027, 5, 5, 12), False, "Europe/Berlin"), ("santiago", (2026, 12, 23, 12), False, "America/Santiago"),
+    ("bvl", (2026, 12, 23, 12), False, "America/Lima"), ("nyse_arca", (2026, 11, 27, 12, 30), True, NY),
+    ("nasdaq", (2026, 12, 24, 12), True, NY), ("kraken", (2026, 11, 26, 7), False, "UTC")])
+def test_next_open_never_jumps_over_doubt_in_any_state(vid, at, ext, zone):
+    t = dt.datetime(*at, tzinfo=ZoneInfo(zone))
+    s = status(V[vid], t, extended=ext)
+    assert s.state == "open" and s.next_open is None and s.next_unknown is not None
+    assert not any("next session opens" in n for n in s.notes)
+    flags = ["--extended"] if ext else []
+    j = json.loads(run("status", vid, "--at", t.isoformat(), "--tz", "UTC", "--json", *flags)[1])["venues"][0]
+    assert j["next_open_utc"] is None and j["next_open_local"] is None and j["next_session_hours_unknown"] is not None
+
+
+def test_week_json_times_are_cut_to_the_window():
+    for vid in ("tradexyz", "kraken", "hyperliquid", "cme_crypto"):
+        j = json.loads(run("week", vid, "--at", "2026-12-01T00:00Z", "--days", "3", "--tz", "UTC", "--json")[1])
+        lo, hi = dt.datetime(2026, 12, 1, tzinfo=UTC), dt.datetime(2026, 12, 4, tzinfo=UTC)
+        for r in j["venues"][0]["sessions"] + j["venues"][0]["info"]:
+            assert lo <= dt.datetime.fromisoformat(r["start_utc"]) < dt.datetime.fromisoformat(r["end_utc"]) <= hi, (vid, r)

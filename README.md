@@ -22,7 +22,8 @@ A dataset of trading sessions, holidays and early closes (<!-- gen:venue_count -
 row pointing to an official page, plus a tool that turns them into "open / closed / unknown at this moment, and what
 comes next" for any moment and time zone. Daylight-saving changes come from the IANA time-zone database, not from
 hand-typed offsets. `status` is the core: one moment, one answer per venue. `day` and `week` list sessions from the
-same intervals `status` uses and say so in their output; they do not give reasons or the next open.
+same intervals `status` uses and say so in their output; they do not give the next open, and the only reason they
+give is a holiday or early-close name next to a row.
 
 ## What it is not
 
@@ -142,7 +143,10 @@ shows as normal.
   CLOSED, opening at 16:02).
 - **Auctions are simplified.** Auctions with random or extendable ends are shown with one time: the earliest
   scheduled end for LSE, Xetra and Lima (the real end can be up to 30 s later in London, with extensions, and up to
-  60 s in Lima), the latest for HKEX (16:10). BMV's opening auction ends at a random time just before 08:30. Intraday
+  60 s in Lima), the latest for HKEX (16:10). BMV's opening auction ends at a random time just before 08:30. Tokyo's
+  closing auction is not a separate session here: the afternoon session is shown to 15:30 although continuous trading
+  ends at 15:25 (JPX), so for those five minutes OPEN means the closing auction; the random close JPX plans from
+  12 Oct 2027 (up to 30 s before 15:30) is not modelled. Intraday
   auctions, expiry-day auctions and segment-specific timings are not modelled.
 - **Crypto maintenance is mostly not in the data.** Venues announce it case by case on their status pages, often a day
   ahead, so this part of the data is out of date within a day of being read. Only windows already announced for
@@ -151,7 +155,7 @@ shows as normal.
   left out. The Kraken window is kept as announced; the operator's status page later showed a shorter interruption.
   Every crypto `status`, `day`, `week` and `holidays` answer carries a note saying so, in text and in JSON (for
   Kraken, Coinbase and Binance with the page to check).
-- **trade[XYZ]: trading is 24/7; only the price source has hours.** The tool says whether the US-market reference
+- **trade[XYZ]: trading is 24/7; only the price source has hours.** `status`, `day` and `week` say whether the US-market reference
   price applies by the weekly window. On US market holidays, from 20:00 the evening before, and after 13:00 on US
   early-close days, and until 04:00 the morning after a holiday, it answers UNKNOWN for the price source (the platform's holiday page lists closures of the external
   market, for 2026 only; the dataset does not model the exact switch times).
@@ -262,7 +266,7 @@ The US overnight session is planned from Sunday 6 December 2026 (Nasdaq shown; `
 ```console
 $ python3 skills/market-hours/scripts/market_hours.py week nasdaq --at "2026-12-04 18:00" --days 3 --extended --tz America/New_York
 Data read from official sources on 2026-11-25 (market-hours 0.6.0).
-Sessions only, from the same intervals `status` uses: a gap means closed, UNKNOWN or past the calendar end, and `week` does not say which or why; ask `status --at` for a given moment.
+Sessions only, from the same intervals `status` uses: a gap means closed, UNKNOWN or past the calendar end, and `week` does not say which or why; times are cut to the window asked for; ask `status --at` for a given moment.
 
 The Nasdaq Stock Market (nasdaq), 3 days from Fri 04 Dec 18:00 EST. Times in America/New_York; venue time in brackets.
   after_hours          Fri 04 Dec 18:00 EST -> Fri 04 Dec 20:00 EST   [Fri 18:00 -> Fri 20:00 EST] (opened earlier)
@@ -331,8 +335,8 @@ sessions (start dates conditional).
 `VENUES` are ids, ISO MIC codes (`XNYS`), aliases (`"Bolsa Mexicana"`, `cme` for both CME venues) or a kind
 (`equities`, `futures`, `crypto`, `tokenized`). `--at` takes `YYYY-MM-DD HH:MM` (read in `--tz`) or ISO 8601 with an
 offset. `status` refuses a date without a time, because "30 Dec" is a different moment in Tokyo and in New York; use
-`day VENUE --date 2026-12-30` to ask about that date in the venue's own zone. `--tz` takes IANA region names of the form `Area/City` (`America/New_York`,
-case-insensitive) or `UTC`; `GMT` and single-word names such as `Japan` or `CET` are refused too; abbreviations like `EST`, fixed offsets like `Etc/GMT+5` and POSIX rules like `EST5EDT` are refused
+`day VENUE --date 2026-12-30` to ask about that date in the venue's own zone. `--tz` takes IANA names that contain a slash (`America/New_York`,
+case-insensitive; older links such as `US/Eastern` work too) or `UTC`; `GMT` and single-word names such as `Japan` or `CET` are refused too; abbreviations like `EST`, fixed offsets like `Etc/GMT+5` and POSIX rules like `EST5EDT` are refused
 because they ignore or misstate summer time. The default is this machine's zone (`TZ` or `/etc/localtime`); if it
 cannot be determined the tool refuses and asks for `--tz`. The output says which zone it used. Day-first dates like `24/12/2026` are refused, and so is a local time that happens twice or never on a
 daylight-saving change: the tool asks for an offset instead of shifting the answer by an hour.

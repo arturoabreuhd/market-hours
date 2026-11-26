@@ -77,8 +77,12 @@ def status(v: Venue, t: dt.datetime, extended: bool = False) -> Status:
     closes_at = None
     next_unknown = None
     next_pause = None
+    # The rule in every state: never a next open that jumps over a span whose hours are not in the sources.
+    doubt_first = next((iv for iv in unknown if iv.end > t and (nxt is None or iv.start < nxt.start)), None)
     if cur is not None:
         state = OPEN
+        if doubt_first is not None:
+            next_unknown, nxt = doubt_first, None
         end_eff = next((b.end for b in bridged if b.start <= t < b.end), cur.end)
         if cov_end and end_eff >= cov_end:
             beyond = True
@@ -94,7 +98,7 @@ def status(v: Venue, t: dt.datetime, extended: bool = False) -> Status:
                              f"({nxt_unknown.note.split(': ', 1)[-1]})")
         if cur.note:
             notes.append(cur.note)
-        half = _early_close_of_this_session(v, cur, nxt)
+        half = _early_close_of_this_session(v, cur, nxt, next_unknown)
         if half:
             notes = [n for n in notes if not n.startswith("early close")] + [half]
         for a, b in pauses:
@@ -217,13 +221,16 @@ def _reason(v: Venue, t: dt.datetime, extended: bool = False) -> str:
     return "outside trading hours"
 
 
-def _early_close_of_this_session(v: Venue, cur: Interval, nxt: Optional[Interval]) -> Optional[str]:
+def _early_close_of_this_session(v: Venue, cur: Interval, nxt: Optional[Interval],
+                                 doubt: Optional[Interval] = None) -> Optional[str]:
     """When the session now open ends at an early close of its own trading date, say so and when the next session
     starts (keyed by the session's trading date, so CME's evening session after a holiday halt is not affected)."""
     for ex in _primary_early_closes(v, cur.trading_date):
         cut = local_dt(v.tz, cur.trading_date, ex.close).astimezone(UTC)
         if cur.end <= cut + dt.timedelta(minutes=1):
             after = f"; next session opens {nxt.start.astimezone(v.tz):%a %d %b %H:%M %Z}" if nxt else ""
+            if doubt is not None:
+                after = "; what comes next is not in this dataset's sources (see the UNKNOWN span in this note)"
             return f"early close at {ex.close} {_city(v)} time: {ex.name}{after}"
     return None
 
@@ -321,6 +328,7 @@ def day_view(v: Venue, d: dt.date, extended: bool = False) -> DayView:
         if more:
             notes.append("not counted without --extended, but open or listed on this date: " + ", ".join(more)
                          + " (run again with --extended)")
+            notes.extend(v.session_flags[m] for m in more if m in v.session_flags)
     if v.status != "official":
         notes.append("PROVISIONAL data")
     if v.venue_note:

@@ -256,7 +256,8 @@ def _venue_notes(v) -> list:
 
 # ---------- week ----------
 WEEK_SCOPE = ("sessions only, from the same intervals `status` uses: a gap means closed, UNKNOWN or past the calendar "
-              "end, and `week` does not say which or why; ask `status --at` for a given moment")
+              "end, and `week` does not say which or why; times are cut to the window asked for; ask `status --at` for a "
+              "given moment")
 
 
 def cmd_week(args, venues) -> int:
@@ -274,10 +275,12 @@ def cmd_week(args, venues) -> int:
         except MarketHoursError as e:
             errors.append(str(e))
             continue
-        ivs = [iv for iv in v.intervals(start - 8 * DAY, end + 8 * DAY) if iv.session not in v.info]
+        every = v.intervals(start - 8 * DAY, end + 8 * DAY)
+        ivs = [iv for iv in every if iv.session not in v.info]
         if not args.extended:
             ivs = [iv for iv in ivs if iv.session in v.primary]
         ivs = [iv for iv in merged(ivs) if iv.end > start and iv.start < end]
+        info = [iv for iv in merged([iv for iv in every if iv.session in v.info]) if iv.end > start and iv.start < end]
         cov_end = coverage_end(v)
         truncated = bool(cov_end and cov_end < end)
         if args.json:
@@ -286,10 +289,13 @@ def cmd_week(args, venues) -> int:
                 "notes": _venue_notes(v), "calendar_ends": str(v.coverage_to) if v.coverage_to else None, "truncated_at_calendar_end": truncated,
                 "sessions": [{"session": iv.session, "hours_known": not iv.unknown,
                               "opened_before_window": iv.start < start, "continues_after_window": iv.end > end,
-                              "start_utc": iv.start.isoformat(), "end_utc": iv.end.isoformat(),
-                              "start_local": iv.start.astimezone(v.tz).isoformat(),
-                              "end_local": iv.end.astimezone(v.tz).isoformat(), "note": iv.note,
-                              "flag": v.session_flags.get(iv.session)} for iv in ivs]})
+                              "start_utc": max(iv.start, start).isoformat(), "end_utc": min(iv.end, end).isoformat(),
+                              "start_local": max(iv.start, start).astimezone(v.tz).isoformat(),
+                              "end_local": min(iv.end, end).astimezone(v.tz).isoformat(), "note": iv.note,
+                              "flag": v.session_flags.get(iv.session)} for iv in ivs],
+                "info": [{"label": v.info[iv.session], "hours_known": not iv.unknown,
+                          "start_utc": max(iv.start, start).isoformat(), "end_utc": min(iv.end, end).isoformat(),
+                          "note": iv.note} for iv in info]})
             continue
         print()
         print(f"{v.name} ({v.id}), {args.days} days from {fmt(start, tz)}. Times in {tz.key}; venue time in brackets.")
@@ -304,6 +310,10 @@ def cmd_week(args, venues) -> int:
                   f"{'   ' + v.session_flags[iv.session] if iv.session in v.session_flags else ''}")
         if not ivs:
             print("  (no sessions)")
+        for iv in info:
+            a, b = max(iv.start, start), min(iv.end, end)
+            print(f"  info, not a session: {v.info[iv.session]}: {'UNKNOWN' if iv.unknown else 'yes'}  "
+                  f"{fmt(a, tz)} -> {fmt(b, tz)}{'   ' + iv.note if iv.note else ''}")
         if truncated:
             print(f"  calendar in this dataset ends {v.coverage_to}: nothing is shown after it.")
         if v.status != "official":
