@@ -112,7 +112,8 @@
     "note": "The official hours page lists no reduced sessions. Press reports say the exchange closed at 13:00 on 24 and 30 Dec 2025 by separate announcement; the 2026 hours for these days are not in this dataset's sources.",
     "manual_check": "site serves a bot challenge to automated readers",
     "check": "manual"
-   }
+   },
+   "why": "separate_notice_pending"
   },
   {
    "date": "2026-12-30",
@@ -128,7 +129,8 @@
     "note": "The official hours page lists no reduced sessions. Press reports say the exchange closed at 13:00 on 24 and 30 Dec 2025 by separate announcement; the 2026 hours for these days are not in this dataset's sources.",
     "manual_check": "site serves a bot challenge to automated readers",
     "check": "manual"
-   }
+   },
+   "why": "separate_notice_pending"
   }
  ],
  "unconfirmed": [

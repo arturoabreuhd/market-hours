@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "skills" / "market-hours" / "data" / "venues"
 LOCK = ROOT / "tools" / "sources.lock.json"
-UA = "market-hours-source-check/0.2 (+https://github.com/arturoabreuhd/market-hours)"
+UA = "market-hours-source-check (+https://github.com/arturoabreuhd/market-hours)"
 # Honest identification on purpose: a site that refuses this client is listed as MANUAL (see BLOCKED below),
 # never fetched by pretending to be a browser.
 

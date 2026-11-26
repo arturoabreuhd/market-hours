@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.6.0 (unreleased)
+
+Fixes from blind review round 3 (second reviewer) and four design changes:
+- `day` lists every session open at any moment of a calendar date in the venue's own zone. It no longer says "no
+  session (weekend)" on a Sunday when CME opens that evening or on the overnight launch night, it shows the evening
+  reopening on CME holidays, says when an evening session is cancelled, prints the "planned" flag, and without
+  `--extended` names the sessions it left out. JSON: `state`, `trading_date`, `opened_before_this_date`,
+  `continues_after_this_date`, `note`, `flag`, `info`.
+- One written UNKNOWN rule (SCHEMA.md). Every `unknown` row names its clause in `why`; the validator refuses a row
+  that sets inferred hours. Data changed to follow it: Xetra 6, 17 and 27 May 2027 are UNKNOWN for every session (same
+  calendar mark as 30 Dec 2027); NYSE Arca's late session on early-close days is UNKNOWN from 13:00 to 17:00 (the page
+  gives the end, not the start); trade[XYZ]'s price source is UNKNOWN on US market holidays, the evening before them
+  and after 13:00 on US early-close days.
+- Wording: "hours not published" is gone from `week`, SCHEMA, AGENTS and the skill. JSON keys renamed:
+  `hours_published` to `hours_known`, `next_session_hours_not_published` to `next_session_hours_unknown`,
+  `beyond_published_calendar` to `beyond_calendar_in_dataset`.
+- No count, list or console example typed by hand in the docs: `tools/docs.py` generates them from the data and the
+  tool, and the tests compare. The README now says for which venues no outside reader can re-check a row with a program.
+- `day` and `week` state their scope in their output (lists from the same intervals `status` uses, no reasons, no
+  next open); a test checks them against `status` on every venue.
+- `ATTACKS.md`: every attack from the review rounds, what happens today, and its test.
+- A date with an offset and no time (`2026-12-30Z`) is refused instead of losing the offset.
+- `holidays` prints the PROVISIONAL flag and the venue note; `sources` lists dated rows with date read and how checked.
+
 ## 0.5.0 (unreleased)
 
 Fixes from blind review round 3:
@@ -13,7 +37,6 @@ Fixes from blind review round 3:
 - `holidays --json` prints one JSON document for any number of venues.
 - The checker does not read status.kraken.com (Kraken's terms). Weekend reason restored for regular sessions on the
   Sunday before a Monday holiday. `sources` says when a page was saved in a browser. No traceback on a closed pipe.
-- Tests: 157 -> 172.
 
 ## 0.4.0 (unreleased)
 
@@ -34,7 +57,6 @@ Fixes from blind review round 2 (second reviewer) and a maintainer decision:
 - NOTICE: BMV and JPX rows corrected from their terms pages; BMV added to the sites the checker does not read; how the
   sources were read in 0.1.0 stated plainly. README: auction ends described per venue; counts from
   `tools/source_stats.py`.
-- Tests: 149 -> 157.
 
 ## 0.3.0 (unreleased)
 
@@ -50,9 +72,8 @@ Fixes from blind review round 2:
   compilation is offered as facts and which publishers restrict their text.
 - Zones: fixed offsets (`Etc/GMT+5`) and POSIX rules refused; `TZ` as a path accepted; errors name their origin.
 - `holidays` prints the data date and exits 1 for an uncovered year; fractional seconds accepted.
-- Quote counts come from `tools/quote_stats.py`; checker reads manual flags before the past-date shortcut; CI opens
+- Quote counts come from `tools/quote_stats.py` (replaced in 0.4.0 by `tools/source_stats.py`); checker reads manual flags before the past-date shortcut; CI opens
   an issue when tests fail too.
-- Tests: 135 -> 149.
 
 ## 0.2.0 (unreleased)
 
@@ -75,7 +96,6 @@ Fixes from blind review round 1:
 - HKEX: the "Extended Morning Session" row explained (Rule 501A).
 - This machine's time zone: refuse instead of falling back to UTC when it cannot be read.
 - Source checker: prints pages read / quotes compared / skipped; `--strict`; empty-page and empty-fingerprint fixes.
-- Tests: 77 -> 135.
 
 ## 0.1.0 (unreleased)
 

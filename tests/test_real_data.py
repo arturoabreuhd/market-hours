@@ -112,8 +112,11 @@ def test_overnight_skips_night_before_holiday_and_resumes_on_holiday_evening():
 
 
 def test_arca_late_session_on_early_close_day():
-    s = st("nyse_arca", NY, 2026, 11, 27, 16, 30, extended=True)
-    assert s.open and s.closes_at == at(NY, 2026, 11, 27, 17).astimezone(UTC)
+    # the page gives the 17:00 end, not the start: UNKNOWN from the 13:00 core close to 17:00, closed after it
+    assert st("nyse_arca", NY, 2026, 11, 27, 16, 30, extended=True).state == "unknown"
+    assert st("nyse_arca", NY, 2026, 11, 27, 13, 0, extended=True).state == "unknown"
+    assert st("nyse_arca", NY, 2026, 11, 27, 17, 0, extended=True).state == "closed"
+    assert st("nyse_arca", NY, 2026, 11, 27, 12, 59, extended=True).state == "open"
 
 
 def test_nasdaq_after_hours_on_early_close_day_is_reported_unknown():
@@ -181,7 +184,9 @@ def test_xetra_year_end_and_coverage():
     assert s.open and s.closes_at == at(FRA, 2026, 12, 30, 14).astimezone(UTC)
     assert not st("xetra", FRA, 2026, 12, 24, 10).open
     assert not st("xetra", FRA, 2027, 3, 29, 10).open
-    assert st("xetra", FRA, 2027, 5, 6, 10).open   # Ascension 2027: trading day
+    for day in (6, 17, 27):   # 2027 calendar marks these like 30 Dec 2027: hours may differ
+        assert st("xetra", FRA, 2027, 5, day, 10).state == "unknown"
+    assert st("xetra", FRA, 2027, 5, 7, 10).open
     assert st("xetra", FRA, 2027, 12, 30, 10).state == "unknown"   # 2027 calendar: hours may differ
     assert not st("xetra", FRA, 2027, 12, 31, 10).open             # closed
     with pytest.raises(MarketHoursError):
@@ -479,10 +484,10 @@ def test_status_refuses_a_bare_date_and_day_uses_the_venue_date():
     assert code == 2
     code, out, _ = run("day", "tse", "--date", "2026-12-30", "--tz", NY, "--json")
     v = json.loads(out)["venues"][0]
-    assert code == 0 and v["summary"] == "trading day"
+    assert code == 0 and v["state"] == "sessions"
     assert v["sessions"][0]["start_local"].startswith("2026-12-30T09:00")
     code, out, _ = run("day", "tse", "--date", "2026-12-31", "--tz", NY, "--json")
-    assert json.loads(out)["venues"][0]["summary"].startswith("closed")
+    assert json.loads(out)["venues"][0]["state"] == "closed"
 
 
 def test_day_shows_unknown_and_outside_calendar():

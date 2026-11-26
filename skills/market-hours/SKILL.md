@@ -23,15 +23,19 @@ each session and each holiday with the URL of its official page, the date it was
      kind (`equities`, `futures`, `crypto`, `tokenized`). Nothing = all. `list` shows every venue and its calendar range.
    - `--at` accepts `YYYY-MM-DD HH:MM` (read in `--tz`) or ISO 8601 with an offset. **A date alone is refused by
      `status`**: "30 Dec" starts at a different moment in Tokyo and in New York. When the user asks about a day
-     ("is Tokyo open on 30 Dec?"), run `day VENUE --date 2026-12-30`: it shows that trading date as the venue counts
-     it, converted to `--tz`. If the tool says a
+     ("is Tokyo open on 30 Dec?", "do futures trade on Sunday?"), run `day VENUE --date 2026-12-30`: it lists every
+     session open at any moment of that date in the venue's own zone (also one that began the day before or opens
+     that evening), converted to `--tz`. Read the rows, not only the summary line: say from when to when, and add
+     `--extended` when the question is about pre-market, after-hours or overnight trading (without it `day` names
+     the sessions it left out). `day` and `week` are lists; for "is it open at HH:MM", the reason for a closure or
+     the next open, use `status --at`. If the tool says a
      local time happens twice or does not exist (daylight-saving change), ask the user which one they mean and
      pass an offset.
    - Run the script as a single command per call (no `cd ... &&` chains): some agent setups only allow plain
      `python3` calls.
    - `--extended` counts pre-market, after-hours, overnight sessions and auctions as open.
-   - Other commands: `day VENUES --date D` (one trading date per venue), `week VENUES` (sessions for the next
-     days, cut at the calendar end), `holidays VENUE --year 2027`, `sources VENUE`.
+   - Other commands: `day VENUES --date D` (the sessions of one calendar date per venue), `week VENUES` (sessions
+     for the next days, cut at the calendar end), `holidays VENUE --year 2027`, `sources VENUE`.
 3. **Answer in plain words**, in the user's language and time zone: open or closed, until when or since when the next
    open is, and why when the tool gives a reason (holiday name, early close). Mention the venue's local time when it
    helps.
@@ -39,10 +43,12 @@ each session and each holiday with the URL of its official page, the date it was
    and errors about dates outside the calendar. Do not fill those gaps from memory.
 5. **Early closes:** when the note says "early close at ... ; next session opens ...", give both times as printed.
    Do not say the market does not reopen "today" unless the next session the tool gives is on a later date.
-6. **`UNKNOWN` means "I don't know".** When the status is `UNKNOWN` (JSON `"open": null`) or the next change says
-   `hours not published`, tell the user the official source has not published the hours for that day, say what the
-   tool's note says, and send them to the operator's page (`sources VENUE`). Never turn it into "open" or "closed", and do not lean either way ("probably open"): say what the regular hours
-   would be and that the day's hours are not confirmed, with the window the note gives.
+6. **`UNKNOWN` means "this dataset does not know".** When the status is `UNKNOWN` (JSON `"open": null`), a row is
+   marked `(UNKNOWN)`, or the next change says `hours not in dataset sources` / `hours not in sources`, tell the user
+   that the sources this dataset read do not give those hours, repeat the reason in the tool's note, and send them to
+   the operator's page (`sources VENUE`). Do not say the operator "has not published" them: the tool does not know
+   that. Never turn it into "open" or "closed", and do not lean either way ("probably open"): give the window the
+   note gives and say it is not confirmed.
 7. **Only what the tool says.** Do not add market colour the tool did not print (volumes, settlement prices, how
    likely a closure is, "as planned").
 8. `status`, `day`, `week`, `holidays` and `list` print the date the data was read. If the tool prints a WARNING that the data is old, say so.
@@ -68,7 +74,9 @@ each session and each holiday with the URL of its official page, the date it was
   same in 2026 by individual notices (27 Apr to 1 Nov); 2027 is not in the data. Santiago keeps 09:05-16:05 local
   time all year.
 - trade[XYZ] tokenized-stock perpetuals on Hyperliquid trade 24/7; what changes is whether the price follows the
-  US market (Sunday 20:05 to Friday 20:00 New York) or an internal price with movement limits.
+  US market (Sunday 20:05 to Friday 20:00 New York) or an internal price with movement limits. On US market
+  holidays, the evening before them and after 13:00 on US early-close days the tool answers UNKNOWN for the price
+  source; pass that on.
 - Crypto spot venues have no holidays; maintenance is announced case by case. Only trading-maintenance windows
   already announced when the data was read are in it (they show as UNKNOWN); every crypto answer carries a note to
   check the status page. Binance,

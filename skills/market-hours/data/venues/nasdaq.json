@@ -290,7 +290,8 @@
     "manual_check": "site does not answer a checker that identifies itself (timeout)",
     "check": "manual"
    },
-   "date": "2026-11-27"
+   "date": "2026-11-27",
+   "why": "source_silent_for_this_case"
   },
   {
    "date": "2026-12-24",
@@ -322,7 +323,8 @@
     "manual_check": "site does not answer a checker that identifies itself (timeout)",
     "check": "manual"
    },
-   "date": "2026-12-24"
+   "date": "2026-12-24",
+   "why": "source_silent_for_this_case"
   },
   {
    "date": "2026-12-25",
@@ -474,7 +476,8 @@
     "manual_check": "site does not answer a checker that identifies itself (timeout)",
     "check": "manual"
    },
-   "date": "2027-11-26"
+   "date": "2027-11-26",
+   "why": "source_silent_for_this_case"
   },
   {
    "date": "2027-12-24",

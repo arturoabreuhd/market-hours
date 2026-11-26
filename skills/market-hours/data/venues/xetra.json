@@ -216,7 +216,8 @@
     "retrieved": "2026-11-25",
     "note": "The circular for the final 2026 session lists Xetra phases up to post-trading and no retail late session; whether it runs is not stated.",
     "check": "script"
-   }
+   },
+   "why": "source_silent_for_this_case"
   },
   {
    "date": "2026-12-31",
@@ -283,42 +284,57 @@
    "kind": "unknown",
    "name": "Ascension Day (2027 calendar: trading hours may differ)",
    "sessions": [
+    "extended_retail_early",
+    "opening_auction",
+    "regular",
+    "closing_auction",
     "extended_retail_late"
    ],
    "source": {
     "url": "https://www.cashmarket.deutsche-boerse.com/resource/blob/5674438/fb6e22c77930acea97641cf7d65ef78a/data/deutsche-boerse-trading-calendar-2027.pdf",
     "retrieved": "2026-11-25",
-    "note": "The 2027 calendar marks this date with '*'; the hours are not published yet.",
+    "note": "The 2027 calendar marks this date with '*' (trading hours may differ from normal trading days), the same mark as 30 Dec 2027; no hours for it are in the sources read.",
     "check": "script"
-   }
+   },
+   "why": "source_flags_date"
   },
   {
    "date": "2027-05-17",
    "kind": "unknown",
    "name": "Whit Monday (2027 calendar: trading hours may differ)",
    "sessions": [
+    "extended_retail_early",
+    "opening_auction",
+    "regular",
+    "closing_auction",
     "extended_retail_late"
    ],
    "source": {
     "url": "https://www.cashmarket.deutsche-boerse.com/resource/blob/5674438/fb6e22c77930acea97641cf7d65ef78a/data/deutsche-boerse-trading-calendar-2027.pdf",
     "retrieved": "2026-11-25",
-    "note": "The 2027 calendar marks this date with '*'; the hours are not published yet.",
+    "note": "The 2027 calendar marks this date with '*' (trading hours may differ from normal trading days), the same mark as 30 Dec 2027; no hours for it are in the sources read.",
     "check": "script"
-   }
+   },
+   "why": "source_flags_date"
   },
   {
    "date": "2027-05-27",
    "kind": "unknown",
    "name": "Corpus Christi (2027 calendar: trading hours may differ)",
    "sessions": [
+    "extended_retail_early",
+    "opening_auction",
+    "regular",
+    "closing_auction",
     "extended_retail_late"
    ],
    "source": {
     "url": "https://www.cashmarket.deutsche-boerse.com/resource/blob/5674438/fb6e22c77930acea97641cf7d65ef78a/data/deutsche-boerse-trading-calendar-2027.pdf",
     "retrieved": "2026-11-25",
-    "note": "The 2027 calendar marks this date with '*'; the hours are not published yet.",
+    "note": "The 2027 calendar marks this date with '*' (trading hours may differ from normal trading days), the same mark as 30 Dec 2027; no hours for it are in the sources read.",
     "check": "script"
-   }
+   },
+   "why": "source_flags_date"
   },
   {
    "date": "2027-12-30",
@@ -336,7 +352,8 @@
     "retrieved": "2026-11-25",
     "note": "The 2027 calendar marks this date with '*'; the hours are not published yet.",
     "check": "script"
-   }
+   },
+   "why": "source_flags_date"
   },
   {
    "date": "2026-05-14",
@@ -384,7 +401,7 @@
  "unconfirmed": [
   "Opening (08:55-09:00) and closing (17:30-17:35) auction times appear only in the chart of the official Auction Schedule PDF; no quotable text.",
   "30 Dec 2027 (last trading day of 2027) is marked 'trading hours may differ' and its circular is not out yet; shown as hours not published.",
-  "On public holidays with trading the extended retail session ends at 20:00 (general rule on the trading-hours page, applied to 2026); the 2027 calendar marks 6, 17 and 27 May 'trading hours may differ', so the 2027 extended session on those days is shown as not published."
+  "On public holidays with trading the extended retail session ends at 20:00 (general rule on the trading-hours page, applied to 2026). The 2027 calendar marks 6, 17 and 27 May and 30 Dec 'trading hours may differ'; every session of those four days is UNKNOWN until the hours are published."
  ],
  "notes": "Continuous trading 09:00-17:30 Frankfurt time (the exchange writes 'CET' all year; it means local time, CEST in summer). Auctions differ by segment (DAX shares: opening 08:55-09:00, intraday 13:00-13:02, closing 17:30-17:35; other segments end a few minutes later); only the DAX timings are modelled and the intraday auction is not. Extended Xetra Retail Service 08:00-08:55 and 17:30-22:00 is a separate retail service, shown only with --extended. 24 and 31 December: no trading.",
  "data_as_of": "2026-11-25"

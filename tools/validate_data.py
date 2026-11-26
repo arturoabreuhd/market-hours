@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Offline checks on the venue files: every row sourced, dates inside coverage, no closed/other clash and no
-overlapping unknown/modified rows for the same date and session, times well formed, official/provisional by one rule.
+overlapping rows of the same kind (unknown or modified) for the same date and session, times well formed,
+official/provisional by one rule, and the UNKNOWN rule (each unknown row names its clause; no row that sets hours
+says they are inferred).
 Exit 0 = clean. Run by the test suite."""
 from __future__ import annotations
 
@@ -15,6 +17,10 @@ from markethours.engine import MarketHoursError, load_venue, parse_hhmm  # noqa:
 
 DATA = ROOT / "skills" / "market-hours" / "data" / "venues"
 KINDS = {"closed", "early_close", "late_open", "modified", "unknown", "special", "regular"}
+# The UNKNOWN rule (SCHEMA.md): every `unknown` row names the clause that makes it unknown.
+WHY = {"source_flags_date", "source_silent_for_this_case", "inferred", "separate_notice_pending",
+       "announced_interruption", "not_modelled"}
+GUESS_WORDS = ("inferred", "assumed", "estimated", "presumably", "probably")
 
 
 def check_source(where: str, src: dict, errs: list) -> None:
@@ -76,11 +82,18 @@ def validate(path: Path) -> list:
             for sp in e.get("special") or []:
                 if parse_hhmm(sp["close"]) <= parse_hhmm(sp["open"]):
                     errs.append(f"{where}: special session cannot cross midnight")
+        if e["kind"] == "unknown" and e.get("why") not in WHY:
+            errs.append(f"{where}: an unknown row needs why, one of {sorted(WHY)}")
+        if e["kind"] != "unknown" and e.get("why"):
+            errs.append(f"{where}: why is only for unknown rows")
+        text = (e.get("name", "") + " " + (e.get("source") or {}).get("note", "")).lower()
+        if e["kind"] not in ("unknown", "closed", "regular") and any(w in text for w in GUESS_WORDS):
+            errs.append(f"{where}: a row that sets hours says they are inferred; by the UNKNOWN rule it must be unknown")
         if e["kind"] in ("modified", "unknown") and not e.get("sessions"):
             errs.append(f"{where}: {e['kind']} needs a sessions list")
         for o in d.get("exceptions", []):
-            if o is e or o["date"] != e["date"] or o["kind"] not in ("unknown", "modified") or e["kind"] not in ("unknown", "modified"):
-                continue
+            if o is e or o["date"] != e["date"] or o["kind"] != e["kind"] or e["kind"] not in ("unknown", "modified"):
+                continue  # an unknown row may sit on top of a modified one (it is applied after it); two of a kind may not overlap
             shared = set(o.get("sessions") or names) & set(e.get("sessions") or names)
             if shared and id(o) < id(e):
                 a1, b1 = e.get("open") or "00:00", e.get("close") or "24:00"

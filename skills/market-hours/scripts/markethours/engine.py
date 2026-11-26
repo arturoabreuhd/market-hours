@@ -105,6 +105,7 @@ class Exception_:
     date: dt.date
     kind: str  # closed | early_close | late_open | modified | unknown | special
     name: str
+    why: Optional[str] = None  # for kind == unknown: which clause of the UNKNOWN rule (SCHEMA.md)
     close: Optional[str] = None
     open: Optional[str] = None
     sessions: Optional[List[str]] = None  # restrict to these session names (None = all)
@@ -119,7 +120,7 @@ class Interval:
     session: str
     trading_date: dt.date
     note: str = ""      # e.g. "early close: Day after Thanksgiving"
-    unknown: bool = False  # hours for this session on this date are not published by the official source
+    unknown: bool = False  # hours for this session on this date are not in the sources the dataset read
 
 
 @dataclass
@@ -238,7 +239,7 @@ class Venue:
         for a, b, name in merged_spans:
             if a > cursor and cursor < iv.end:
                 parts.append(Interval(cursor, min(a, iv.end), iv.session, iv.trading_date, iv.note))
-            parts.append(Interval(a, b, iv.session, iv.trading_date, f"hours not published: {name}", True))
+            parts.append(Interval(a, b, iv.session, iv.trading_date, f"hours not in dataset sources: {name}", True))
             cursor = max(cursor, b)
         if cursor < iv.end:
             parts.append(Interval(cursor, iv.end, iv.session, iv.trading_date, iv.note))
@@ -281,8 +282,9 @@ def load_venue(d: dict) -> Venue:
             sessions, v.get("source", {}), dz, ds))
     exceptions: Dict[dt.date, List[Exception_]] = {}
     for e in d.get("exceptions", []):
-        ex = Exception_(parse_date(e["date"]), e["kind"], e["name"], e.get("close"), e.get("open"),
-                        e.get("sessions"), e.get("special"), e.get("source", {}))
+        ex = Exception_(parse_date(e["date"]), e["kind"], e["name"], close=e.get("close"), open=e.get("open"),
+                        sessions=e.get("sessions"), special=e.get("special"), source=e.get("source", {}),
+                        why=e.get("why"))
         exceptions.setdefault(ex.date, []).append(ex)
     cov = d.get("calendar_coverage") or {}
     return Venue(

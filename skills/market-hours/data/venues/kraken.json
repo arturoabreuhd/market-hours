@@ -50,7 +50,8 @@
     "url": "https://status.kraken.com/",
     "retrieved": "2026-11-25",
     "check": "script"
-   }
+   },
+   "why": "announced_interruption"
   }
  ],
  "unconfirmed": [

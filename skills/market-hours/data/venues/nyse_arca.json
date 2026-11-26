@@ -269,10 +269,27 @@
    "source": {
     "url": "https://www.nyse.com/markets/hours-calendars",
     "retrieved": "2026-11-25",
-    "note": "Close 17:00 is quoted. Start 13:00 = when the core session ends that day (inferred, not stated verbatim).",
+    "note": "Close 17:00 is stated. The 13:00 start is not stated: see the unknown row for this date.",
     "check": "script"
    },
    "date": "2026-11-27"
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "unknown",
+   "name": "late session on early-close day: start not stated (ends 17:00)",
+   "sessions": [
+    "late"
+   ],
+   "open": "13:00",
+   "close": "17:00",
+   "why": "inferred",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "note": "The page gives the 17:00 end of the late session on early-close days; it does not state when the late session starts that day.",
+    "check": "manual"
+   }
   },
   {
    "date": "2026-12-24",
@@ -299,10 +316,27 @@
    "source": {
     "url": "https://www.nyse.com/markets/hours-calendars",
     "retrieved": "2026-11-25",
-    "note": "Close 17:00 is quoted. Start 13:00 = when the core session ends that day (inferred, not stated verbatim).",
+    "note": "Close 17:00 is stated. The 13:00 start is not stated: see the unknown row for this date.",
     "check": "script"
    },
    "date": "2026-12-24"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "unknown",
+   "name": "late session on early-close day: start not stated (ends 17:00)",
+   "sessions": [
+    "late"
+   ],
+   "open": "13:00",
+   "close": "17:00",
+   "why": "inferred",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "note": "The page gives the 17:00 end of the late session on early-close days; it does not state when the late session starts that day.",
+    "check": "manual"
+   }
   },
   {
    "date": "2026-12-25",
@@ -429,10 +463,27 @@
    "source": {
     "url": "https://www.nyse.com/markets/hours-calendars",
     "retrieved": "2026-11-25",
-    "note": "Close 17:00 is quoted. Start 13:00 = when the core session ends that day (inferred, not stated verbatim).",
+    "note": "Close 17:00 is stated. The 13:00 start is not stated: see the unknown row for this date.",
     "check": "script"
    },
    "date": "2027-11-26"
+  },
+  {
+   "date": "2027-11-26",
+   "kind": "unknown",
+   "name": "late session on early-close day: start not stated (ends 17:00)",
+   "sessions": [
+    "late"
+   ],
+   "open": "13:00",
+   "close": "17:00",
+   "why": "inferred",
+   "source": {
+    "url": "https://www.nyse.com/markets/hours-calendars",
+    "retrieved": "2026-11-25",
+    "note": "The page gives the 17:00 end of the late session on early-close days; it does not state when the late session starts that day.",
+    "check": "manual"
+   }
   },
   {
    "date": "2027-12-24",
@@ -448,7 +499,7 @@
  "unconfirmed": [
   "The NYSE page lists no early close on 2 Jul 2026, 2 Jul 2027 or 23 Dec 2027; none is modelled.",
   "The extended-hours web page still says 'targeted launch in 2026'; the 6 Dec 2026 date comes from regulatory memo RM-26-08 (10 Nov 2026).",
-  "Start of the late session on early-close days (13:00) is inferred from the core close; only the 17:00 end is quoted."
+  "Start of the late session on early-close days is not stated (only the 17:00 end): shown as UNKNOWN from 13:00 to 17:00."
  ],
  "notes": "Overnight session (Sunday-Thursday 21:00 to 04:00 ET next day) starts Sunday 2026-12-06 per NYSE regulatory memo RM-26-08 (10 Nov 2026). It trades all NMS stocks, limit orders only, no opening auction. On a weekday holiday there is no overnight session the night before; the next one starts 21:00 on the holiday itself (memo example). Holidays: the NYSE hours-calendars page says all NYSE markets observe them.",
  "data_as_of": "2026-11-25",

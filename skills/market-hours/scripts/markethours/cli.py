@@ -16,7 +16,7 @@ from typing import List, Optional
 from . import __version__
 from .data import load_all, resolve
 from .engine import DAY, UTC, MarketHoursError, ZoneInfo, ZoneInfoNotFoundError, merged
-from .query import CLOSED, OPEN, UNKNOWN, check_coverage, coverage_end, holidays, status
+from .query import CLOSED, DAY_SCOPE, OPEN, UNKNOWN, check_coverage, coverage_end, day_view, holidays, status
 
 STALE_DAYS = 120  # after this many days since the data was read, every answer carries a warning
 
@@ -97,6 +97,10 @@ def parse_at(text: Optional[str], tz: ZoneInfo, bare: str = "noon") -> dt.dateti
             f"cannot read time {text!r}. Use YYYY-MM-DD, 'YYYY-MM-DD HH:MM' or ISO 8601 with offset "
             "(e.g. 2026-12-24T12:00-05:00). Day-first formats like 24/12/2026 are not accepted on purpose.")
     if _BARE_DATE.match(s):
+        if len(s) > 10:
+            raise InputError(
+                f"{text!r} is a date with an offset but no time. Give a time with the offset "
+                f"(e.g. {s[:10]}T00:00{s[10:]}), or the date alone to start at 00:00 in --tz.")
         if bare == "refuse":
             raise InputError(
                 f"{text!r} is a date without a time. A date is a different moment in each venue's time zone, so "
@@ -233,17 +237,21 @@ def _status_json(s) -> dict:
         "next_open_utc": _iso(s.next_open.start if s.next_open else None),
         "next_open_local": _iso(s.next_open.start.astimezone(v.tz) if s.next_open else None),
         "next_open_session": s.next_open.session if s.next_open else None,
-        "next_session_hours_not_published": ({"session": s.next_unknown.session,
+        "next_session_hours_unknown": ({"session": s.next_unknown.session,
                                               "trading_date": str(s.next_unknown.trading_date)}
                                              if s.next_unknown else None),
         "reason_closed": s.reason or None, "notes": s.notes,
-        "beyond_published_calendar": s.beyond_coverage,
+        "beyond_calendar_in_dataset": s.beyond_coverage,
         "calendar_covers": [str(v.coverage_from) if v.coverage_from else None,
                             str(v.coverage_to) if v.coverage_to else None],
     }
 
 
 # ---------- week ----------
+WEEK_SCOPE = ("sessions only, from the same intervals `status` uses: a gap means closed, UNKNOWN or past the calendar "
+              "end, and `week` does not say which or why; ask `status --at` for a given moment")
+
+
 def cmd_week(args, venues) -> int:
     tz = display_tz(args)
     start = parse_at(args.at, tz, bare="midnight")
@@ -252,6 +260,7 @@ def cmd_week(args, venues) -> int:
     out_json, errors = [], []
     if not args.json:
         print(data_line(sel))
+        print(WEEK_SCOPE[0].upper() + WEEK_SCOPE[1:] + ".")
     for i, v in enumerate(sel):
         try:
             check_coverage(v, start)
@@ -268,7 +277,7 @@ def cmd_week(args, venues) -> int:
             out_json.append({
                 "venue": v.id, "data_status": v.status, "data_as_of": str(v.data_as_of) if v.data_as_of else None,
                 "calendar_ends": str(v.coverage_to) if v.coverage_to else None, "truncated_at_calendar_end": truncated,
-                "sessions": [{"session": iv.session, "hours_published": not iv.unknown,
+                "sessions": [{"session": iv.session, "hours_known": not iv.unknown,
                               "opened_before_window": iv.start < start, "continues_after_window": iv.end > end,
                               "start_utc": iv.start.isoformat(), "end_utc": iv.end.isoformat(),
                               "start_local": iv.start.astimezone(v.tz).isoformat(),
@@ -296,7 +305,7 @@ def cmd_week(args, venues) -> int:
             print(f"  note: {v.venue_note}")
     if args.json:
         print(json.dumps({"from_utc": start.isoformat(), "days": args.days, "display_tz": tz.key,
-                          "data": data_line(sel), "venues": out_json, "errors": errors}, indent=2))
+                          "scope": WEEK_SCOPE, "data": data_line(sel), "venues": out_json, "errors": errors}, indent=2))
     else:
         for e in errors:
             print(f"error: {e}", file=sys.stderr)
@@ -305,7 +314,7 @@ def cmd_week(args, venues) -> int:
 
 # ---------- day ----------
 def cmd_day(args, venues) -> int:
-    """One venue-local trading date: its sessions (as the venue counts its days), shown in the display zone."""
+    """One calendar date in each venue's own zone: every session open at any moment of it, in the display zone."""
     tz = display_tz(args)
     try:
         d = dt.date.fromisoformat(args.date)
@@ -314,53 +323,51 @@ def cmd_day(args, venues) -> int:
     sel = resolve(venues, args.venues)
     out_json, errors = [], []
     if not args.json:
-        print(f"Trading date {d} as each venue counts it (its own time zone). Times in {tz.key}; venue time in brackets.")
+        print(f"Date {d} in each venue's own time zone. Times in {tz.key}; venue time in brackets.")
+        print(f"Lists {DAY_SCOPE}. For one moment, the reason for a closure or the next open, ask `status --at`.")
         print(data_line(sel))
+
+    def jrow(v, r):
+        iv = r["iv"]
+        return {"session": iv.session, "hours_known": not iv.unknown,
+                "start_utc": iv.start.isoformat(), "end_utc": iv.end.isoformat(),
+                "start_local": iv.start.astimezone(v.tz).isoformat(), "end_local": iv.end.astimezone(v.tz).isoformat(),
+                "trading_date": str(iv.trading_date), "opened_before_this_date": r["opened_before"],
+                "continues_after_this_date": r["continues_after"], "note": iv.note, "flag": r["flag"]}
+
+    def trow(v, r, label):
+        iv = r["iv"]
+        marks = (" (open since before this date)" if r["opened_before"] else "") + \
+                (" (continues past this date)" if r["continues_after"] else "")
+        return (f"  {label.ljust(20)} {fmt(iv.start, tz)} -> {fmt(iv.end, tz)}   "
+                f"[{iv.start.astimezone(v.tz):%a %d %b %H:%M} -> {iv.end.astimezone(v.tz):%a %d %b %H:%M %Z}]{marks}"
+                f"{'   ' + iv.note if iv.note else ''}{'   ' + r['flag'] if r['flag'] else ''}")
+
     for v in sel:
-        if (v.coverage_from and d < v.coverage_from) or (v.coverage_to and d > v.coverage_to):
-            errors.append(f"{v.id}: {d} is outside the calendar in this dataset ({v.coverage_from} to {v.coverage_to})")
+        try:
+            dv = day_view(v, d, extended=args.extended)
+        except MarketHoursError as e:
+            errors.append(str(e))
             continue
-        a = dt.datetime.combine(d, dt.time(), v.tz).astimezone(UTC)
-        ivs = [iv for iv in v.intervals(a - 2 * DAY, a + 3 * DAY)
-               if iv.trading_date == d and iv.session not in v.info and (args.extended or iv.session in v.primary)]
-        ivs = sorted(ivs, key=lambda x: x.start)
-        exs = [ex for ex in v.exceptions.get(d, []) if ex.kind != "regular"]
-        known = [iv for iv in ivs if not iv.unknown]
-        if any(iv.unknown for iv in ivs):
-            summary = "hours not in this dataset's sources for part of the day (UNKNOWN, see below)"
-        elif known:
-            summary = "trading day"
-        elif any(ex.kind == "closed" for ex in exs):
-            summary = "closed: " + "; ".join(ex.name for ex in exs if ex.kind == "closed")
-        elif d.weekday() >= 5:
-            summary = "no session (weekend)"
-        else:
-            summary = "no session"
-        day_notes = [f"{ex.kind.replace('_', ' ')}{(' ' + ex.close) if ex.close else ''}: {ex.name}"
-                     for ex in exs if ex.kind != "closed"]
-        if v.status != "official":
-            day_notes.append("PROVISIONAL data")
-        if v.venue_note:
-            day_notes.append(v.venue_note)
         if args.json:
-            out_json.append({"venue": v.id, "trading_date": str(d), "summary": summary, "data_status": v.status,
-                             "data_as_of": str(v.data_as_of) if v.data_as_of else None, "notes": day_notes,
-                             "sessions": [{"session": iv.session, "hours_published": not iv.unknown,
-                                           "start_utc": iv.start.isoformat(), "end_utc": iv.end.isoformat(),
-                                           "start_local": iv.start.astimezone(v.tz).isoformat(),
-                                           "end_local": iv.end.astimezone(v.tz).isoformat()} for iv in ivs]})
+            out_json.append({"venue": v.id, "date": str(d), "state": dv.state, "summary": dv.summary,
+                             "data_status": v.status, "data_as_of": str(v.data_as_of) if v.data_as_of else None,
+                             "notes": dv.notes, "sessions": [jrow(v, r) for r in dv.rows],
+                             "info": [dict(jrow(v, r), label=v.info[r["iv"].session]) for r in dv.info_rows]})
             continue
         print()
-        print(f"{v.id} ({v.name}), {d}: {summary}")
-        for iv in ivs:
-            label = f"{iv.session} (UNKNOWN)" if iv.unknown else iv.session
-            print(f"  {label.ljust(20)} {fmt(iv.start, tz)} -> {fmt(iv.end, tz)}   "
-                  f"[{iv.start.astimezone(v.tz):%a %d %b %H:%M} -> {iv.end.astimezone(v.tz):%a %d %b %H:%M %Z}]")
-        for n in day_notes:
+        print(f"{v.id} ({v.name}), {d}: {dv.summary}")
+        for r in dv.rows:
+            print(trow(v, r, f"{r['iv'].session} (UNKNOWN)" if r["iv"].unknown else r["iv"].session))
+        for r in dv.info_rows:
+            print(f"  info, not a session: {v.info[r['iv'].session]}: "
+                  f"{'UNKNOWN' if r['iv'].unknown else 'yes'}")
+            print(trow(v, r, "    window"))
+        for n in dv.notes:
             print(f"  note: {n}")
     if args.json:
-        print(json.dumps({"date": str(d), "display_tz": tz.key, "extended": args.extended, "data": data_line(sel),
-                          "venues": out_json, "errors": errors}, indent=2))
+        print(json.dumps({"date": str(d), "display_tz": tz.key, "extended": args.extended, "scope": DAY_SCOPE,
+                          "data": data_line(sel), "venues": out_json, "errors": errors}, indent=2))
     else:
         for e in errors:
             print(f"error: {e}", file=sys.stderr)
@@ -397,10 +404,16 @@ def cmd_holidays(args, venues) -> int:
             print(f"  only part of {args.year} is covered (see the range above)")
         for h in hs:
             extra = "".join(f" {k} {h[k]}" for k in ("open", "close") if h[k])
+            if h["kind"] == "unknown":
+                extra = " (hours not in dataset sources)" + extra
             only = f" ({', '.join(h['sessions'])} only)" if h["sessions"] else ""
             print(f"  {h['date']}  {h['kind']}{extra}{only}  {h['name']}")
         if not hs:
             print("  (none in the covered dates)")
+        if v.status != "official":
+            print("  PROVISIONAL data: see `sources " + v.id + "`.")
+        if v.venue_note:
+            print(f"  note: {v.venue_note}")
     if args.json:
         print(json.dumps({"year": args.year, "data": data_line(sel), "venues": out_json}, indent=2))
     return code
@@ -409,7 +422,6 @@ def cmd_holidays(args, venues) -> int:
 def cmd_sources(args, venues) -> int:
     for v in resolve(venues, args.venues):
         print(f"{v.name} ({v.id}) — data status: {v.status}; read on {v.data_as_of}")
-        seen = []
         for ver, rawver in zip(v.versions, v.raw["schedule"]):
             rng = f"{ver.effective_from or '...'} to {ver.effective_to or '...'}"
             print(f"  schedule valid {rng}:")
@@ -422,13 +434,19 @@ def cmd_sources(args, venues) -> int:
                 print(f"      read {src.get('retrieved')}, {how}"
                       f"{'; page states these hours' if src.get('states_hours') else ''}"
                       f"{'; ' + src['note'] if src.get('note') else ''}")
+        per_url = {}
         for d in sorted(v.exceptions):
             for ex in v.exceptions[d]:
                 u = ex.source.get("url")
-                if u and u not in seen:
-                    seen.append(u)
-        for u in seen:
-            print(f"  holidays: {u}")
+                if u:
+                    x = per_url.setdefault(u, {"n": 0, "read": set(), "how": set()})
+                    x["n"] += 1
+                    x["read"].add(str(ex.source.get("retrieved")))
+                    x["how"].add({"script": "text found by script in the saved page",
+                                  "manual": "read by a person"}.get(ex.source.get("check"), "?"))
+        for u, x in per_url.items():
+            print(f"  dated rows (holidays, early closes, changed or unknown hours), {x['n']}: {u}")
+            print(f"      read {', '.join(sorted(x['read']))}; {'; '.join(sorted(x['how']))}")
         for n in v.raw.get("unconfirmed", []):
             print(f"  unconfirmed: {n}")
     return 0
@@ -472,9 +490,9 @@ def build_parser() -> argparse.ArgumentParser:
     w.add_argument("--extended", action="store_true")
     common(w)
 
-    dy = sub.add_parser("day", help="one trading date per venue, in each venue's own time zone")
+    dy = sub.add_parser("day", help="every session open at any moment of one calendar date, per venue, in the venue's own time zone")
     dy.add_argument("venues", nargs="+")
-    dy.add_argument("--date", required=True, help="YYYY-MM-DD, the venue's local trading date")
+    dy.add_argument("--date", required=True, help="YYYY-MM-DD, a calendar date in each venue's own time zone")
     dy.add_argument("--extended", action="store_true")
     common(dy)
 

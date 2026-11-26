@@ -25,7 +25,7 @@ class Status:
     closes_at: Optional[dt.datetime]
     reason: str                         # why not open now, when known
     notes: List[str] = field(default_factory=list)
-    next_unknown: Optional[Interval] = None   # a session whose hours are not published comes before next_open
+    next_unknown: Optional[Interval] = None   # a session whose hours are not in the sources comes before next_open
     next_pause: Optional[tuple] = None        # (start, end) of a pause under 5 minutes before closes_at
     beyond_coverage: bool = False       # the answer would need dates after the calendar in this dataset ends
 
@@ -109,7 +109,7 @@ def status(v: Venue, t: dt.datetime, extended: bool = False) -> Status:
     else:
         state = CLOSED
     if state == UNKNOWN:
-        nxt = None  # never jump over a day whose hours are not published
+        nxt = None  # never jump over a day whose hours are not in the sources
     if state == CLOSED:
         if nxt_unknown and (nxt is None or nxt_unknown.start < nxt.start) and state == CLOSED:
             next_unknown = nxt_unknown
@@ -122,10 +122,18 @@ def status(v: Venue, t: dt.datetime, extended: bool = False) -> Status:
         m = merged([iv for iv in info_ivs if iv.session == name])
         inside = next((iv for iv in m if iv.start <= t < iv.end), None)
         after = next((iv for iv in m if iv.start > t), None)
-        if inside:
-            notes.append(f"{label}: yes, until {inside.end.astimezone(v.tz):%a %d %b %H:%M %Z}")
+        then = ", then not in this dataset's sources"
+        if inside and inside.unknown:
+            raw = next((iv for iv in info_ivs if iv.session == name and iv.unknown and iv.start <= t < iv.end), inside)
+            inside = Interval(inside.start, inside.end, inside.session, inside.trading_date, raw.note, True)
+            notes.append(f"{label}: UNKNOWN until {inside.end.astimezone(v.tz):%a %d %b %H:%M %Z}, not in this dataset's "
+                         f"sources ({inside.note.split(': ', 1)[-1]})")
+        elif inside:
+            notes.append(f"{label}: yes, until {inside.end.astimezone(v.tz):%a %d %b %H:%M %Z}"
+                         f"{then if after and after.unknown and after.start == inside.end else ''}")
         elif after:
-            notes.append(f"{label}: no, until {after.start.astimezone(v.tz):%a %d %b %H:%M %Z}")
+            notes.append(f"{label}: no, until {after.start.astimezone(v.tz):%a %d %b %H:%M %Z}"
+                         f"{then if after.unknown else ''}")
     for name in sessions_open:
         flag = v.session_flags.get(name)
         if flag and flag not in notes and state != OPEN:
@@ -234,5 +242,83 @@ def holidays(v: Venue, year: int) -> List[dict]:
             continue
         for ex in v.exceptions[d]:
             out.append({"date": d.isoformat(), "kind": ex.kind, "name": ex.name, "close": ex.close,
-                        "open": ex.open, "sessions": ex.sessions, "source": ex.source.get("url")})
+                        "open": ex.open, "sessions": ex.sessions, "why": ex.why,
+                        "source": ex.source.get("url")})
     return out
+
+
+DAY_SCOPE = ("every session open at any moment of that date, also one that started the day before or ends the day "
+             "after, from the same intervals `status` uses")
+
+
+@dataclass
+class DayView:
+    venue: Venue
+    date: dt.date
+    state: str                 # sessions | unknown | closed | no_session
+    summary: str
+    rows: List[dict]           # {"iv": Interval, "opened_before": bool, "continues_after": bool, "flag": str|None}
+    info_rows: List[dict]      # same shape, for info sessions (never counted as open)
+    notes: List[str]
+
+
+def day_view(v: Venue, d: dt.date, extended: bool = False) -> DayView:
+    """Everything open at any moment of local calendar date `d`, from the same intervals `status` uses.
+
+    A session is listed when it overlaps [d 00:00, d+1 00:00) in the venue's zone, whatever its trading date:
+    CME's Sunday 17:00 open is on Sunday's list, and so is the evening reopening on a holiday."""
+    if (v.coverage_from and d < v.coverage_from) or (v.coverage_to and d > v.coverage_to):
+        raise MarketHoursError(f"{v.id}: {d} is outside the calendar in this dataset ({v.coverage_from} to {v.coverage_to})")
+    a = local_dt(v.tz, d, "00:00").astimezone(UTC)
+    b = local_dt(v.tz, d, "24:00").astimezone(UTC)
+    ivs = v.intervals(a - 3 * DAY, b + 3 * DAY)
+
+    def rows_for(pick):
+        sel = sorted([iv for iv in ivs if pick(iv)], key=lambda x: (x.start, x.session))
+        joined = merged(sel)
+        out = []
+        for iv in sel:
+            if not (iv.end > a and iv.start < b):
+                continue
+            m = next(j for j in joined if j.session == iv.session and j.unknown == iv.unknown
+                     and j.start <= iv.start and j.end >= iv.end)
+            out.append({"iv": iv, "opened_before": m.start < a, "continues_after": m.end > b,
+                        "flag": v.session_flags.get(iv.session)})
+        return out
+
+    rows = rows_for(lambda iv: iv.session not in v.info and (extended or iv.session in v.primary))
+    info_rows = rows_for(lambda iv: iv.session in v.info)
+    closed = [ex for ex in v.exceptions.get(d, []) if ex.kind == "closed"
+              and (extended or ex.sessions is None or set(ex.sessions) & set(v.primary))]
+    notes: List[str] = []
+    if any(r["iv"].unknown for r in rows):
+        state, summary = "unknown", ("hours not in this dataset's sources for part or all of this date "
+                                     "(rows marked UNKNOWN); do not read it as open or closed")
+    elif rows:
+        state, summary = "sessions", "at least one session is open on this date (listed below)"
+    elif closed:
+        state, summary = "closed", "closed: " + "; ".join(ex.name for ex in closed)
+    elif d.weekday() >= 5:
+        state, summary = "no_session", "no session on this date (weekend)"
+    else:
+        state, summary = "no_session", "no session on this date"
+    if rows and closed:
+        notes.append("holiday: " + "; ".join(ex.name for ex in closed) + f" (sessions that would close on {d} do not run)")
+    # an evening session that normally opens on this date and is cancelled because the next date is a holiday
+    opens_tonight = [s for s in v.sessions_on(d) if s.overnight and (extended or s.name in v.primary)]
+    if opens_tonight:
+        for ex in v.exceptions.get(d + DAY, []):
+            if ex.kind == "closed" and (ex.sessions is None or {s.name for s in opens_tonight} & set(ex.sessions)):
+                notes.append(f"no evening session on this date: {d + DAY} is a holiday ({ex.name})")
+                break
+    if not extended:
+        more = sorted({iv.session for iv in ivs if iv.session not in v.info and iv.session not in v.primary
+                       and iv.end > a and iv.start < b})
+        if more:
+            notes.append("not counted without --extended, but open or listed on this date: " + ", ".join(more)
+                         + " (run again with --extended)")
+    if v.status != "official":
+        notes.append("PROVISIONAL data")
+    if v.venue_note:
+        notes.append(v.venue_note)
+    return DayView(v, d, state, summary, rows, info_rows, notes)
