@@ -143,7 +143,7 @@ def status(v: Venue, t: dt.datetime, extended: bool = False) -> Status:
         flag = v.session_flags.get(name)
         if flag and flag not in notes and state != OPEN:
             notes.append(flag)
-    for iv in filter(None, [cur, cur_unknown] if (cur or cur_unknown) else [nxt, next_unknown]):
+    for iv in filter(None, [cur, cur_unknown, nxt, next_unknown]):  # what is open now and what the answer says comes next
         for part in iv.session.split("+"):
             flag = v.session_flags.get(part)
             if flag and flag not in notes:

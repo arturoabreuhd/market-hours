@@ -465,6 +465,8 @@ def cmd_sources(args, venues) -> int:
         for u, x in per_url.items():
             print(f"  dated rows (holidays, early closes, changed or unknown hours), {x['n']}: {u}")
             print(f"      read {', '.join(sorted(x['read']))}; {'; '.join(sorted(x['how']))}")
+        for n in _venue_notes(v):
+            print(f"  note: {n}")
         if v.raw.get("calendar_url"):
             print(f"  calendar_url (where to look outside the calendar in this dataset): {v.raw['calendar_url']}")
         for n in v.raw.get("unconfirmed", []):

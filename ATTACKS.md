@@ -1,6 +1,7 @@
 # ATTACKS.md
 
-Every attack found by the blind review rounds, what the tool does about it today, and the test that covers it.
+The BLOCKING and IMPORTANT findings of the blind review rounds (and the smaller ones that led to a change or a
+declared limit), what the tool does about each today, and the test that covers it.
 The reviewers were AI models (Claude) with no knowledge of the author, told to obtain a false answer or to find a
 statement in the repo that the code or data does not honour. No human expert has audited the project.
 
@@ -113,3 +114,16 @@ re-check that with a program (README, "Who can check the data").
 | R5-3 | Tokyo's closing auction counts as OPEN without `--extended`; the random close planned from Oct 2027 is not modelled. Size: five minutes a day; up to 30 s | Declared in README "Auctions are simplified" | not fixed; declared, no test |
 | R5-4 | `week --json` gave start and end times for 24/7 venues that were artefacts of the look-back window | Fixed: JSON times are cut to the window, as in the text form | `test_week_json_times_are_cut_to_the_window` |
 | R5-5 | `--tz` also accepts older IANA links with a slash (`US/Eastern`); `TZ=/etc/localtime` is refused; hour-only offsets (`+05`) are refused; at the very end of its calendar trade[XYZ] prints no price-source line | Declared: README "Commands" for the zone names; the rest here. All refusals exit 2 | not fixed; declared, no test |
+
+## Own pass on universal sentences (before round 6)
+
+Rounds 3, 4 and 5 each found a sentence with "every" or "never" that held in some commands, states or output forms and
+not in others. `tests/test_claims.py` now walks each such sentence of README.md, SCHEMA.md and SKILL.md across every
+venue, the states open / closed / unknown, the commands and the text and JSON forms. Sentences that could not be walked
+were reduced to what is tested.
+
+| # | Found by the walk | Today | Test |
+|---|---|---|---|
+| P-1 | When a venue was open and the next session to open was the planned overnight one, `status` named it without the "planned" flag | Fixed | `test_session_flag_is_printed_whenever_its_session_is_involved` |
+| P-2 | `sources` did not print the venue caveat or PROVISIONAL as a note, although SCHEMA said "every answer" | Fixed | `test_every_answer_carries_date_zone_flags_and_caveats` |
+| P-3 | "In every other case the row is unknown", "every attack", "every count ... is generated" could not be tested | Reduced in the README to what is tested: the tool's behaviour inside a typed `unknown` span; BLOCKING and IMPORTANT findings; the parts marked as generated | `test_unknown_rule_holds_in_status_day_week_and_json`, `test_generated_parts_of_the_docs_are_up_to_date` |

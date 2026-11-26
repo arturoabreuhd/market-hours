@@ -4,16 +4,16 @@
 
 `market-hours` answers that for major stock exchanges (with their 2026-2027 holidays and early closes), CME
 futures, the planned US overnight session, crypto venues and tokenized US-stock perpetuals on Hyperliquid. Every
-session and holiday row carries the URL of the operator's own page (exchange, platform or regulator), the date it was
-read and how it was checked. When the sources this dataset read do not give the hours for a case, the tool answers
+session and every dated row (holiday, early close, changed or unknown hours) carries the URL of a page on the
+operator's own site (exchange, platform or its documentation), the date it was read and how it was checked. When the sources this dataset read do not give the hours for a case, the tool answers
 **UNKNOWN** instead of open or closed.
 
 It ships as a **Claude Code skill** (your own Claude runs it when you ask "is the LSE open on Christmas Eve?")
 and as a small Python tool with **no dependencies**. Code: MIT. Data: CC BY 4.0 (see [License](#license)).
 
 It was reviewed blind, in several rounds, by AI models (Claude) acting as outside reviewers. **No human expert has
-audited it.** Every attack those reviews found, what the tool does about it today and the test that covers it (or that it is only
-declared) are in
+audited it.** Their BLOCKING and IMPORTANT findings, what the tool does about each today and the test that covers it
+(or that it is only declared) are in
 [`ATTACKS.md`](ATTACKS.md).
 
 ## What it is
@@ -73,9 +73,10 @@ each URL). The tests show that the engine reads the data as written; they do not
 ### 2. UNKNOWN, one rule
 
 A session on a date is answered OPEN or CLOSED only when a source the dataset read states its hours for that date:
-the operator's regular schedule, or a dated row (holiday, early close, changed hours). In every other case the row is
-`unknown` and the tool answers `UNKNOWN` (`"open": null` in JSON), never a guess, and never a next open that jumps
-over the doubt. The cases, each with its clause:
+the operator's regular schedule, or a dated row (holiday, early close, changed hours). In the other cases the maintainers type the
+row as `unknown`, and inside an `unknown` span the tool answers `UNKNOWN` (`"open": null` in JSON) and, in any state,
+gives no next open that jumps over it (tested on every venue). Whether every doubtful case was typed as `unknown` is
+a judgement made row by row; no test can show it. The cases, each with its clause:
 
 - a source read marks the date as different without giving the hours;
 - the source gives the day's change but not that session's hours;
@@ -108,7 +109,8 @@ Every `unknown` row in the data (the validator requires each to name its clause,
 <!-- /gen:unknown_table -->
 
 One level up, the same idea for a whole venue: when the operator's page does not state the regular hours outright, the
-venue is `provisional` and every `status`, `day`, `week`, `holidays` and `list` answer says so, in text and in JSON
+venue is `provisional` and every `status`, `day`, `week`, `holidays`, `sources` and `list` answer for it says so, in
+text and, where the command has `--json`, in JSON
 (<!-- gen:provisional -->`binance`, `coinbase_exchange`, `hyperliquid` and `kraken`<!-- /gen:provisional -->: their pages describe crypto as 24/7 in general, or say nothing
 about hours). Otherwise it is `official`. The validator checks that the label agrees with the `states_hours` field
 typed next to each primary session; it cannot check the page.
@@ -117,6 +119,9 @@ What UNKNOWN does not cover: a change the sources read did not announce. A venue
 shows as normal.
 
 ### 3. The rest
+
+"Answer" below means a row or block that gives a state or a list of sessions for a venue. An error, or a line that
+only says a venue is outside its calendar, carries the data date and nothing else.
 
 - **Calendars end where the official lists end**
   (<!-- gen:calendar_ends -->`bmv`, `bvl` and `santiago` end 2026-12-31; `binance`, `cme_crypto`, `cme_equity_index`, `coinbase_exchange`, `hkex`, `hyperliquid`, `kraken`, `lse`, `nasdaq`, `nyse`, `nyse_arca`, `tradexyz`, `tse` and `xetra` end 2027-12-31<!-- /gen:calendar_ends -->). BMV, Lima and Santiago stop in 2026 because their 2027
@@ -134,10 +139,10 @@ shows as normal.
   consolidated data feeds and SEC rule changes. `status`, `day` and `week` print "planned" next to the session.
 - **Known conflicts are printed.** The BMV's web hours tab shows 07:30-14:00 without a season while its rulebook
   says 08:30-15:00 when the US is on standard time; the tool follows the rulebook and prints the conflict with every
-  BMV `status`, `day`, `week` and `holidays` answer, in text and in JSON (`notes`). (A market-data vendor's 5-minute bars for 24-25 Nov 2026 start
+  BMV `status`, `day`, `week`, `holidays` and `sources` answer, in text and in JSON (`notes`). (A market-data vendor's 5-minute bars for 24-25 Nov 2026 start
   at 08:30; that is not an official source.)
 - **CME.** CME finalises holiday hours about two weeks before each holiday, so 2027 rows may change (a note on
-  every equity-futures `status`, `day`, `week` and `holidays` answer). Crypto futures: the regular Saturday 02:00-04:00 CT maintenance is in the data; CME
+  every equity-futures `status`, `day`, `week`, `holidays` and `sources` answer). Crypto futures: the regular Saturday 02:00-04:00 CT maintenance is in the data; CME
   extends it on some Saturdays and those dates are not (same note on every crypto-futures answer). The daily
   16:00-16:02 CT pause is a note on the next close, not the next close itself (during those two minutes the answer is
   CLOSED, opening at 16:02).
@@ -153,15 +158,15 @@ shows as normal.
   trading on the modelled market when the data was read are in it
   (<!-- gen:maintenance -->announced trading-maintenance windows in the data: coinbase_exchange 2026-12-05 15:00-19:00 UTC; kraken 2026-11-26 08:01-08:16 UTC<!-- /gen:maintenance -->); wallet-only maintenance and other platforms' maintenance are
   left out. The Kraken window is kept as announced; the operator's status page later showed a shorter interruption.
-  Every crypto `status`, `day`, `week` and `holidays` answer carries a note saying so, in text and in JSON (for
-  Kraken, Coinbase and Binance with the page to check).
+  Every crypto `status`, `day`, `week`, `holidays` and `sources` answer carries a note saying so, in text and in JSON
+  (for Kraken, Coinbase and Binance with the page to check).
 - **trade[XYZ]: trading is 24/7; only the price source has hours.** `status`, `day` and `week` say whether the US-market reference
   price applies by the weekly window. On US market holidays, from 20:00 the evening before, and after 13:00 on US
   early-close days, and until 04:00 the morning after a holiday, it answers UNKNOWN for the price source (the platform's holiday page lists closures of the external
   market, for 2026 only; the dataset does not model the exact switch times).
 - **Hong Kong's "Extended Morning Session".** HKEX's hours page lists a 12:00-13:00 row; under HKEX Rule 501A it
   applies only to designated Extended Trading Securities. The data models the lunch break that applies to ordinary
-  shares. On half days the answer says the session ends early and when the next one opens.
+  shares. On half days `status` says the session ends early and when the next one opens; `day` names the early close.
 - **Tested on macOS only.** The tool needs to know your time zone: it reads `TZ` or `/etc/localtime`, and if it
   cannot (as on Windows), it refuses and asks for `--tz` rather than falling back to UTC. Windows is not tested.
 - **The data has a date.** `status`, `day`, `week`, `holidays` and `list` print the oldest date on which a venue's
@@ -336,7 +341,7 @@ sessions (start dates conditional).
 (`equities`, `futures`, `crypto`, `tokenized`). `--at` takes `YYYY-MM-DD HH:MM` (read in `--tz`) or ISO 8601 with an
 offset. `status` refuses a date without a time, because "30 Dec" is a different moment in Tokyo and in New York; use
 `day VENUE --date 2026-12-30` to ask about that date in the venue's own zone. `--tz` takes IANA names that contain a slash (`America/New_York`,
-case-insensitive; older links such as `US/Eastern` work too) or `UTC`; `GMT` and single-word names such as `Japan` or `CET` are refused too; abbreviations like `EST`, fixed offsets like `Etc/GMT+5` and POSIX rules like `EST5EDT` are refused
+case-insensitive; older links such as `US/Eastern` work too) or `UTC`; `GMT`, every other name without a slash (`Japan`, `CET`) and every name under `Etc/` except `Etc/UTC` are refused; abbreviations like `EST`, fixed offsets like `Etc/GMT+5` and POSIX rules like `EST5EDT` are refused
 because they ignore or misstate summer time. The default is this machine's zone (`TZ` or `/etc/localtime`); if it
 cannot be determined the tool refuses and asks for `--tz`. The output says which zone it used. Day-first dates like `24/12/2026` are refused, and so is a local time that happens twice or never on a
 daylight-saving change: the tool asks for an offset instead of shifting the answer by an hour.
@@ -381,8 +386,8 @@ python3 tools/check_sources.py     # re-read the cited pages whose sites allow i
 python3 tools/source_stats.py      # count source rows and how they were checked
 ```
 
-`check.sh` runs the data validation, the documentation check (`tools/docs.py --check`: every count, list and
-console example in this file is generated and compared) and the tests, on Python 3.9 when `uv` is installed. The tests
+`check.sh` runs the data validation, the documentation check (`tools/docs.py --check`: the counts, tables and
+console examples of this file that are marked as generated are rebuilt and compared) and the tests, on Python 3.9 when `uv` is installed. The tests
 include: the March and October 2026 and 2027 daylight-saving switches in London and Frankfurt and the 2026-2027
 switches in New York; <!-- gen:us_days -->the 20 US full-day holidays and the 3 early closes of 2026-2027 in the NYSE rows<!-- /gen:us_days -->, on NYSE, Nasdaq and NYSE Arca; the start of the
 overnight session and its holiday rule; CME holiday halts and the halt-and-reopen on each Monday holiday; Sundays and
@@ -399,7 +404,8 @@ audited it.
 - **Maintainer:** Emergence (https://emergence.augmentedjudgment.com).
 - **Report a wrong row:** open a GitHub issue with the official page that shows the right hours.
 - **Refresh:** the source check is meant to run weekly once the CI job is enabled; holiday calendars are added when
-  exchanges publish the next year (usually in December). Every answer shows the date the data was read.
+  exchanges publish the next year (usually in December). Answers show the date the data was read (see below what
+  counts as an answer).
 
 ## License
 

@@ -87,9 +87,11 @@ announced. When it is the regular hours themselves that the operator's page does
 - Open is inclusive, close is exclusive: at 16:00:00 a 09:30–16:00 session is closed.
 - Outside `calendar_coverage` the tool refuses to answer for that date and generates no session after its end (it
   does not guess holidays). 24/7 venues also have a range: the period the data was checked for.
-- `data_as_of` (required): the date the sources were read; printed with every answer.
-- `session_flags` (optional): `{session name: caveat}` printed whenever that session is involved (e.g. a planned start).
-- `venue_note` (optional): a caveat printed with every answer for the venue (e.g. a conflict between official pages).
+- `data_as_of` (required): the date the sources were read; printed by every command, in text and JSON.
+- `session_flags` (optional): `{session name: caveat}` printed by `status` when that session is open, part of the open block,
+  or the next session the answer names, and by `day` and `week` next to each row of that session (e.g. a planned start).
+- `venue_note` (optional): a caveat printed with every `status`, `day`, `week`, `holidays` and `sources` answer for
+  the venue, in text and JSON, and in `list --json` (e.g. a conflict between official pages).
 - `extra_sources` (optional): sources for facts in `notes` that are not a session or a dated row; counted by
   `tools/source_stats.py`.
 - `manual_check` / `fetch_url` in a source: the site refuses automated readers / where the checker reads the text.

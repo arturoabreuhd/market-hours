@@ -1,6 +1,6 @@
 ---
 name: market-hours
-description: Answers whether a stock exchange, futures market, crypto venue or tokenized-stock market is open now or at a given date and time, and when it next opens or closes, from a dataset where every session and holiday cites the exchange's own page. Use when the user asks "is the market open", "when does NYSE/Nasdaq/LSE/Xetra/Tokyo/Hong Kong/BMV/Lima/Santiago open or close", about holidays or early closes in 2026-2027, about the US overnight (23/5) session from 6 Dec 2026, about CME futures hours, or whether crypto or Hyperliquid stock perps trade on a weekend; also for converting a market's hours into the user's time zone.
+description: Answers whether a stock exchange, futures market, crypto venue or tokenized-stock market is open now or at a given date and time, and when it next opens or closes, from a dataset where every session and dated row cites a page on the operator's own site. Use when the user asks "is the market open", "when does NYSE/Nasdaq/LSE/Xetra/Tokyo/Hong Kong/BMV/Lima/Santiago open or close", about holidays or early closes in 2026-2027, about the US overnight (23/5) session from 6 Dec 2026, about CME futures hours, or whether crypto or Hyperliquid stock perps trade on a weekend; also for converting a market's hours into the user's time zone.
 ---
 
 # market-hours
