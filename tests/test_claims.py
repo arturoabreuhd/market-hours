@@ -330,3 +330,70 @@ def test_exit_codes_0_1_2():
     for bad in (["status", "nowhere"], ["status", "nyse", "--at", "nonsense"], ["status", "nyse", "--tz", "EST"],
                 ["day", "nyse", "--date", "30/12/2026"], ["week", "nyse", "--days", "0"], ["week", "nyse", "--days", "61"]):
         assert call(*bad)[0] == 2, bad
+
+
+# ---------------- round 6 ----------------
+@pytest.mark.parametrize("vid", sorted(V))
+def test_sources_prints_notes_extra_pages_and_a_calendar_line_for_every_venue(vid):
+    v = V[vid]
+    out = call("sources", vid)[1]
+    assert "calendar_url (where to look outside the calendar in this dataset): " in out
+    if v.raw.get("calendar_url"):
+        assert v.raw["calendar_url"] in out
+    else:
+        assert "none in the data" in out
+    if v.raw.get("notes"):
+        assert v.raw["notes"] in out
+    counted = []
+    source_stats.walk(v.raw, counted)
+    for src in counted:                       # every page counted in the README is printed by `sources`
+        assert src["url"] in out, src["url"]
+    if vid == "hkex":
+        assert "Rule 501A" in out
+
+
+@pytest.mark.parametrize("vid", sorted(V))
+@pytest.mark.parametrize("ext", [False, True])
+def test_next_open_is_never_before_the_close_given(vid, ext):
+    v = V[vid]
+    rng = random.Random(f"order-{vid}-{ext}")
+    lo = dt.datetime.combine(v.coverage_from, dt.time(12), v.tz).astimezone(UTC) + DAY
+    hi = dt.datetime.combine(v.coverage_to, dt.time(12), v.tz).astimezone(UTC) - 3 * DAY
+    for _ in range(150):
+        t = (lo + (hi - lo) * rng.random()).replace(second=0, microsecond=0)
+        s = status(v, t, extended=ext)
+        if s.next_open is not None:
+            assert s.next_open.start > t
+            if s.state == "open":
+                assert s.closes_at is not None and s.next_open.start >= s.closes_at, (vid, t, ext)
+                # and nothing known opens between that close and the next open given
+                between = [iv for iv in v.intervals(t, s.next_open.start + DAY) if not iv.unknown and iv.session not in v.info
+                           and (ext or iv.session in v.primary) and s.closes_at <= iv.start < s.next_open.start]
+                assert not between, (vid, t, ext)
+    j = json.loads(call("status", "cme_crypto", "--at", "2026-12-02T15:00-06:00", "--tz", "UTC", "--json")[1])["venues"][0]
+    assert j["closes_at_local"].startswith("2026-12-05T02:00") and j["next_open_local"].startswith("2026-12-05T04:00")
+
+
+def test_venue_time_bracket_names_the_zone_at_each_end():
+    out = call("week", "cme_crypto", "--at", "2027-03-13T12:00Z", "--days", "2", "--tz", "UTC")[1]
+    assert "[Sat 06:00 CST -> Mon 07:00 CDT]" in out
+    out = call("day", "tradexyz", "--date", "2027-03-14", "--tz", "UTC")[1]
+    assert "[Sun 14 Mar 00:00 EST -> Mon 15 Mar 00:00 EDT]" in out
+
+
+def test_stale_data_warning_appears_after_the_limit_in_every_command(monkeypatch):
+    oldest = min(v.data_as_of for v in V.values())
+    cmds = (["status", "nyse", "--at", "2026-12-01T12:00Z", "--tz", "UTC"], ["day", "nyse", "--date", "2026-12-01", "--tz", "UTC"],
+            ["week", "nyse", "--at", "2026-12-01T12:00Z", "--tz", "UTC"], ["holidays", "nyse", "--year", "2026"], ["list"])
+    for days, expected in ((cli.STALE_DAYS, False), (cli.STALE_DAYS + 1, True)):
+        monkeypatch.setattr(cli, "_today", lambda d=days: oldest + dt.timedelta(days=d))
+        for argv in cmds:
+            assert ("WARNING" in call(*argv)[1]) == expected, (days, argv)
+            assert ("WARNING" in json.loads(call(*argv, "--json")[1])["data"]) == expected, (days, argv)
+        code, out, err = call("status", "bmv", "--at", "2027-03-01T12:00Z", "--tz", "UTC")
+        assert code == 1 and ("WARNING" in err) == expected
+
+
+def test_open_on_the_last_covered_day_says_the_calendar_ends():
+    j = json.loads(call("status", "hkex", "--at", "2027-12-31T11:00+08:00", "--tz", "UTC", "--json")[1])["venues"][0]
+    assert j["state"] == "open" and j["next_open_utc"] is None and j["beyond_calendar_in_dataset"] is True

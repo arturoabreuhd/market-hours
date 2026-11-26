@@ -20,6 +20,7 @@ re-check that with a program (README, "Who can check the data").
 - Halts, outages, weather closures, a broker's own hours.
 - Windows and Linux (tested on macOS only), and Santiago across a Chilean clock change.
 - Whether the US overnight session starts on the planned date.
+- The network path of the source checker, and the wheel build.
 - How an agent words the answer. The skill tells it to pass on flags and not to lean; reviewers saw agents add
   unsourced colour anyway.
 
@@ -41,7 +42,7 @@ re-check that with a program (README, "Who can check the data").
 | R1-12 | Kraken "official" on the same evidence that made Binance "provisional" | Fixed: one rule, checked by the validator | `test_status_rule_is_one_and_enforced`, `test_provisional_flag` |
 | R1-13 | CME crypto: a holiday calendar with no holidays and no source for that | Fixed: each US holiday is a sourced row | `test_cme_crypto_us_holidays_are_sourced_rows` |
 | R1-14 | On Windows the default zone was silently UTC | Fixed: the tool refuses and asks for `--tz`. Declared: Windows itself is untested | `test_machine_zone_undetermined_is_an_error` |
-| R1-15 | HKEX page shows a 12:00-13:00 session the data omits | Declared: applies to designated securities only (Rule 501A) | `test_hkex_extended_morning_session_is_explained` |
+| R1-15 | HKEX page shows a 12:00-13:00 session the data omits | Declared: applies to designated securities only (Rule 501A); `sources hkex` prints the note and the rule's page | `test_sources_prints_notes_extra_pages_and_a_calendar_line_for_every_venue` |
 | R1-16 | Xetra late retail shown until 22:00 on public holidays with trading | Fixed: 20:00 | `test_xetra_extended_retail_ends_20_on_public_holidays_with_trading` |
 | R1-17 | Tracebacks and uneven exit codes on extreme years, `+0530`, `--tz EST`, empty zone | Fixed: one-line errors, exit codes 0 / 1 / 2 | `test_bad_inputs_exit_2_without_traceback`, `test_calendar_error_exit_code_is_1_in_status_and_week`, `test_offset_without_colon_and_case_insensitive_zone`, `test_zone_and_year_rules` |
 | R1-18 | A page with no schedule-looking text had the fingerprint of an empty string | Fixed | `test_checker_counts_and_empty_fingerprint` |
@@ -127,3 +128,15 @@ were reduced to what is tested.
 | P-1 | When a venue was open and the next session to open was the planned overnight one, `status` named it without the "planned" flag | Fixed | `test_session_flag_is_printed_whenever_its_session_is_involved` |
 | P-2 | `sources` did not print the venue caveat or PROVISIONAL as a note, although SCHEMA said "every answer" | Fixed | `test_every_answer_carries_date_zone_flags_and_caveats` |
 | P-3 | "In every other case the row is unknown", "every attack", "every count ... is generated" could not be tested | Reduced in the README to what is tested: the tool's behaviour inside a typed `unknown` span; BLOCKING and IMPORTANT findings; the parts marked as generated | `test_unknown_rule_holds_in_status_day_week_and_json`, `test_generated_parts_of_the_docs_are_up_to_date` |
+
+## Round 6
+
+| # | Attack | Today | Test |
+|---|---|---|---|
+| R6-1 | No command printed the Hong Kong Rule 501A caveat although R1-15 implied the tool prints it; `sources` left out the pages cited only in notes | Fixed: `sources` prints each venue's notes and those pages | `test_sources_prints_notes_extra_pages_and_a_calendar_line_for_every_venue` |
+| R6-2 | The README said `day` does not explain a closure; it prints the holiday, the cancelled evening session, changed and unknown hours | Fixed: the README says what `day` and `week` print | `test_day_says_when_the_evening_session_is_cancelled` |
+| R6-3 | The skill told the agent to quote a `calendar_url` line that `sources` did not print for the 24/7 venues | Fixed: the line is printed for every venue, saying "none" where there is none | `test_sources_prints_notes_extra_pages_and_a_calendar_line_for_every_venue` |
+| R6-4 | JSON, while open: `next_open_*` could be earlier than `closes_at_*` when a pause under 5 minutes came before the close (CME crypto every weekday, Lima with `--extended`) | Fixed: the next open is the one after the close given | `test_next_open_is_never_before_the_close_given` |
+| R6-5 | In `day` and `week` text the venue-time bracket had one zone abbreviation for both ends, wrong for the start across a clock change | Fixed: each end carries its own | `test_venue_time_bracket_names_the_zone_at_each_end` |
+| R6-6 | The stale-data warning had no test | Fixed | `test_stale_data_warning_appears_after_the_limit_in_every_command` |
+| R6-7 | "No session tonight" as the reason at moments where it explains nothing; `status all` exits 1 after a calendar ends while `status` with nothing named exits 0; while open on the last covered day the JSON did not say why there is no next open | The last one fixed (`beyond_calendar_in_dataset`). The others declared here: states and times are right | not fixed; declared, no test |

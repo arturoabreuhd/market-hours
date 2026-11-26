@@ -22,8 +22,9 @@ A dataset of trading sessions, holidays and early closes (<!-- gen:venue_count -
 row pointing to an official page, plus a tool that turns them into "open / closed / unknown at this moment, and what
 comes next" for any moment and time zone. Daylight-saving changes come from the IANA time-zone database, not from
 hand-typed offsets. `status` is the core: one moment, one answer per venue. `day` and `week` list sessions from the
-same intervals `status` uses and say so in their output; they do not give the next open, and the only reason they
-give is a holiday or early-close name next to a row.
+same intervals `status` uses and say so in their output; they do not give the next open. `day` prints what the
+data says about the date (holiday, early close, cancelled evening session, changed or unknown hours); `week` prints the
+note of each row and nothing about the gaps.
 
 ## What it is not
 
@@ -67,8 +68,7 @@ For 12 of the 17 venues no outside reader can re-check a single row with a progr
 <!-- /gen:checkable_table -->
 
 The shipped checker (`tools/check_sources.py`) only notices that a page it may fetch has changed; it does not compare
-hours. For the venues with nothing fetchable, the only check is a person opening the page (`sources VENUE` prints
-each URL). The tests show that the engine reads the data as written; they do not show that the data is right.
+hours. For the venues with nothing fetchable, the only check is a person opening the page (`sources VENUE` prints each URL, the venue's notes and its other cited pages). The tests show that the engine reads the data as written; they do not show that the data is right.
 
 ### 2. UNKNOWN, one rule
 
@@ -132,8 +132,8 @@ only says a venue is outside its calendar, carries the data date and nothing els
 - **`day` and `week` are lists, not verdicts.** `day VENUE --date D` lists every session open at any moment of
   calendar date D in the venue's own zone, including one that started the day before (CME's session that began the
   previous evening) or that opens that evening (CME on a Sunday, the overnight session). Without `--extended` it
-  counts only the primary session and names the others it left out. Neither command explains a closure or gives the
-  next open; a test checks that for every venue the state `status` gives at a moment is the one their lists imply.
+  counts only the primary session and names the others it left out. Neither command gives the
+  next open, and `week` says nothing about a gap; a test checks that for every venue the state `status` gives at a moment is the one their lists imply.
 - **The US overnight session is planned, not yet running.** It starts Sunday 6 Dec 2026, 21:00 New York time,
   per NYSE Arca's regulatory memo of 10 Nov 2026; Nasdaq's page says the start is expected, pending readiness of the
   consolidated data feeds and SEC rule changes. `status`, `day` and `week` print "planned" next to the session.
@@ -145,7 +145,7 @@ only says a venue is outside its calendar, carries the data date and nothing els
   every equity-futures `status`, `day`, `week`, `holidays` and `sources` answer). Crypto futures: the regular Saturday 02:00-04:00 CT maintenance is in the data; CME
   extends it on some Saturdays and those dates are not (same note on every crypto-futures answer). The daily
   16:00-16:02 CT pause is a note on the next close, not the next close itself (during those two minutes the answer is
-  CLOSED, opening at 16:02).
+  CLOSED, opening at 16:02); while open, the next open given is the one after that close.
 - **Auctions are simplified.** Auctions with random or extendable ends are shown with one time: the earliest
   scheduled end for LSE, Xetra and Lima (the real end can be up to 30 s later in London, with extensions, and up to
   60 s in Lima), the latest for HKEX (16:10). BMV's opening auction ends at a random time just before 08:30. Tokyo's
@@ -216,16 +216,16 @@ tradexyz          OPEN     no close within 21 days                              
 ```console
 $ python3 skills/market-hours/scripts/market_hours.py day tse hkex --date 2026-12-30 --tz America/New_York
 Date 2026-12-30 in each venue's own time zone. Times in America/New_York; venue time in brackets.
-Lists every session open at any moment of that date, also one that started the day before or ends the day after, from the same intervals `status` uses. For one moment, the reason for a closure or the next open, ask `status --at`.
+Lists every session open at any moment of that date, also one that started the day before or ends the day after, from the same intervals `status` uses. For the state at one moment or the next open, ask `status --at`.
 Data read from official sources on 2026-11-25 (market-hours 0.6.0).
 
 tse (Tokyo Stock Exchange), 2026-12-30: at least one session is open on this date (listed below)
-  morning              Tue 29 Dec 19:00 EST -> Tue 29 Dec 21:30 EST   [Wed 30 Dec 09:00 -> Wed 30 Dec 11:30 JST]
-  afternoon            Tue 29 Dec 22:30 EST -> Wed 30 Dec 01:30 EST   [Wed 30 Dec 12:30 -> Wed 30 Dec 15:30 JST]
+  morning              Tue 29 Dec 19:00 EST -> Tue 29 Dec 21:30 EST   [Wed 30 Dec 09:00 JST -> Wed 30 Dec 11:30 JST]
+  afternoon            Tue 29 Dec 22:30 EST -> Wed 30 Dec 01:30 EST   [Wed 30 Dec 12:30 JST -> Wed 30 Dec 15:30 JST]
 
 hkex (Hong Kong Exchanges (securities market)), 2026-12-30: at least one session is open on this date (listed below)
-  morning              Tue 29 Dec 20:30 EST -> Tue 29 Dec 23:00 EST   [Wed 30 Dec 09:30 -> Wed 30 Dec 12:00 HKT]
-  afternoon            Wed 30 Dec 00:00 EST -> Wed 30 Dec 03:00 EST   [Wed 30 Dec 13:00 -> Wed 30 Dec 16:00 HKT]
+  morning              Tue 29 Dec 20:30 EST -> Tue 29 Dec 23:00 EST   [Wed 30 Dec 09:30 HKT -> Wed 30 Dec 12:00 HKT]
+  afternoon            Wed 30 Dec 00:00 EST -> Wed 30 Dec 03:00 EST   [Wed 30 Dec 13:00 HKT -> Wed 30 Dec 16:00 HKT]
   note: not counted without --extended, but open or listed on this date: closing_auction, pre_opening (run again with --extended)
 ```
 
@@ -237,7 +237,7 @@ At Thu 24 Dec 10:00 -05 (2026-12-24 15:00 UTC). Times in America/Lima.
 Data read from official sources on 2026-11-25 (market-hours 0.6.0).
 
 VENUE     STATUS   NEXT CHANGE                                             VENUE LOCAL TIME      NOTE
-bvl       UNKNOWN  hours not in dataset sources                            Thu 24 Dec 10:00 -05  regular on 2026-12-24, 09:30-15:50 -05: hours not in the sources this dataset read (possible reduced hours (not yet announced)); check the operator
+bvl       UNKNOWN  hours not in dataset sources                            Thu 24 Dec 10:00 -05  regular on 2026-12-24, 09:30-15:50 -05: hours not in the sources this dataset read (possible reduced hours (no notice in the sources read as of 2026-11-24)); check the operator
 santiago  UNKNOWN  hours not in dataset sources                            Thu 24 Dec 12:00 -03  regular on 2026-12-24, 09:05-16:05 -03: hours not in the sources this dataset read (possible reduced session (not on the official page as of 2026-11-25)); check the operator
 ```
 
@@ -246,23 +246,23 @@ santiago  UNKNOWN  hours not in dataset sources                            Thu 2
 ```console
 $ python3 skills/market-hours/scripts/market_hours.py day cme_equity_index --date 2026-11-29 --tz America/New_York
 Date 2026-11-29 in each venue's own time zone. Times in America/New_York; venue time in brackets.
-Lists every session open at any moment of that date, also one that started the day before or ends the day after, from the same intervals `status` uses. For one moment, the reason for a closure or the next open, ask `status --at`.
+Lists every session open at any moment of that date, also one that started the day before or ends the day after, from the same intervals `status` uses. For the state at one moment or the next open, ask `status --at`.
 Data read from official sources on 2026-11-25 (market-hours 0.6.0).
 
 cme_equity_index (CME Globex equity index futures (E-mini S&P 500, E-mini Nasdaq-100)), 2026-11-29: at least one session is open on this date (listed below)
-  globex               Sun 29 Nov 18:00 EST -> Mon 30 Nov 17:00 EST   [Sun 29 Nov 17:00 -> Mon 30 Nov 16:00 CST] (continues past this date)
+  globex               Sun 29 Nov 18:00 EST -> Mon 30 Nov 17:00 EST   [Sun 29 Nov 17:00 CST -> Mon 30 Nov 16:00 CST] (continues past this date)
   note: CME says holiday hours are usually finalised about two weeks before each holiday; 2027 holiday rows may still change
 ```
 
 ```console
 $ python3 skills/market-hours/scripts/market_hours.py day cme_equity_index --date 2026-11-26 --tz America/Chicago
 Date 2026-11-26 in each venue's own time zone. Times in America/Chicago; venue time in brackets.
-Lists every session open at any moment of that date, also one that started the day before or ends the day after, from the same intervals `status` uses. For one moment, the reason for a closure or the next open, ask `status --at`.
+Lists every session open at any moment of that date, also one that started the day before or ends the day after, from the same intervals `status` uses. For the state at one moment or the next open, ask `status --at`.
 Data read from official sources on 2026-11-25 (market-hours 0.6.0).
 
 cme_equity_index (CME Globex equity index futures (E-mini S&P 500, E-mini Nasdaq-100)), 2026-11-26: at least one session is open on this date (listed below)
-  globex               Wed 25 Nov 17:00 CST -> Thu 26 Nov 12:00 CST   [Wed 25 Nov 17:00 -> Thu 26 Nov 12:00 CST] (open since before this date)   early close: Thanksgiving Day
-  globex               Thu 26 Nov 17:00 CST -> Fri 27 Nov 12:15 CST   [Thu 26 Nov 17:00 -> Fri 27 Nov 12:15 CST] (continues past this date)   early close: Day after Thanksgiving
+  globex               Wed 25 Nov 17:00 CST -> Thu 26 Nov 12:00 CST   [Wed 25 Nov 17:00 CST -> Thu 26 Nov 12:00 CST] (open since before this date)   early close: Thanksgiving Day
+  globex               Thu 26 Nov 17:00 CST -> Fri 27 Nov 12:15 CST   [Thu 26 Nov 17:00 CST -> Fri 27 Nov 12:15 CST] (continues past this date)   early close: Day after Thanksgiving
   note: CME says holiday hours are usually finalised about two weeks before each holiday; 2027 holiday rows may still change
 ```
 
@@ -274,11 +274,11 @@ Data read from official sources on 2026-11-25 (market-hours 0.6.0).
 Sessions only, from the same intervals `status` uses: a gap means closed, UNKNOWN or past the calendar end, and `week` does not say which or why; times are cut to the window asked for; ask `status --at` for a given moment.
 
 The Nasdaq Stock Market (nasdaq), 3 days from Fri 04 Dec 18:00 EST. Times in America/New_York; venue time in brackets.
-  after_hours          Fri 04 Dec 18:00 EST -> Fri 04 Dec 20:00 EST   [Fri 18:00 -> Fri 20:00 EST] (opened earlier)
-  overnight            Sun 06 Dec 21:00 EST -> Mon 07 Dec 03:55 EST   [Sun 21:00 -> Mon 03:55 EST]   overnight session: planned start Sun 2026-12-06 21:00 ET. NYSE Arca's memo RM-26-08 states it as firm; Nasdaq's 23/5 page says it is expected, pending SIP readiness and SEC rule changes
-  pre_market           Mon 07 Dec 04:00 EST -> Mon 07 Dec 09:30 EST   [Mon 04:00 -> Mon 09:30 EST]
-  regular              Mon 07 Dec 09:30 EST -> Mon 07 Dec 16:00 EST   [Mon 09:30 -> Mon 16:00 EST]
-  after_hours          Mon 07 Dec 16:00 EST -> Mon 07 Dec 18:00 EST   [Mon 16:00 -> Mon 18:00 EST] (continues)
+  after_hours          Fri 04 Dec 18:00 EST -> Fri 04 Dec 20:00 EST   [Fri 18:00 EST -> Fri 20:00 EST] (opened earlier)
+  overnight            Sun 06 Dec 21:00 EST -> Mon 07 Dec 03:55 EST   [Sun 21:00 EST -> Mon 03:55 EST]   overnight session: planned start Sun 2026-12-06 21:00 ET. NYSE Arca's memo RM-26-08 states it as firm; Nasdaq's 23/5 page says it is expected, pending SIP readiness and SEC rule changes
+  pre_market           Mon 07 Dec 04:00 EST -> Mon 07 Dec 09:30 EST   [Mon 04:00 EST -> Mon 09:30 EST]
+  regular              Mon 07 Dec 09:30 EST -> Mon 07 Dec 16:00 EST   [Mon 09:30 EST -> Mon 16:00 EST]
+  after_hours          Mon 07 Dec 16:00 EST -> Mon 07 Dec 18:00 EST   [Mon 16:00 EST -> Mon 18:00 EST] (continues)
 ```
 
 Outside the published calendar the tool refuses instead of guessing (exit code 1):
@@ -333,7 +333,7 @@ sessions (start dates conditional).
 | `status [VENUES...] [--at T] [--tz Z] [--extended] [--json]` | Open / closed / unknown at T (default now), and what comes next. Default command. |
 | `day VENUES... --date D [--extended] [--json]` | One calendar date in each venue's own time zone: every session open at any moment of it (also one that began the day before or opens that evening). A list, not a verdict. |
 | `week VENUES... [--at T] [--days N] [--extended] [--json]` | Every session of each venue in the next N×24 hours (N = 1-60), cut at the calendar end. A date alone starts at 00:00 in `--tz`; a date with an offset and no time is refused. A list, not a verdict. |
-| `holidays [VENUES...] --year Y [--json]` | Closures, early closes and changed hours in a year. |
+| `holidays [VENUES...] --year Y [--json]` | The dated rows of a year: closures, early closes, changed or unknown hours, and dates recorded as checked with normal hours. |
 | `sources [VENUES...]` | The official page behind each session and behind the dated rows (date read, how checked), and what is unconfirmed. |
 | `list [--json]` | Venues, time zones, calendar ranges, data status. |
 
@@ -347,11 +347,12 @@ cannot be determined the tool refuses and asks for `--tz`. The output says which
 daylight-saving change: the tool asks for an offset instead of shifting the answer by an hour.
 
 `OPEN` means the main continuous session (for Tokyo and Hong Kong, morning or afternoon). `--extended` also counts
-pre-market, after-hours, overnight sessions and auctions. Open is inclusive and close exclusive: at 16:00:00 a
+every other session in the venue's file: pre-market, after-hours, overnight sessions, auctions, Xetra's extended retail
+service and the order-entry pre-open phases of Lima and Santiago. Open is inclusive and close exclusive: at 16:00:00 a
 09:30-16:00 market is closed.
 
 Exit codes: `0` every venue answered; `1` some venue (or `holidays` year) is outside its calendar (the others are still printed;
-in JSON they are in `errors`, or marked `"covered": false` by `holidays` and listed in `not_covered` by `status` with no venue named); `2` bad input (unknown venue, unreadable time or time zone).
+in JSON they are in `errors`, or marked `"covered": false` by `holidays`); `2` bad input (unknown venue, unreadable time or time zone).
 
 ## How the data works
 

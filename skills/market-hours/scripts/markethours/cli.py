@@ -145,12 +145,16 @@ def fmt(t: Optional[dt.datetime], tz: ZoneInfo) -> str:
     return t.astimezone(tz).strftime("%a %d %b %H:%M %Z")
 
 
+def _today() -> dt.date:
+    return dt.date.today()
+
+
 def data_line(venues) -> str:
     dates = sorted({v.data_as_of for v in venues if v.data_as_of})
     if not dates:
         return f"market-hours {__version__}"
     oldest = dates[0]
-    age = (dt.date.today() - oldest).days
+    age = (_today() - oldest).days
     warn = f" WARNING: {age} days old; exchanges change hours, check the sources." if age > STALE_DAYS else ""
     return f"Data read from official sources on {oldest} (market-hours {__version__}).{warn}"
 
@@ -305,7 +309,7 @@ def cmd_week(args, venues) -> int:
             until = " (continues)" if iv.end > end else ""
             label = f"{iv.session} (UNKNOWN)" if iv.unknown else iv.session
             print(f"  {label.ljust(20)} {fmt(a, tz)} -> {fmt(b, tz)}   "
-                  f"[{a.astimezone(v.tz):%a %H:%M} -> {b.astimezone(v.tz):%a %H:%M %Z}]{since}{until}"
+                  f"[{a.astimezone(v.tz):%a %H:%M %Z} -> {b.astimezone(v.tz):%a %H:%M %Z}]{since}{until}"
                   f"{'   ' + iv.note if iv.note else ''}"
                   f"{'   ' + v.session_flags[iv.session] if iv.session in v.session_flags else ''}")
         if not ivs:
@@ -341,7 +345,7 @@ def cmd_day(args, venues) -> int:
     out_json, errors = [], []
     if not args.json:
         print(f"Date {d} in each venue's own time zone. Times in {tz.key}; venue time in brackets.")
-        print(f"Lists {DAY_SCOPE}. For one moment, the reason for a closure or the next open, ask `status --at`.")
+        print(f"Lists {DAY_SCOPE}. For the state at one moment or the next open, ask `status --at`.")
         print(data_line(sel))
 
     def jrow(v, r):
@@ -357,7 +361,7 @@ def cmd_day(args, venues) -> int:
         marks = (" (open since before this date)" if r["opened_before"] else "") + \
                 (" (continues past this date)" if r["continues_after"] else "")
         return (f"  {label.ljust(20)} {fmt(iv.start, tz)} -> {fmt(iv.end, tz)}   "
-                f"[{iv.start.astimezone(v.tz):%a %d %b %H:%M} -> {iv.end.astimezone(v.tz):%a %d %b %H:%M %Z}]{marks}"
+                f"[{iv.start.astimezone(v.tz):%a %d %b %H:%M %Z} -> {iv.end.astimezone(v.tz):%a %d %b %H:%M %Z}]{marks}"
                 f"{'   ' + iv.note if iv.note else ''}{'   ' + r['flag'] if r['flag'] else ''}")
 
     for v in sel:
@@ -467,8 +471,12 @@ def cmd_sources(args, venues) -> int:
             print(f"      read {', '.join(sorted(x['read']))}; {'; '.join(sorted(x['how']))}")
         for n in _venue_notes(v):
             print(f"  note: {n}")
-        if v.raw.get("calendar_url"):
-            print(f"  calendar_url (where to look outside the calendar in this dataset): {v.raw['calendar_url']}")
+        print("  calendar_url (where to look outside the calendar in this dataset): "
+              + (v.raw.get("calendar_url") or "none in the data (a venue with no holiday calendar; see the pages above)"))
+        if v.raw.get("notes"):
+            print(f"  notes: {v.raw['notes']}")
+        for x in v.raw.get("extra_sources", []):
+            print(f"  other page cited in the notes: {x.get('url')} (read {x.get('retrieved')})")
         for n in v.raw.get("unconfirmed", []):
             print(f"  unconfirmed: {n}")
     return 0
@@ -557,6 +565,9 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 if __name__ == "__main__":
     try:
-        sys.exit(main())
+        code = main()
+        sys.stdout.flush()
+        sys.exit(code)
     except BrokenPipeError:  # output piped to `head` and closed early
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
         sys.exit(0)

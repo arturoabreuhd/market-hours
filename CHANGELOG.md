@@ -16,8 +16,8 @@ Fixes from blind review round 3 (second reviewer) and four design changes:
 - Wording: "hours not published" is gone from `week`, SCHEMA, AGENTS and the skill. JSON keys renamed:
   `hours_published` to `hours_known`, `next_session_hours_not_published` to `next_session_hours_unknown`,
   `beyond_published_calendar` to `beyond_calendar_in_dataset`.
-- No count, list or console example typed by hand in the docs: `tools/docs.py` generates them from the data and the
-  tool, and the tests compare. The README now says for which venues no outside reader can re-check a row with a program.
+- The counts, tables and console examples marked as generated in the docs come from `tools/docs.py` (data and tool
+  output), and the tests compare; other lists (venue ids in the skill, sites in NOTICE) are still typed. The README now says for which venues no outside reader can re-check a row with a program.
 - `day` and `week` state their scope in their output (lists from the same intervals `status` uses, no reasons, no
   next open); a test checks them against `status` on every venue.
 - `ATTACKS.md`: every attack from the review rounds, what happens today, and its test.

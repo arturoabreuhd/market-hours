@@ -61,7 +61,7 @@ each session and each holiday with the URL of its official page, the date it was
   extended hours): say it is not covered; do not improvise hours from memory.
 - **Dates outside a venue's calendar range** (`list` shows it, e.g. BMV ends 2026-12-31 because 2027 is not
   published): the tool refuses on purpose. Tell the user the calendar in this dataset ends there and give the
-  `calendar_url` line that `sources VENUE` prints.
+  `calendar_url` line that `sources VENUE` prints (for 24/7 venues it says there is none: point to the pages it lists).
 - **Whether a particular broker lets them trade** in an extended or overnight session: depends on the broker.
 - **Trading advice** of any kind (best time to trade, what happens at the open): out of scope.
 

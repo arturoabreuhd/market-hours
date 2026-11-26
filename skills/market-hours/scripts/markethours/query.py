@@ -81,9 +81,14 @@ def status(v: Venue, t: dt.datetime, extended: bool = False) -> Status:
     doubt_first = next((iv for iv in unknown if iv.end > t and (nxt is None or iv.start < nxt.start)), None)
     if cur is not None:
         state = OPEN
+        end_eff = next((b.end for b in bridged if b.start <= t < b.end), cur.end)
+        # the next open is the one after the close the answer gives (a pause under 5 minutes is not a close)
+        nxt = next((iv for iv in sel if iv.start >= end_eff), None)
+        doubt_first = next((iv for iv in unknown if iv.end > t and (nxt is None or iv.start < nxt.start)), None)
         if doubt_first is not None:
             next_unknown, nxt = doubt_first, None
-        end_eff = next((b.end for b in bridged if b.start <= t < b.end), cur.end)
+        if nxt is None and next_unknown is None and cov_end and cov_end < t + HORIZON:
+            beyond = True   # no next open to give: the calendar in this dataset ends first
         if cov_end and end_eff >= cov_end:
             beyond = True
             notes.append(f"stays open to the end of the calendar in this dataset ({v.coverage_to}); later hours not covered")
